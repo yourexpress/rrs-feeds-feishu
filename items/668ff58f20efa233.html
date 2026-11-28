@@ -22,9 +22,11 @@
 <h1>TabMosaic: Unified In-Context Diffusion for Tabular Generative Tasks</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Generative modeling for tabular data has advanced to the point where models can synthesize realistic records, recover missing values, and generate samples conditioned on class labels or observed attributes.</p>
-<blockquote><p>Generative modeling for tabular data has advanced to the point where models can synthesize realistic records, recover missing values, and generate samples conditioned on class labels or observed attributes. Despite recent advances, existing approaches either require table-specific training or restrict in-context learning to single-cell prediction. In this work, we formulate these tabular generative tasks as a single problem: modeling the joint conditional distribution of an arbitrary set of target cells given the observed cells of an unseen table. To this end, we turn to diffusion, whose denoising objective is defined jointly over all target cells rather than one cell at a time. Under the pretraining distribution, this objective is minimized by the posterior predictive distribution over the target set. Building on this, we propose TabMosaic, a unified in-context diffusion model for generating mixed-type target cells in unseen, potentially incomplete tables without table-specific training. We further show that its pretraining objective bounds the conditional negative log-likelihood and the divergence from the posterior predictive for arbitrary target sets, extending the Bayesian acc…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 表格生成建模已能合成记录、补缺失值、按标签或属性条件生成，但现有方法要么需要按表训练，要么把上下文学习限制在单 cell 预测，无法统一处理任意目标 cell 集合的联合生成。</p>
+<p><strong>方法</strong> 提出 TabMosaic，统一上下文扩散模型：把表格生成任务归结为「给定未见表的观测 cell，建模任意目标 cell 集合的联合条件分布」；扩散去噪目标对所有目标 cell 联合定义，预训练下由目标集的后验预测分布最小化；无需按表训练即可生成混合类型目标 cell。</p>
+<p><strong>关键数字</strong> 在 48 张真实表上，TabMosaic 对全部评估的生成任务在 20 个基线方法中排名第一；理论上证明其预训练目标约束任意目标集的负对数似然与后验预测散度，把上下文学习的贝叶斯解释从单值预测推广到联合多 cell 生成。</p>
+<p><strong>为什么值得看</strong> 以「任意目标 cell 集联合分布」统一多种表格生成任务，兼有理论保证与实证第一，对表格生成领域有整合意义。</p>
+<p><a href="https://arxiv.org/abs/2610.15699">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15699">阅读原文 ↗</a></p>
 </body>
 </html>

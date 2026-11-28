@@ -22,9 +22,11 @@
 <h1>Swarm Telepathy: Prefill-Free KV-Cache Transfer Across Families</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>LLM multi-agent systems split work across agents that communicate through text.</p>
-<blockquote><p>LLM multi-agent systems split work across agents that communicate through text. An agent summarizes its findings, another agent receives the text. This constrains communication to discrete tokens and costs redundant compute, limiting bandwidth and capabilities of multi-agent systems. Recent works demonstrate KV-cache transfer between LLMs but they either require the LLMs to be within the same family or cannot function across context, thus requiring the receiver to prefill text. We present SwaT (Swarm Telepathy), the first cross-family KV-cache transfer method that allows prefill-free communication in multi-family multi-agent systems. In an agent-to-agent communication setting, combining SwaT with recent advances in KV-cache compaction beats text-to-text communication in both accuracy and speed, with a mean of $40\%$ higher accuracy and a mean of $4\times$ faster wall-clock time. Experiments show SwaT achieves high performance on 17 benchmarks across 12 LLMs and 6 families. Additionally, given a sender Vision-Language Model (VLM), SwaT is able to transfer the vision capabilities to a text-only receiver LLM exceeding text-to-text communication despite SwaT being trained on text-only …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM 多智能体系统靠文本通信，摘要-接收的离散 token 约束限制了通信带宽与能力；已有 KV 缓存迁移方法要么要求同族模型、要么跨上下文失效需接收方重新 prefill。</p>
+<p><strong>方法</strong> 提出 SwaT（Swarm Telepathy），首个支持跨族 KV 缓存迁移、实现免 prefill 通信的方法；与 KV 缓存压缩结合，让多族多智能体系统直接传递压缩后的 KV 状态而非文本。</p>
+<p><strong>关键数字</strong> 在 agent 对 agent 通信中比文本通信平均准确率高 40%、墙钟时间快 4 倍；在 12 个 LLM、6 个模型族的 17 个基准上表现良好；能把发送方 VLM 的视觉能力迁移给纯文本接收 LLM；仅需 &lt;50M token 与 &lt;1 GPU-day 训练，双方模型保持冻结。</p>
+<p><strong>为什么值得看</strong> 把多智能体通信从文本压缩成 KV 状态迁移，跨族 + 免 prefill + 视觉能力迁移，对多 agent 系统效率提升思路新颖。</p>
+<p><a href="https://arxiv.org/abs/2610.15095">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15095">阅读原文 ↗</a></p>
 </body>
 </html>

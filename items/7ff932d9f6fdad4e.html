@@ -22,9 +22,11 @@
 <h1>The Gradient That Top-k Distillation Never Computes</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Many deployed distillation pipelines show the student a truncated view of the teacher: keep the top-k probabilities, renormalize, and minimize a divergence on what remains.</p>
-<blockquote><p>Many deployed distillation pipelines show the student a truncated view of the teacher: keep the top-k probabilities, renormalize, and minimize a divergence on what remains. Renormalization is assumed to account for the missing mass. We prove that it removes the visibility of tail mass, not the freedom to move it. The renormalized objective depends only on log-odds among the retained tokens, so at each position its gradient along the directions that control tail mass is exactly zero; on a real teacher that component measures $2$-$3\times10^{-15}$ of the gradient. The full-vocabulary gradient equals the truncated gradient plus a residual weighted by the tail masses, and training acts only on the first term. Without the cross-entropy term, a top-k student's tail mass drifts away from the teacher's while a full-vocabulary control moves slightly toward it; with it, the gap shrinks about fourfold but persists. On seven open-weight teachers, the retained set determines the teacher's distribution only from $k=d+1$ ($d$ the hidden dimension): recovery is exact from there on all seven, and commonly cached sizes sit below it. In our off-policy runs the practical effect is real but smaller tha…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 蒸馏流水线常让学生只看教师的截断视图：保留 top-k 概率、重归一化后最小化剩余上的散度；重归一化被默认认为已「考虑」缺失质量，本文检验这一假设。</p>
+<p><strong>方法</strong> 理论证明重归一化消除的是尾质量的「可见性」而非「可移动性」：重归一化目标只依赖保留 token 间的 log-odds，其沿控制尾质量方向的梯度恰为零；全词表梯度等于截断梯度加按尾质量加权的残差，训练只作用在前者；还给出保留集合需 k=d+1（d 为隐藏维）才能确定教师分布的结论。</p>
+<p><strong>关键数字</strong> 在真实教师上，被移除的梯度分量量级仅占总梯度的 2–3×10⁻¹⁵；无交叉熵项时 top-k 学生尾质量漂离教师、全词表对照略靠近；加交叉熵后差距缩小约 4 倍但仍存在；7 个开源教师上自 k=d+1 起恢复精确，而常见缓存尺寸低于该阈值。</p>
+<p><strong>为什么值得看</strong> 严谨戳破「重归一化即安全」的直觉，量化了 top-k 蒸馏的理论盲区，对设计蒸馏管线有直接指导意义。</p>
+<p><a href="https://arxiv.org/abs/2610.15589">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15589">阅读原文 ↗</a></p>
 </body>
 </html>

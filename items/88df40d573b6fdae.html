@@ -22,9 +22,11 @@
 <h1>Substep Linearizability: Relaxing Atomicity While Preserving Sequential Specification</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Linearizability is a standard correctness condition for concurrent objects.It takes a correct by construction sequential specification of a concurrent data structure, and produces a composable specification under atomic interleavings of operations.</p>
-<blockquote><p>Linearizability is a standard correctness condition for concurrent objects. It takes a correct by construction sequential specification of a concurrent data structure, and produces a composable specification under atomic interleavings of operations. However, some operations like atomic exchangers are not specifiable atomically, making it difficult to reason compositionally about their specifications. Interval linearizability is the state of the art in relaxing linearizability's constraints. Formally it is a powerful framework, but it requires an interval-sequential specification of the target data structure, which we show is challenging to correctly generate or understand, even for simple operations on a single concurrent register. We propose substep linearizability, which we show is equivalent to interval linearizability using X-CCorrectness, a relaxed concurrency framework we created to compare existing linearizability semantics. We show that substep linearizability's sequential specifications are suitable for previously infeasible specification tasks, while being comparable in complexity to linearizability's sequential specifications. For evaluation, we model an atomic exchanger…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 线性化（linearizability）是并发对象的标准正确性条件，但原子交换器等操作无法用原子方式规格化，组合推理困难；现有区间线性化虽强大，却要求生成复杂的区间-顺序规格。</p>
+<p><strong>方法</strong> 提出子步骤线性化（substep linearizability）：把操作拆成子步骤、在子步骤级别放松原子性同时保持顺序规格，并用自建的 X-Correctness 松弛并发框架证明其与区间线性化等价；复杂度与线性化的顺序规格相当，却适用于此前无法规格化的任务。</p>
+<p><strong>关键数字</strong> 摘要未给出具体量化指标；评估对象包括原子交换器、非可线性化队列结构与数据库事务间的快照隔离。</p>
+<p><strong>为什么值得看</strong> 为「难以原子规格化」的并发对象提供了与区间线性化等价、但规格更易构造的新正确性条件，对并发数据结构与事务系统的形式化验证有意义。</p>
+<p><a href="https://arxiv.org/abs/2610.16099">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.16099">阅读原文 ↗</a></p>
 </body>
 </html>

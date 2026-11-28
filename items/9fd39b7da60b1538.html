@@ -22,9 +22,11 @@
 <h1>The Price of Precision: A Calibrated Cost Model for Mixed-Precision LLM Serving</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Choosing a mixed-precision configuration for large language model (LLM) serving trades speed against accuracy.</p>
-<blockquote><p>Choosing a mixed-precision configuration for large language model (LLM) serving trades speed against accuracy. Allocators that use average bit-width or a memory budget as a speed proxy can miss changes in the resource that limits execution. We argue that served speed can be limited by compute, weight loading, or key-value (KV) cache access, depending on the phase, batch size, and context length. A byte-based proxy does not capture all of these costs, so fewer bits do not always mean faster serving. To address this gap, we build a cost model that accounts for the binding resource and use it in two ways. First, as a predictor: given a configuration and operating point, it estimates serving latency using constants calibrated for the model, GPU, and serving stack. We evaluate its accuracy across three hardware classes. Second, as an allocator: we combine modeled time costs with measured per-tensor accuracy costs and use a dynamic program to select a configuration under a latency or accuracy budget. We compare its configurations against byte-aware and sensitivity-only allocation.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 为 LLM 推理服务选择混合精度配置需权衡速度与精度；以平均位宽或内存预算作速度代理的分配器会错失真正限制执行的关键资源变化。</p>
+<p><strong>方法</strong> 构建计入绑定资源（binding resource）的成本模型，两用：① 作为预测器，给定配置与运行点，用为模型、GPU 与服务栈校准的常数估计推理延迟，在三种硬件类别上评估精度；② 作为分配器，把建模时间成本与实测逐张量精度成本结合，用动态规划在延迟或精度预算下选配置。</p>
+<p><strong>关键数字</strong> 摘要未给出具体量化数字；核心发现是服务速度可分别被计算、权重加载或 KV 缓存访问限制，取决于阶段、批大小与上下文长度，字节代理无法覆盖全部成本，因此更少位并不总是更快。</p>
+<p><strong>为什么值得看</strong> 用「绑定资源」视角纠正位宽=速度的直觉，给出可校准的延迟模型与预算感知分配器，对 LLM 服务调优有工程价值。</p>
+<p><a href="https://arxiv.org/abs/2610.15629">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15629">阅读原文 ↗</a></p>
 </body>
 </html>

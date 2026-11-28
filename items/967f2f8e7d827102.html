@@ -22,9 +22,11 @@
 <h1>StructZO: Structured Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Fine-tuning large language models at scale is increasingly limited by the memory cost of backpropagation.</p>
-<blockquote><p>Fine-tuning large language models at scale is increasingly limited by the memory cost of backpropagation. Zeroth-Order (ZO) optimizers reduce this burden by relying only on forward function evaluations, but they still exhibit a substantial performance gap to first-order (FO) optimizers such as Adam. We argue that this gap does not arise solely from the absence of explicit gradients: FO fine-tuning also benefits from informative low-rank optimization geometry, large-scale signal aggregation, and well-conditioned update directions. Motivated by this, we introduce StructZO, a structured Zeroth-Order optimization framework for memory-efficient LLM fine-tuning. StructZO performs large-query ZO estimation within an activation-induced informative subspace and applies spectral control to the resulting reduced-space update before mapping it back to the original parameters. This lets ZO aggregate useful directional signals in a compact, geometry-aware space while avoiding the activation and optimizer-state memory costs of backpropagation. We show theoretically that, when the induced subspace captures concentrated optimization-relevant directions, StructZO reduces the effective ZO estimation …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 大规模微调 LLM 受反向传播显存成本限制；零阶（ZO）优化只依赖前向计算、显存友好，但与 Adam 等一阶优化器存在明显性能差距。</p>
+<p><strong>方法</strong> 提出 StructZO，结构化零阶优化框架：在激活诱导的信息子空间内做大查询 ZO 估计，对降维后的更新做谱控制再映射回原参数，在避免反向传播显存开销的同时聚合几何感知的方向信号；理论上证明当子空间捕获优化相关方向时，有效估计维度从 mn 降到 mr，投影误差由激活 Gram 矩阵谱尾控制。</p>
+<p><strong>关键数字</strong> 在 OPT 系列与 Llama3.1-8B 上，相对最强 ZO 基线平均提升最高 8.7%、单任务最高 26.9%，与 FO-Adam 平均差距保持在 1.5% 以内。</p>
+<p><strong>为什么值得看</strong> 把「低秩几何 + 谱控制」注入零阶优化，系统性缩小 ZO 与 FO 的差距，对显存受限的 LLM 微调场景实用价值高。</p>
+<p><a href="https://arxiv.org/abs/2610.16451">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.16451">阅读原文 ↗</a></p>
 </body>
 </html>

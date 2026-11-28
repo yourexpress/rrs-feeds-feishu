@@ -22,9 +22,11 @@
 <h1>Teach Me After You Learn It: Lookahead Self-Distillation for RLVR</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>On-policy self-distillation (OPSD) has emerged as a popular training paradigm for LLMs, providing dense, token-level supervision by aligning a model's own distribution with the distribution induced by privileged information.</p>
-<blockquote><p>On-policy self-distillation (OPSD) has emerged as a popular training paradigm for LLMs, providing dense, token-level supervision by aligning a model's own distribution with the distribution induced by privileged information. However, existing OPSD methods derive supervision solely from privileged information of the same instance, leaving inter-instance supervision largely unexplored. We propose Lookahead Self-Distillation (LEAD), which introduces inter-instance distillation by allowing the teacher to first learn from other on-policy rollouts before teaching the student. LEAD constructs lookahead teachers through virtual RL updates on disjoint subsets of on-policy rollouts, and uses each teacher to provide cross-group token-level supervision for the other subset. To reconcile the complementary yet potentially conflicting signals from OPSD and RLVR, we introduce harmonious modulation, which adaptively modulates the GRPO advantage based on the agreement between the two signals. Extensive experiments on scientific reasoning and interactive-agent benchmarks show that LEAD achieves the best in-domain average performance across model scales while maintaining out-of-domain generalization c…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 在线策略自蒸馏（OPSD）成为 LLM 训练流行范式，用特权信息诱导的分布提供稠密 token 级监督；但现有方法只从同一实例的特权信息取监督，跨实例监督基本未被利用。</p>
+<p><strong>方法</strong> 提出 Lookahead Self-Distillation（LEAD）：让 teacher 先「学会」再教——在互不相交的 on-policy rollout 子集上做虚拟 RL 更新构造 lookahead teacher，用每个 teacher 为另一子集提供跨组 token 级监督；再用和谐调制（harmonious modulation）根据 OPSD 与 RLVR 两信号的一致性自适应调整 GRPO advantage。</p>
+<p><strong>关键数字</strong> 摘要未给出具体量化指标；在科学推理与交互 agent 基准上，LEAD 在多种模型规模下取得最佳域内平均性能，域外泛化与 GRPO 相当。</p>
+<p><strong>为什么值得看</strong> 引入实例间蒸馏（inter-instance distillation）与双信号调和机制，补上 OPSD 框架的盲区，对 LLM 推理训练有参考价值。</p>
+<p><a href="https://arxiv.org/abs/2610.18256">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.18256">阅读原文 ↗</a></p>
 </body>
 </html>

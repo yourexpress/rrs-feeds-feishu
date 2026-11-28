@@ -22,9 +22,11 @@
 <h1>TPPO: Tracking-Value PPO For Language Model Reasoning</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Proximal Policy Optimization (PPO) is widely used in reinforcement learning with verifiable rewards for language-model reasoning.</p>
-<blockquote><p>Proximal Policy Optimization (PPO) is widely used in reinforcement learning with verifiable rewards for language-model reasoning. While \emph{value evolution along trajectory} characterizes relative token-level credit, yet standard critics often fail to track it under sparse terminal rewards. To model this evolution, we analyze the relation between successive prefix values and show that they admit a Bayesian decomposition with additive updates in log-odds space. We use this additive structure to construct Tracking-Value PPO (\method), a cumulative value parameterization that sums position-wise scalar outputs into value logits. These outputs are learned through terminal-outcome supervision on the reconstructed values. \method improves aggregate mathematical reasoning scores over PPO by 7.0 and 8.4 points on Qwen3-4B-Base and Qwen3-8B-Base, respectively, while improving out-of-distribution generalization. Gains extend to Qwen3-4B, Qwen2.5-Math-1.5B, Qwen3.5-9B and to countdown, and scientific coding tasks. Further analysis shows more accurate tracking of value evolution and more reliable advantage estimates. Our code is publicly available in https://github.com/LINs-lab/TPPO.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> PPO 广泛用于带可验证奖励的 LLM 推理强化学习，但标准 critic 在稀疏终局奖励下常无法追踪「沿轨迹的价值演化」（token 级信用分配的关键信号）。</p>
+<p><strong>方法</strong> 提出 Tracking-Value PPO（TPPO）：分析连续前缀值关系，证明其在 log-odds 空间存在可加更新的贝叶斯分解；据此构造累积值参数化——把逐位置的标量输出求和为值 logits，用终局结果监督学习重构值。</p>
+<p><strong>关键数字</strong> 在 Qwen3-4B-Base 与 Qwen3-8B-Base 上，聚合数学推理分数比 PPO 分别高 7.0 与 8.4 分；增益扩展到 Qwen3-4B、Qwen2.5-Math-1.5B、Qwen3.5-9B 及 countdown、科学编码任务，并改善分布外泛化。</p>
+<p><strong>为什么值得看</strong> 从贝叶斯视角给出 token 级信用的可加参数化，比 PPO 更精确追踪价值演化与优势估计，代码开源，对 LLM 推理 RL 训练有直接参考价值。</p>
+<p><a href="https://arxiv.org/abs/2610.16794">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.16794">阅读原文 ↗</a></p>
 </body>
 </html>

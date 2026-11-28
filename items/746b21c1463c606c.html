@@ -22,9 +22,11 @@
 <h1>Toward a Multimodal Foundation Model for Plasma State Reconstruction</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Plasma experiments observe coupled physical states through sparse, heterogeneous, and incomplete diagnostics.</p>
-<blockquote><p>Plasma experiments observe coupled physical states through sparse, heterogeneous, and incomplete diagnostics. We present a proof of concept toward a multimodal foundation model for plasma state reconstruction during magnetic reconnection, motivated by the Facility for Laboratory Reconnection Experiments (FLARE). Using 250 synthetic VPIC simulations at fixed reference electron beta $β_{e0}=0.2$, with 225 training runs and 25 disjoint validation runs, we train a 5.5M-parameter residual 3D U-Net to reconstruct three magnetic-field components and electron density from incomplete observations. The model combines spatial-only pooling, which preserves all 24 temporal frames, with global spatiotemporal self-attention and rotary positional encoding. Independently masking magnetic and density modalities across random, grid, block, and temporal patterns enables sparse sensing, cross-modal completion, density super-resolution, and temporal completion with a single set of weights and no task-specific retraining. With density fully hidden, just 0.1% magnetic spatial visibility reduces median density NRMSE from approximately 0.9 to 0.1. Conversely, observed density improves current-density recons…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 等离子体实验通过稀疏、异构且不完整的诊断观测耦合物理状态，磁重连期间的状态重建需要多模态融合，现有方法难以处理任意缺失模式。</p>
+<p><strong>方法</strong> 面向 FLARE 实验动机，用 250 个合成 VPIC 模拟（固定参考电子 βe0=0.2，225 训练 / 25 验证）训练 5.5M 参数的残差 3D U-Net，重建三个磁场分量与电子密度；组合空间池化（保留全部 24 时间帧）与全局时空自注意力 + 旋转位置编码；独立遮蔽磁与密度模态的随机/网格/块/时间模式，实现稀疏感知、跨模态补全、密度超分辨与时间补全，单组权重、免任务重训。</p>
+<p><strong>关键数字</strong> 密度完全隐藏时仅 0.1% 磁空间可见性就把密度中位 NRMSE 从约 0.9 降到 0.1；无磁观测时约 1% 密度可见性接近全磁观测的密度重建精度；完整磁条件稳定缺失未来密度帧的补全。</p>
+<p><strong>为什么值得看</strong> 多模态基础模型思路进入等离子体诊断领域，双向跨模态预测耦合在模拟域得到验证，对聚变/实验室等离子体诊断自动化有前沿参考价值。</p>
+<p><a href="https://arxiv.org/abs/2610.15076">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15076">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>To Defer or Not to Defer? Online Learning with LLMs and Congested Experts</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Modern AI systems increasingly combine large language models (LLMs) with human experts, using the LLM to handle routine queries while deferring uncertain cases for expert review.</p>
-<blockquote><p>Modern AI systems increasingly combine large language models (LLMs) with human experts, using the LLM to handle routine queries while deferring uncertain cases for expert review. When expert capacity is limited, however, deferral decisions must account not only for the reliability of the LLM but also for congestion in the expert queue. We formulate this as an online sequential decision-making problem in which, for each query, the system observes the confidence signal of the LLM's answer and must decide whether to output the answer or defer the query to a capacity-constrained expert. The reliability of the confidence signal is initially unknown and must be learned from expert feedback, which is both selectively observed (only deferred queries are labeled) and delayed by queuing. We propose \texttt{KL-PBD}, a learning algorithm that uses Kullback--Leibler lower confidence bounds on the unknown reliability parameters to guide deferral decisions. For $K$ confidence levels and horizon $T$, \texttt{KL-PBD} achieves $O(K\log T)$ gap-dependent regret when the accuracy at every confidence level is bounded away from the deferral boundary, and $\widetilde{O}(\sqrt{KT})$ worst-case regret. We …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 现代 AI 系统把 LLM 与人类专家结合：LLM 处理常规查询、不确定案例转专家审查；但专家容量有限时，转介决策不仅要考虑 LLM 可靠性，还要考虑专家队列拥塞。</p>
+<p><strong>方法</strong> 建模为在线序贯决策问题：系统观察 LLM 答案的置信信号，决定直接输出还是转介给容量受限专家；置信信号可靠性初始未知，需从选择性观测（只有被转介的查询有标注）且被排队延迟的专家反馈中学习；提出 KL-PBD 算法，用未知可靠性参数的 KL 下置信界指导转介决策。</p>
+<p><strong>关键数字</strong> 对 K 个置信级别、时间跨度 T，当每级准确率远离转介边界时，KL-PBD 取得 O(K log T) 的 gap-dependent 遗憾，最坏情形遗憾为 Õ(√(KT))，并证明匹配下界（最优至对数因子）；在 GSM8K、NuminaMath、MedMCQA 上用 Qwen LLM 验证。</p>
+<p><strong>为什么值得看</strong> 把「专家排队」纳入转介决策的理论框架，给出最优遗憾界与实用算法，对 LLM+人机协作系统设计有理论指导意义。</p>
+<p><a href="https://arxiv.org/abs/2610.15128">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15128">阅读原文 ↗</a></p>
 </body>
 </html>

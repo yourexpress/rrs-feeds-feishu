@@ -22,9 +22,11 @@
 <h1>Stateless Stochastic Computing for Generative AI on Superconducting Logic: A Model-Hardware Co-Design</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Thermodynamic computing lets stochastic physical dynamics carry out a computation and reads out the result as a time average.</p>
-<blockquote><p>Thermodynamic computing lets stochastic physical dynamics carry out a computation and reads out the result as a time average. Recently, thermodynamic computing has been demonstrated on several hardware platforms, including digital CMOS circuits based on stochastic computing. Superconducting single-flux-quantum (SFQ) logic offers very high clock rates and very low switching energy, but it heavily penalizes state, memory, fan-out, and feedback, i.e., exactly the per-neuron accumulators on which such designs rely. We therefore realize thermodynamic computing in SFQ logic through a co-design of a generative model and its circuit in which the datapath holds no state at all. The model is a class-conditional flow-matching image generator, which transforms Gaussian noise into an image of the requested class along a short, deterministic path of four Euler steps; in hardware, these steps are unrolled into a feed-forward pipeline of stochastic bitstream operators, whose output is read out as a time average, as in thermodynamic computing, without any relaxation phase. Each layer of the model is a butterfly-factorized linear map built exclusively from multiplexers that operate on split-unipolar…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 热力学计算靠随机物理动力学完成计算并以时间平均读出结果；超导单磁通量子（SFQ）逻辑时钟快、开关能耗低，但严重惩罚状态、存储与扇出——恰是随机计算所需的逐神经元累加器，难以直接实现。</p>
+<p><strong>方法</strong> 通过生成模型与电路的协同设计，在 SFQ 逻辑上实现无状态热力学计算：类条件 flow-matching 图像生成器沿 4 步欧拉路径把高斯噪声转为图像，硬件上展开为随机比特流算子的前馈流水线，以时间平均读出；ReLU 用无状态 AND-NOT 门替代计数器方案，每层为仅由多路选择器构成的蝶式分解线性映射。</p>
+<p><strong>关键数字</strong> 计数器方案中 ReLU 占约瑟夫森结（JJ）的 60–70%；随机流容忍松弛路径平衡，使硬连线阶段 JJ 数减少 40–47%。</p>
+<p><strong>为什么值得看</strong> 模型-硬件协同设计的极端案例：为几乎没有状态存储能力的硬件裁剪生成模型结构，对探索新计算范式与低功耗推理硬件有启发。</p>
+<p><a href="https://arxiv.org/abs/2610.15392">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15392">阅读原文 ↗</a></p>
 </body>
 </html>

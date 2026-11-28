@@ -22,9 +22,11 @@
 <h1>TabGift: A Context-Efficient Foundation Model for Tabular Data Generation</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Tabular data generation aims to synthesize realistic samples from limited observations while faithfully capturing the underlying data distribution.</p>
-<blockquote><p>Tabular data generation aims to synthesize realistic samples from limited observations while faithfully capturing the underlying data distribution. Tabular foundation models (TFMs), pretrained on diverse tabular tasks and adapted through in-context learning, have demonstrated strong predictive capabilities, suggesting the potential of extending this paradigm to tabular data generation. However, the strong predictive performance of TFMs often relies on sufficiently large context sets, whereas tabular generation is typically needed precisely when target data are scarce. Extending the foundation-model paradigm to generation therefore requires reliable distribution inference from only a limited context. To this end, we propose TabGift, a context-efficient tabular foundation model enabling both efficient distribution modeling and effective generation from only a few context samples. TabGift maps heterogeneous tables into a shared latent space with a pretrained tabular encoder, where an in-context diffusion model learns to denoise latent samples conditioned on a small set of clean examples. This design transfers generative priors across datasets and enables distribution inference from li…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 表格数据生成要从有限观测合成逼真样本；表格基础模型（TFM）预测能力强但依赖足够大的上下文集合，而生成场景恰恰常发生在目标数据稀缺时，需要仅凭少量上下文可靠推断分布。</p>
+<p><strong>方法</strong> 提出 TabGift，上下文高效的表格基础模型：用预训练表格编码器把异构表格映射到共享潜空间，其中上下文扩散模型以少量干净样本为条件去噪潜表示；轻量数据集专属 MLP 解码器把生成表示映射回原始数据空间。</p>
+<p><strong>关键数字</strong> 在 7 个分类与 11 个回归数据集上持续优于代表性基线，在有限上下文设置下增益尤其明显，且适应与生成速度显著更快。</p>
+<p><strong>为什么值得看</strong> 把基础模型范式扩展到「数据稀缺」的生成场景，跨数据集迁移生成先验，对少样本表格合成任务实用价值高。</p>
+<p><a href="https://arxiv.org/abs/2610.16990">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.16990">阅读原文 ↗</a></p>
 </body>
 </html>

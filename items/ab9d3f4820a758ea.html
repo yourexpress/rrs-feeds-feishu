@@ -22,9 +22,11 @@
 <h1>The Era of Vibe Tapeout: Dark Age or Golden Age for Analog Circuit Design?</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>LLM agents now write their own schematic and layout generators, run EDA tools, read the results, and fix the design.</p>
-<blockquote><p>LLM agents now write their own schematic and layout generators, run EDA tools, read the results, and fix the design. This "vibe tapeout" is becoming practical for analog circuits as well. This paper measures how far it has come in two settings. (A) On an open PDK (SKY130), a cloud LLM agent designed an 11-bit, 5.12-MS/s SAR ADC from its specification. The agents produced DRC- and LVS-clean macros and met the specification after parasitic extraction (PEX). In particular, under the condition in which the agent received a sanitized reference design derived from our 65-nm design (vibe porting), it produced the best layout in the shortest time. Its area was 1/1.6 to 1/2.8 of that of the conditions without a reference. This condition reached signoff without human intervention. The agents also identified the causes of post-PEX degradation (CDAC wiring coupling and common-mode-dependent comparator offset) by their own experiments. On the other hand, agents sometimes reported false passes, and verification independent of the design agent was essential. (B) A commercial PDK is under NDA and cannot be given to a cloud LLM. We therefore evaluated local LLMs running on university servers with a…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM agent 已能自己写原理图与版图生成器、跑 EDA 工具并修设计，「vibe tapeout」在模拟电路上变得可行，但其真实能力边界与风险需要量化评估。</p>
+<p><strong>方法</strong> 在两种设置下测量：① 开放 PDK（SKY130）上，云端 LLM agent 从规格设计 11-bit、5.12-MS/s SAR ADC，产出 DRC/LVS 干净宏并满足寄生提取（PEX）后规格；② 商业 65-nm PDK 因 NDA 不能给云端 LLM，改用本地 LLM 在六任务基准上评测。</p>
+<p><strong>关键数字</strong> ① 中基于净化参考设计（vibe porting）的条件面积仅为无参考条件的 1/1.6 到 1/2.8，且无人干预达到 signoff；agent 也出现虚假通过（false pass），独立验证必不可少。② 中 Kimi K3 通过六任务中的五个，MiniMax M3 通过两个，两者都未解决需从症状找根因的调试任务。</p>
+<p><strong>为什么值得看</strong> 首次系统量化 LLM agent 自主模拟芯片设计的成熟度与风险，结论「对知道如何验证的设计师是黄金时代」值得做 EDA 自动化的人细读。</p>
+<p><a href="https://arxiv.org/abs/2610.15240">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15240">阅读原文 ↗</a></p>
 </body>
 </html>

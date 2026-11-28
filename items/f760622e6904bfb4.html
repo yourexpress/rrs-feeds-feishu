@@ -22,9 +22,11 @@
 <h1>StageBreaker: Shifting Video RL Post-Training Scheduling from Stages down to Data Dependencies</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Reinforcement learning (RL) post-training has emerged as the key paradigm for improving autoregressive video models.</p>
-<blockquote><p>Reinforcement learning (RL) post-training has emerged as the key paradigm for improving autoregressive video models. Emerging vision-language reward models further strengthen post-training with accurate rewards, but their long chain-of-thought inference substantially raises the associated costs, while the pursuit of long videos prolongs policy training. Despite these rising costs, existing video RL systems still adopt coarse-grained stage-centric execution, which stalls policy training until all reward evaluation finishes, replays every trajectory twice due to a further barrier within policy training, and induces load imbalance across GPUs. To address the challenges, we propose StageBreaker, a fine-grained data-dependency-driven scheduling framework, which schedules the true dataflow of an RL step rather than its stages. Specifically, StageBreaker overlaps policy training with reward evaluation by exploiting reward-separable policy training, and merges the two trajectory replays into one by leveraging loss-independent back-propagation. It further balances GPU load by scheduling computation at the finer granularity. Our evaluation results show that StageBreaker achieves a speedup of…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 视频生成模型的 RL 后训练成本持续上升：视觉语言奖励模型的长思维链推理推高奖励评估开销，长视频训练延长策略更新周期，而现有系统仍采用粗粒度、按阶段串行的执行方式，导致 GPU 负载不均。</p>
+<p><strong>方法</strong> 提出 StageBreaker，一种细粒度、数据依赖驱动的调度框架：利用奖励可分离的策略训练将策略更新与奖励评估重叠执行，借助损失无关的反向传播将两次轨迹回放合并为一次，并在更细粒度上调度计算以均衡 GPU 负载。</p>
+<p><strong>关键数字</strong> 相比按阶段串行执行（stage-centric），StageBreaker 取得最高 1.41× 加速。</p>
+<p><strong>为什么值得看</strong> 把 RL step 的真实数据流而非阶段作为调度粒度，直击视频 RL 训练中的串行瓶颈与资源浪费，对做大规模多模态后训练系统的人有直接参考价值。</p>
+<p><a href="https://arxiv.org/abs/2610.16691">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.16691">阅读原文 ↗</a></p>
 </body>
 </html>

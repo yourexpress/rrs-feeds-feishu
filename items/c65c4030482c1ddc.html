@@ -22,9 +22,11 @@
 <h1>TILE: Bridging LLMs and Table Foundation Models for Tabular Learning with Strings</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Real-world tables are often heterogeneous, combining numerical features with free-form string columns.</p>
-<blockquote><p>Real-world tables are often heterogeneous, combining numerical features with free-form string columns. Table foundation models (TFMs) excel on numerical tables but require strings to be encoded numerically, while large language models (LLMs) hold semantic knowledge but are not designed for tabular predictions. Most existing bridges use LLMs as plug-in encoders for cell strings, yet how to extract representations effectively for tabular learning remains underexplored. We show that the interface between LLMs and tables matter as much as the LLM itself. Applied cell-wise, larger LLMs do not give better features. With our interface, the same LLMs improve steadily with size. TILE (Table-Interfaced LLM Embeddings) combines four ingredients: row serialization to provide cross-column context, intermediate-layer extraction to avoid layers specialized for next-token prediction, columnar pooling to remove mean pooling's length bias, and by-pass features to route numbers and categories past the LLM. Paired with TFMs, TILE sets a new state of the art for tables with strings. Across 100 datasets, it beats the strongest baseline on 89% of splits, with gains across 7 LLMs and 10 tabular learners, …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 真实表格常混合数值特征与自由文本列：表格基础模型（TFM）擅长数值但需把字符串编码成数值，LLM 有语义知识却非为表格预测设计；现有桥接多用 LLM 作为字符串编码器，但如何有效提取表征研究不足。</p>
+<p><strong>方法</strong> 提出 TILE（Table-Interfaced LLM Embeddings），四个关键组件：行序列化提供跨列上下文、中间层提取避开专用于下一个 token 预测的层、列向池化消除均值池化的长度偏差、旁路特征让数字与类别绕过 LLM；与 TFM 配合处理含字符串表格。</p>
+<p><strong>关键数字</strong> 在 100 个数据集上于 89% 的 splits 击败最强基线；跨 7 个 LLM、10 个表格学习器都有一致提升；在 108 数据集的 STRABLE 基准上排名第一；逐 cell 应用时更大的 LLM 并不带来更好特征，而用 TILE 接口后同批 LLM 随规模稳定提升。</p>
+<p><strong>为什么值得看</strong> 证明「LLM 与表格之间的接口」与 LLM 本身同等重要，给出四个可复用的工程组件，对含字符串表格的预测任务实用性强。</p>
+<p><a href="https://arxiv.org/abs/2610.17065">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.17065">阅读原文 ↗</a></p>
 </body>
 </html>
