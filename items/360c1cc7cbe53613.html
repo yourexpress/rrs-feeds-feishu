@@ -22,9 +22,11 @@
 <h1>BOLT: Multi-Bottleneck Bound-Guided Learning for Flexible Job-Shop Scheduling with Time Lags and Resource-Coupled Transport</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Flexible job-shop scheduling becomes resource-coupled when a scarce vehicle fleet moves jobs between stations, because the schedule sets the transport waits.</p>
-<blockquote><p>Flexible job-shop scheduling becomes resource-coupled when a scarce vehicle fleet moves jobs between stations, because the schedule sets the transport waits. BOLT (bound-oriented learning for transport-coupled scheduling) builds a lower bound from chain, machine-capacity, and fleet-capacity relaxations. The bound equals the makespan at termination, so its per-step changes form a reward that sums to a constant minus the makespan. Because it never exceeds the attainable makespan, each candidate's bound increase is a proven rise of the makespan floor, which the policy reads as a price. The root bound certifies a completed schedule's suboptimality gap without a solver. On industry-motivated 10-module prefabricated-construction instances, explicit transport coupling outperforms a transport-penalty policy in every tested cell where loaded moves occupy at least 66% of fleet time and in none at or below 56%. Across five zero-shot 50- and 80-module production batches, BOLT outperforms the best dispatching-rule pair on four and the penalty policy on the three with long moves. In the three-vehicle 80-module batch, its mean makespan is 13.0% below the best pair and 4.2% below an hour-budget co…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 稀缺车队在站点间搬运作业的柔性作业车间调度（资源耦合传输），调度直接决定运输等待。</p>
+<p><strong>方法</strong> 提出 BOLT：从链松弛、机器容量与车队容量松弛构建下界，该下界在终止时恰好等于 makespan，其每步变化构成总和为"常数减 makespan"的奖励，策略把候选解下界上升视为价格；根下界可在无求解器情况下证明完工调度的次优 gap。</p>
+<p><strong>关键数字</strong> 在 80 模块三车批次中，平均 makespan 比最佳调度规则对低 13.0%、比小时预算约束编程求解器低 4.2%（求解器证明 gap 平均 34%）；单事件决策仅需 2.3–5.9 ms（单核）。</p>
+<p><strong>为什么值得看</strong> 把下界本身变成可学习信号并给出可证明的次优性度量，运输耦合场景收益明确。</p>
+<p><a href="https://arxiv.org/abs/2610.22433">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22433">阅读原文 ↗</a></p>
 </body>
 </html>

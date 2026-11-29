@@ -22,9 +22,11 @@
 <h1>Asymptotically Exact Negative Guidance of Diffusion Models via Positive-Unlabeled Learning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Negative guidance of diffusion models generates samples that avoid an undesired condition, specified either by reference samples or by a conditional score alongside an unconditional model.</p>
-<blockquote><p>Negative guidance of diffusion models generates samples that avoid an undesired condition, specified either by reference samples or by a conditional score alongside an unconditional model. Existing methods inject repulsive terms derived from local information at each sample, so the resulting sampler does not target an explicit density, and its bias cannot be systematically reduced by increasing computation. We instead present a negative-guidance method that samples from an explicit target density, which uniformly handles both reference-sample and score-based specifications and suppresses probability mass near the undesired condition with an avoidance strength that parametrizes the target density itself. Realizing this target requires estimating, at each diffusion timestep, how likely each sample is to belong to the undesired condition. We cast this estimation as a Positive-Unlabeled learning problem that admits lightweight online training along the diffusion trajectory, using condition samples as positives and diffusion particles as unlabeled data. Because the guided particles drift from the unconditional marginal, we further correct the residual mismatch via Sequential Monte Carlo…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 扩散模型负引导的现有方法在每步注入基于局部信息的排斥项，不对应显式密度，偏差无法靠增加计算系统消除。</p>
+<p><strong>方法</strong> 提出从显式目标密度采样的负引导方法，统一处理参考样本与基于分数的设定；把"样本属于不希望条件"的估计建模为正-未标注（PU）学习，沿扩散轨迹轻量在线训练，并用序贯蒙特卡洛修正引导粒子漂移造成的残差失配，在粒子极限下渐近精确。</p>
+<p><strong>关键数字</strong> 在高斯混合上逼近真值目标；在回避效果与生成质量、分布偏差、多样性等权衡上帕累托支配现有方法（含预训练分数网络的图像生成设定）。</p>
+<p><strong>为什么值得看</strong> 把负引导从启发式提升为有显式目标密度、偏差可系统降低的方法。</p>
+<p><a href="https://arxiv.org/abs/2610.19802">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19802">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>Beyond Distribution Matching: Selective Margin Preservation for Supervised Fine-Tuning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Supervised fine-tuning (SFT) changes logit margins among non-target tokens at teacher-forced prefixes.</p>
-<blockquote><p>Supervised fine-tuning (SFT) changes logit margins among non-target tokens at teacher-forced prefixes. Matching a local reference distribution keeps those probabilities and also penalizes margin expansions. We ask whether a soft auxiliary can preserve selected local non-target margin relations without freezing that distribution. We introduce \textbf{Selective Rank-Preserving SFT (SRP-SFT)}, a soft margin target: a hinge on reference-scaled lower bounds for pairs from the reference's top-$K$ non-target tokens, applied at fixed teacher-forced prefixes. The hinge stops once the requested bound is met. We derive the KL cost of violating a margin, characterize the feasible region and its conditional utility, and give a finite-step condition for reducing aggregate violations. In one-epoch experiments on Qwen3-4B-Base and UltraFeedback, this target raises MATH-500 and code-generation scores over CE and LP-SFT at all three training seeds. At seed 1234, MATH-500 pass@1 rises from 49.56\% to 54.56\% and the four-metric code mean rises from 65.91\% to 69.50\% relative to LP-SFT. Ranking controls, held-out cache diagnostics, sensitivity sweeps, and six additional backbones show where these sco…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 监督微调（SFT）会改变教师强制前缀下非目标 token 的 logit 间距；匹配局部参考分布虽保留概率，却也惩罚了间距扩张。</p>
+<p><strong>方法</strong> 提出选择性保秩 SFT（SRP-SFT）：对参考分布 top-K 非目标 token 的配对施加"参考缩放下界"上的 hinge 软目标，只作用于固定教师强制前缀，目标满足即停；并推导违反间距的 KL 代价与可行域。</p>
+<p><strong>关键数字</strong> Qwen3-4B-Base + UltraFeedback 单轮实验：seed 1234 下 MATH-500 pass@1 从 49.56% 升至 54.56%，四指标代码均值从 65.91% 升至 69.50%（相对 LP-SFT），三个种子一致提升。</p>
+<p><strong>为什么值得看</strong> 以软目标替代冻结参考分布，为 SFT 的间距调控提供了可解释、可量化代价的替代方案。</p>
+<p><a href="https://arxiv.org/abs/2610.19685">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19685">阅读原文 ↗</a></p>
 </body>
 </html>

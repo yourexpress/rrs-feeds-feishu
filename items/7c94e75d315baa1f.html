@@ -22,9 +22,11 @@
 <h1>Beyond Static Positional Encoding: Bayesian Time-aware Attention for Non-Stationary Long-term Time Series Forecasting</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Transformers have demonstrated strong performance in long-term time series forecasting (LTSF), yet modeling non-stationary temporal dependencies remains challenging.</p>
-<blockquote><p>Transformers have demonstrated strong performance in long-term time series forecasting (LTSF), yet modeling non-stationary temporal dependencies remains challenging. In this paper, we interpret self-attention as a Bayesian posterior over attended positions, combining a content-based prior induced by scaled dot-product similarity with a temporal-evidence likelihood induced by positional encoding. This formulation provides a probabilistic interpretation of how positional encoding shapes the temporal dependencies captured by self-attention. Building on this perspective, we derive a population-level evidence lower bound (ELBO) that characterizes the role of positional encoding in forecasting weakly stationary time series. Our analysis further highlights a limitation of static positional encoding: when temporal dependence structures vary across input windows, a fixed temporal bias must accommodate heterogeneous dynamics and can therefore be suboptimal for non-stationary forecasting. Motivated by this analysis, we propose Bayesian Time-aware Attention (BTA), which employs a mixture-of-experts (MoE) router to adaptively combine temporal kernels and generate input-conditioned, head-specifi…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> Transformer 在长期时序预测中表现强劲，但静态位置编码难以建模跨窗口变化的非平稳时序依赖。</p>
+<p><strong>方法</strong> 将自注意力解释为贝叶斯后验：内容先验由缩放点积相似度给出，时序证据似然由位置编码给出；据此推导刻画位置编码作用的总体 ELBO，并提出贝叶斯时序感知注意力（BTA），用 MoE 路由器自适应组合时序核、生成输入条件化且逐头不同的位置偏置。</p>
+<p><strong>关键数字</strong> 在多个标准 LTSF 基准上，BTA 跨多种 Transformer 骨干一致提升预测性能，计算开销适度、训练稳定。</p>
+<p><strong>为什么值得看</strong> 为位置编码提供概率论解释，从理论上说明静态编码在非平稳场景的局限并给出可落地的改进。</p>
+<p><a href="https://arxiv.org/abs/2610.19603">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19603">阅读原文 ↗</a></p>
 </body>
 </html>

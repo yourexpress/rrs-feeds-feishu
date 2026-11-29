@@ -22,9 +22,11 @@
 <h1>Augment the Cache, Replace the Activation: A 2x2 Study of Internal-State Sharing</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Multi-agent systems built from frozen language models communicate through text, which discards the internal state the sender already computed and makes the receiver pay to rebuild it.</p>
-<blockquote><p>Multi-agent systems built from frozen language models communicate through text, which discards the internal state the sender already computed and makes the receiver pay to rebuild it. Work on internal channels avoids that cost, framing the problem as transfer: agent A sends information to agent B. Every agent pair that must communicate needs its own transfer bridge, and every agent added to a system needs a new bridge fitted against each previous agent. We reframe this problem as sharing: an agent publishes its internal state once into a pool, and every peer reads that pool through a single mechanism fitted to no sender in particular, so adding an agent adds a publisher and no new bridge. Whereas the carrier of the internal state and the fusion mechanism are usually chosen independently in the literature, our main finding is that these two choices are coupled; the deciding factor is where the carrier enters the receiver's computation. Consumability is a property of the receiving computation rather than of the representation. We find that the key-value (KV) cache must be augmented rather than swapped in: the receiver cross-attends over a peer's cache while keeping its own, and with …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 冻结语言模型构成的多智能体系统靠文本通信，丢弃了发送方已算好的内部状态；现有"内部信道"方案按逐对传输处理，每加一个智能体就要新增一批桥。</p>
+<p><strong>方法</strong> 重构为共享：智能体把内部状态发布到公共池，所有对等方经单一机制读取。核心发现是状态载体与融合机制的选择相互耦合，取决于载体进入接收方计算的位置。</p>
+<p><strong>关键数字</strong> KV 缓存应"增广"：接收方交叉注意于对等方缓存、保留自身缓存，仅需一个小查询侧适配器即可匹配直接读源文档的精度；激活则应直写接收方，无桥、无适配器、无训练效果更优。</p>
+<p><strong>为什么值得看</strong> 给出清晰设计规则"增广 KV 缓存、替换激活"，一个适配器可服务未训练过的发布者，可扩展性思路值得借鉴。</p>
+<p><a href="https://arxiv.org/abs/2610.22026">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22026">阅读原文 ↗</a></p>
 </body>
 </html>
