@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 24 KB assembly OS boots Qwen3-0.6B in 74 ms and claims 54% over llama.cpp</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>A 24 KB assembly OS boots Qwen3-0.6B in 74 ms and claims 54% over llama.cpp</h1>
+<p class="meta-line">Traictory · 2026-11-29 · 官方公告 / 每日精选</p>
+
+<p><strong>核心话题</strong>：一个 24 KB 纯 x86-64 汇编 OS 启动 Qwen3-0.6B 推理，宣称比 llama.cpp 快 54%。</p>
+<p><strong>要点</strong>：作者 Alexey Fateev 手写 24,252 字节 Multiboot 内核（无 C/无 libc），74–94 ms 进入 64 位长模式，映射 614 MiB Q8_0 权重，通过 VGA/PS2/串口做多轮对话；仓库含裸机 OS、14,712 字节 Linux ELF 推理二进制与小型 GPT 训练器；RMSNorm/RoPE/softmax 手写 AVX2+FMA+F16C，int8 量化矩阵走 vpmaddubsw，2 MiB 巨页额外贡献约 10% 提速。</p>
+<p><strong>关键数字</strong>：54% 峰值来自单机（EPYC 7642、Q8_0、34-token 提示、64 生成 token、三次平均）；其 Linux 汇编版在 1–40 线程下比 llama.cpp 快 18%–36%；输出与 PyTorch FP32 余弦相似度 0.99965，跨线程数 bit-exact。</p>
+<p><strong>为什么值得看</strong>：汇编级推理内核的极端工程案例，也提示增益主体可能来自 int8 kernel 与模型格式而非去掉 OS。</p>
+<p>原文：<a href="https://traictory.com/news/2026-11-29-asm-llm-os-54-percent-faster">A 24 KB assembly OS boots Qwen3-0.6B in 74 ms and claims 54% over llama.cpp</a></p>
+<p><a class="origin" href="https://traictory.com/news/2026-11-29-asm-llm-os-54-percent-faster">阅读原文 ↗</a></p>
+</body>
+</html>

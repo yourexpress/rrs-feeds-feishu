@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a 180B MoE Fits on a Laptop: The Memory Math Behind POCKET-Darwin-180B (111.3 GB, 3B Active)</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>How a 180B MoE Fits on a Laptop: The Memory Math Behind POCKET-Darwin-180B (111.3 GB, 3B Active)</h1>
+<p class="meta-line">VIDRAFT (DEV Community) · 2026-11-28 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fquickchart.io%2Fchart%3Fw%3D1000%26h%3D420%26bkg%3Dwhite%26c%3D%257B%2522type%2522%253A%2522bar%2522%252C%2522data%2522%253A%257B%2522labels%2522%253A%255B%2522Darwin-180B-RSI-R3%2520BF16%2522%252C%2522POCKET-Darwin-180B%2520Q4%2522%255D%252C%2522datasets%2522%253A%255B%257B%2522data%2522%253A%255B360.0%252C111.3%255D%252C%2522backgroundColor%2522%253A%255B%2522%252394a3b8%2522%252C%2522%25233b5bdb%2522%255D%257D%255D%257D%252C%2522options%2522%253A%257B%2522legend%2522%253A%257B%2522display%2522%253Afalse%257D%252C%2522title%2522%253A%257B%2522display%2522%253Atrue%252C%2522text%2522%253A%2522Model%2520size%2520on%2520disk%2520%2528GB%2529%253A%2520BF16%2520vs%2520Q4%2520GGUF%2522%252C%2522fontSize%2522%253A22%257D%252C%2522plugins%2522%253A%257B%2522datalabels%2522%253A%257B%2522anchor%2522%253A%2522end%2522%252C%2522align%2522%253A%2522end%2522%252C%2522font%2522%253A%257B%2522size%2522%253A18%252C%2522weight%2522%253A%2522bold%2522%257D%257D%257D%252C%2522scales%2522%253A%257B%2522yAxes%2522%253A%255B%257B%2522ticks%2522%253A%257B%2522beginAtZero%2522%253Atrue%257D%257D%255D%257D%257D%257D" alt="" referrerpolicy="no-referrer">
+<p><strong>核心话题</strong>：POCKET-Darwin-180B 如何把 180B 稀疏 MoE 模型装进笔记本——内存数学、量化方案与实测速度。</p>
+<p><strong>要点</strong>：模型每 token 激活约 3B 参数（512 专家路由 10 个），以 UD-Q4_K_XL 四分片 GGUF 打包为 111.3 GB（BF16 为 360 GB，压缩 3.2 倍）；128 GB 统一内存、96 GB CPU 服务器或笔记本 SSD 均可运行；文章给出 llama.cpp 具体命令与 VIDRAFT 在 CPU 服务器和混合笔记本上的实测速度。</p>
+<p><strong>关键数字</strong>：MMLU-Pro 2000 题子集 GGUF 得分 87.65%，与 BF16 持平（配对差 +0.00 pp）；SuperGPQA 1000 题配对均值差 +2.45 pp（95% CI [+1.54, +3.36]）；CPU 服务器 18.4–21.0 tok/s、混合笔记本 4.17 tok/s；生成 token 数比 R3 版少 13%（几何均值）。</p>
+<p><strong>为什么值得看</strong>：量化保精度 + MoE 稀疏性的组合实证，本地部署 180B 级模型的完整参考。</p>
+<p>原文：<a href="https://dev.to/ai_openfree_b23025ef075cf/how-a-180b-moe-fits-on-a-laptop-the-memory-math-behind-pocket-darwin-180b-1113-gb-3b-active-2428">How a 180B MoE Fits on a Laptop: The Memory Math Behind POCKET-Darwin-180B</a></p>
+<p><a class="origin" href="https://dev.to/ai_openfree_b23025ef075cf/how-a-180b-moe-fits-on-a-laptop-the-memory-math-behind-pocket-darwin-180b-1113-gb-3b-active-2428">阅读原文 ↗</a></p>
+</body>
+</html>

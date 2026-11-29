@@ -22,9 +22,11 @@
 <h1>When Dynamic Scaling Fails: A Scale-State Feedback Governs Recurrent-State Quantization in Linear-Attention and SSM LLMs</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Linear-attention and state-space LLMs carry long context in a fixed-size recurrent state, and quantizing that state is the natural way to cut its cost during long decode.</p>
-<blockquote><p>Linear-attention and state-space LLMs carry long context in a fixed-size recurrent state, and quantizing that state is the natural way to cut its cost during long decode. Unlike a weight tensor, the state is rewritten at every step, so a quantizer applied at each step sits inside the recurrence and its errors compound. INT4 that leaves synthetic recall perfectly intact at the start destroys it a thousand steps later. The mechanism is a feedback between the quantizer scale and the state it is derived from. Yoking that scale to a full-precision reference removes the resulting norm explosion entirely, yet recovers only 1.8 of the 5.4 nats lost, so numerical instability and functional degradation are separable failures. The remainder is a resolution problem that locating outliers does not solve, since every outlier-aware scheme here loses to plain persistent scaling. Allocating bits across layers does help, but under article-disjoint splits a learned allocation collapses onto the trivial rule of protecting the first few layers. Run out to 32K, group-wise INT4 is worth no more than discarding the state. Contain the scale rather than locate outliers, and report the decode horizon at whic…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：线性注意力/SSM 模型的循环状态每次解码都被重写，逐步入量化使误差在递归内累积——量化的状态如何在长解码中退化？</p>
+<p><strong>方法</strong>：识别量化器尺度与状态之间的反馈机制，测试把尺度锚定到全精度参考、逐层比特分配、异常值定位等方案。</p>
+<p><strong>关键数字</strong>：INT4 在开始完美保留合成召回，一千步后完全破坏；锚定全精度参考彻底消除范数爆炸，但只恢复 5.4 nats 中的 1.8——数值不稳定与功能退化是可分离的失败；所有异常值感知方案都不如朴素持久缩放；32K 步下分组 INT4 与丢弃状态等价。</p>
+<p><strong>为什么值得看</strong>：揭示"控制尺度而非定位异常值"这一反直觉结论，并呼吁报告位宽被认证的解码视界。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.15139">When Dynamic Scaling Fails: A Scale-State Feedback Governs Recurrent-State Quantization</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15139">阅读原文 ↗</a></p>
 </body>
 </html>

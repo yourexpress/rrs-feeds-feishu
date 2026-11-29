@@ -22,9 +22,11 @@
 <h1>ULPack: Reference-Conditioned Lossless Compression of Checkpoint Trajectories</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Studying model training requires checkpoint trajectories, whose storage cost limits temporal resolution.</p>
-<blockquote><p>Studying model training requires checkpoint trajectories, whose storage cost limits temporal resolution. Although adjacent checkpoints are numerically close, existing lossless codecs either operate on XOR bit patterns or ignore trajectory-specific conditional structure. We show that a reference weight's exponent predicts the bit length of its displacement in ordered floating-point space without side information. We introduce \textbf{ULPack}, a lossless codec which exploits this dependence by conditioning entropy models of ordered-integer residuals on the reference exponent. Across bfloat16, float16, and float32 trajectories, ULPack reduces storage by up to 27\% against ZipNN, 21\% against zstd-19, and 11.5\% against FM-Delta. Across two dense trajectories, compression improves as updates shrink and reference conditioning strengthens, while near uniform low-order bits set the remaining compression floor and earlier checkpoints add little information.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：训练检查点轨迹相邻数值接近，能否利用"参考权重的指数预测位移位长"这一结构做无损压缩？</p>
+<p><strong>方法</strong>：ULPack 以参考权重指数为条件，对有序整数残差建立熵模型，无需边信息即可压缩浮点轨迹。</p>
+<p><strong>关键数字</strong>：bfloat16/float16/float32 轨迹上存储最高减少 27%（对 ZipNN）、21%（对 zstd-19）、11.5%（对 FM-Delta）；更新越小、参考条件化越强压缩越好。</p>
+<p><strong>为什么值得看</strong>：检查点存储是训练时间分辨率的瓶颈，无损且即插即用的压缩方案直接降低存储成本。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.14184">ULPack: Reference-Conditioned Lossless Compression of Checkpoint Trajectories</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.14184">阅读原文 ↗</a></p>
 </body>
 </html>

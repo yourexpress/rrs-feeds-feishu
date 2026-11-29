@@ -22,9 +22,11 @@
 <h1>Two For The Price Of One: Curvature-Aware Pruning Preserves Influence Functions Too</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Post-training pruning enables efficient deployment, but conventional methods do not explicitly preserve internal-gradient alignment between sparse and dense models.</p>
-<blockquote><p>Post-training pruning enables efficient deployment, but conventional methods do not explicitly preserve internal-gradient alignment between sparse and dense models. We study novel connections between downstream performance of compressed models and the ability to retain gradient information via influence-function preservation. Central to this connection is a curvature-aware objective that accounts for both layer activations and backpropagated gradients. Despite its promise, this objective remains underexplored in pruning due to a lack of efficient solvers. We introduce $\texttt{CACTUS}$, a novel ADMM-based optimizer supporting both pruning and sparse-plus-low-rank decompositions of pre-trained weights. Compared to LLM-Surgeon which targets the same objective, $\texttt{CACTUS}$ can achieve over an order-of-magnitude speedup. At $50\%$ pruning of Qwen3-4B, $\texttt{CACTUS}$ reduces the C4 perplexity gap to the dense model by $45\%$, improves compressed-to-dense per-sample gradient cosine similarity on WikiText-2 from $0.670$ to $0.755$, and runs over $28\times$ faster than LLM-Surgeon on substantially weaker hardware. By preserving influence functions, $\texttt{CACTUS}$ supports effec…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：后训练剪枝在追求下游性能时，能否同时保留稀疏与稠密模型间的梯度对齐（影响力函数）？</p>
+<p><strong>方法</strong>：提出 CACTUS，基于 ADMM 的优化器，支持剪枝与稀疏加低秩分解，目标函数同时考虑层激活与反向传播梯度（曲率感知）。</p>
+<p><strong>关键数字</strong>：Qwen3-4B 50% 剪枝下 C4 困惑度差距较稠密模型降 45%；WikiText-2 每样本梯度余弦相似度从 0.670 提到 0.755；比 LLM-Surgeon 快 28× 以上；Llama-3.2-3B 用 CACTUS 选的 5% 数据微调，BIG-Bench Hard 达 49.44%（ALPS 47.22%、稠密选择 49.54%）。</p>
+<p><strong>为什么值得看</strong>：剪枝与数据选择一次解决，压缩模型还能反哺训练数据挑选，工程价值高。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.18516">Two For The Price Of One: Curvature-Aware Pruning Preserves Influence Functions Too</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.18516">阅读原文 ↗</a></p>
 </body>
 </html>

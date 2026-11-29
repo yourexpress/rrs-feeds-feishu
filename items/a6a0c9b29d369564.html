@@ -22,9 +22,11 @@
 <h1>Vesta: Queueing-Aware LLM Scheduling for Real-World Workloads</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Agentic applications generate multi-turn sequences of LLM requests, with each new turn extending the context accumulated from prior interactions and tool calls.</p>
-<blockquote><p>Agentic applications generate multi-turn sequences of LLM requests, with each new turn extending the context accumulated from prior interactions and tool calls. Prefix caching reuses the KV cache of earlier turns and avoids redundant prefill, but routing every turn to its cache-affine instance can create severe local queues while capacity remains idle elsewhere. Remote KV cache access relaxes this tension, yet migrating execution adds transfer work and is harmful when the cluster is already congested. Thus, deciding where to execute a request requires reasoning jointly about cache locality, queueing, and the current operating point of the cluster. We present Vesta, a queueing-aware scheduler for distributed agentic LLM serving. Vesta assigns each session a stable holder for its authoritative KV cache while independently selecting an executor for every request. Grounded in classical queueing theory, its objective accounts for backlog, reusable prefixes, KV cache transfer, and the queueing externality of additional service demand; it migrates execution to recover idle capacity when beneficial and favors placements that add the least prefill and transfer work as congestion rises. Vest…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：agentic 应用多轮请求依赖前缀缓存复用 KV，但每轮路由到缓存亲和实例会形成局部队列、浪费空闲容量——如何联合考虑缓存局部性、排队与集群负载做调度？</p>
+<p><strong>方法</strong>：Vesta 为每个会话分配稳定 holder 持有权威 KV 缓存，同时独立为每请求选执行器；基于经典排队论的目标函数综合积压、可复用前缀、KV 迁移与额外服务需求的排队外部性，拥塞加剧时优先选择 prefill 与迁移开销最小的放置，并在长度桶间迁移可复用前缀避免冷启动。</p>
+<p><strong>关键数字</strong>：真实 agentic 负载下 PD 共置部署吞吐提升 14.0%、平均 TTFT 降 57.8%；PD 分离部署在同等吞吐下平均 TTFT 最高降 18.1%、P99 TTFT 最高降 29.0%。</p>
+<p><strong>为什么值得看</strong>：调度器级优化，直接缓解 agentic 长上下文场景的排队与冷启动痛点。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.14686">Vesta: Queueing-Aware LLM Scheduling for Real-World Workloads</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.14686">阅读原文 ↗</a></p>
 </body>
 </html>

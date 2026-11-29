@@ -22,9 +22,11 @@
 <h1>ZOIF: Zeroth-Order Influence Function Estimation for LLM Data Selection Using Only Forward Passes</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Influence functions enable principled data selection for large language models (e.g., identifying influential training samples for model editing, debugging, or efficient fine-tuning).</p>
-<blockquote><p>Influence functions enable principled data selection for large language models (e.g., identifying influential training samples for model editing, debugging, or efficient fine-tuning). However, scaling IFs to LLMs is hindered by the intractability of billion-scale Hessian matrices and the prohibitive memory overhead of backpropagation (BP). While many classical IF approximations reduce Hessian complexity, they still rely on BP for gradient computation, requiring massive storage for intermediate activations that impedes practical data selection at scale. To address this, we propose ZOIF, a zeroth-order framework for influence estimation that operates entirely via forward passes, enabling memory-efficient data selection under resource constraints. ZOIF decomposes influence estimation into three BP-free stages: (1) approximating the average proxy gradient via zeroth-order estimation; (2) reformulating and solving the inverse Hessian-vector product as an auxiliary zeroth-order optimization to bypass explicit inversion; and (3) deriving per-sample influence scores via a forward finite difference along the previously computed parameter update direction. Experiments show that ZOIF selects …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：影响力函数（IF）是 LLM 数据选择的原理性工具，但海森矩阵不可解、反向传播内存开销大——能否只用前向传播做影响力估计？</p>
+<p><strong>方法</strong>：ZOIF 三步全免 BP：零阶估计平均代理梯度；把逆海森-向量积重构成辅助零阶优化绕过显式求逆；沿参数更新方向做前向有限差分得每样本影响力分数。</p>
+<p><strong>关键数字</strong>：选出的数据子集下游效用与基线相当、部分场景超越，峰值内存显著更低、总计算时间可比。</p>
+<p><strong>为什么值得看</strong>：零阶方案把数据选择的内存门槛大幅拉低，资源受限场景可直接受益。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.15336">ZOIF: Zeroth-Order Influence Function Estimation for LLM Data Selection Using Only Forward Passes</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.15336">阅读原文 ↗</a></p>
 </body>
 </html>

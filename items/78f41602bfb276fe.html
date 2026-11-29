@@ -22,9 +22,11 @@
 <h1>VH-GPO: Verified Handoff for LLM Agent Reinforcement Learning</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Group-relative reinforcement learning methods such as GRPO train large language model (LLM) agents by comparing rollouts for the same task.</p>
-<blockquote><p>Group-relative reinforcement learning methods such as GRPO train large language model (LLM) agents by comparing rollouts for the same task. When every trajectory in a group fails with the same reward, relative advantages collapse toward zero, leaving no useful learning signal. A frozen teacher can recover from a student-visited state, but letting it complete the task makes the recovered suffix entirely teacher-generated. We ask: after repairing a student failure, when should control return to the student? We propose outcome-verified teacher-student handoff, instantiated in Verified Handoff for Group Policy Optimization (VH-GPO). The teacher provides enough support to reach a state from which the student can succeed, then returns control so that successful experience is again student-generated. Given an environment-verified teacher recovery, VH-GPO selects the earliest independently confirmed handoff point found within a bounded search budget. With Qwen2.5-1.5B, VH-GPO increases success rates over GRPO from 59.38% to 94.79% on ALFWorld and from 71.62% to 77.34% on WebShop. Improvements also hold with the 7B student, for which additional teacher and student output tokens amount to 1.…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：GRPO 等组相对强化学习在同组轨迹全部同样失败时优势趋零、无学习信号；教师修复学生失败后，何时把控制权交还学生？</p>
+<p><strong>方法</strong>：VH-GPO（结果验证的师生交接）：教师提供足够支持让学生到达可成功状态后交还控制；在给定搜索预算内选择最早经环境验证的交接点，保证成功经验仍由学生生成。</p>
+<p><strong>关键数字</strong>：Qwen2.5-1.5B 在 ALFWorld 成功率 59.38%→94.79%、WebShop 71.62%→77.34%；7B 学生下教师与学生额外输出 token 仅占常规 rollout 的 1.77% 与 2.61%。</p>
+<p><strong>为什么值得看</strong>：用最少的教师干预修复 RL 失败并保住学生自主能力，开销占比极小，实用性强。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.14000">VH-GPO: Verified Handoff for LLM Agent Reinforcement Learning</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.14000">阅读原文 ↗</a></p>
 </body>
 </html>

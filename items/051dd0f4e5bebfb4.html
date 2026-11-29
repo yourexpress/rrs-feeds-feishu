@@ -22,9 +22,11 @@
 <h1>Tremulant: Latency in Serverless Platforms beyond the 99th Percentile</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Function-as-a-Service (FaaS) increases developer productivity by removing operational concerns such as managing hardware and software runtimes.</p>
-<blockquote><p>Function-as-a-Service (FaaS) increases developer productivity by removing operational concerns such as managing hardware and software runtimes. Because function instances are started on demand, some requests must wait for a new instance, called a cold start. These are a common obstacle to more widespread adoption of FaaS, as they lead to unpredictable latency spikes that are not acceptable for some use cases. To solve this, many cold start optimizations have been implemented. However, comparatively little attention has been directed towards the slowest warm starts. With improvements in cold start times, slow warm starts emerge as a new problem for extreme tail events. By analyzing a dataset of several million requests across seven FaaS platforms, we show that the long tail of slow warm starts can be hundreds of times slower than their median performance, while a virtual machine we use as a baseline is substantially more consistent. We confirm this across four independent public datasets spanning 2020 to 2025, so the effect is neither new nor specific to one platform. Moreover, the warm share among the slowest calls starts to rise again at the highest percentiles: the most extreme l…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：FaaS 平台冷启动优化已成熟，但最慢的<strong>温启动</strong>（warm start）长尾是否成为新的极端延迟来源？</p>
+<p><strong>方法</strong>：分析七个 FaaS 平台数百万请求，对比慢温启动与中位数性能，并用 2020–2025 年四个独立公开数据集交叉验证；以虚拟机作一致性基线。</p>
+<p><strong>关键数字</strong>：慢温启动长尾可比中位数慢数百倍；最高百分位处温启动占比重新上升，说明最极端延迟不只是冷启动；效应跨平台与时间稳定存在。</p>
+<p><strong>为什么值得看</strong>：把研究视野从冷启动转向被忽视的温启动长尾，提示仅靠冷启动优化无法消除极端延迟。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.18532">Tremulant: Latency in Serverless Platforms beyond the 99th Percentile</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.18532">阅读原文 ↗</a></p>
 </body>
 </html>

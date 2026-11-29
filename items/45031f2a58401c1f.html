@@ -22,9 +22,11 @@
 <h1>When Log Parsing Removes What Matters: Detecting Failures in Distributed GPU Workloads</h1>
 <p class="meta-line">arXiv · 2026-10-14 · 论文PDF</p>
 
-<p>Large AI models increasingly rely on distributed GPU execution, yet it remains unclear whether established failure analysis methods transfer effectively to this setting.</p>
-<blockquote><p>Large AI models increasingly rely on distributed GPU execution, yet it remains unclear whether established failure analysis methods transfer effectively to this setting. We introduce GF-Bench, a PyTorch-based framework and dataset for generating diverse failures in distributed GPU workloads. The framework supports extensible workload and fault-injection logic; based on this design, the current release targets failures visible in multi-GPU communication logs and provides 220 labeled two-GPU executions covering normal runs, CUDA out-of-memory fail-stop failures, and persistent straggler fail-slow failures. Using GF-Bench, we evaluate three sequence-based methods (DeepLog, LogAnomaly, and LogBERT) and the LLM-based LogPrompt on parsed logs, and additionally evaluate LogPrompt on raw logs. On parsed inputs, no method reliably detects both failure classes, and the highest overall F1 score is 0.667. Raw inputs raise the overall F1 score of in-context LogPrompt to 0.983, at 9.0x its average input-token usage and 8.7x its per-run cost. These results expose a substantial trade-off between effectiveness and efficiency: generic log parsing lowers operational cost but discards the distributed …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：既有故障分析方法能否迁移到分布式 GPU 工作负载？通用日志解析是否丢掉了检测所需的关键上下文？</p>
+<p><strong>方法</strong>：引入 GF-Bench（PyTorch 框架+数据集），支持可扩展负载与故障注入；在解析日志上评估 DeepLog/LogAnomaly/LogBERT 与 LLM 的 LogPrompt，并额外在原始日志上评估 LogPrompt。</p>
+<p><strong>关键数字</strong>：220 个带标注双 GPU 执行（正常、CUDA OOM 失败停止、持久 straggler 失败缓慢）；解析输入上无方法可靠检测两类故障，最高整体 F1 0.667；原始输入把 LogPrompt 的 F1 提到 0.983，代价是平均输入 token 9.0×、单次成本 8.7×。</p>
+<p><strong>为什么值得看</strong>：量化了"解析降成本 vs 保留分布式上下文"的取舍，为 GPU 故障检测提供可复现基准。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.14009">When Log Parsing Removes What Matters: Detecting Failures in Distributed GPU Workloads</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.14009">阅读原文 ↗</a></p>
 </body>
 </html>
