@@ -22,9 +22,11 @@
 <h1>Efficient Pairwise Difference Learning: A Comparative Study of Encoding Strategies and Training Pair Selection</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Pairwise Difference Learning for Classification (PDC) enhances supervised learning in low-data regimes by training a binary similarity classifier on pairs of instances rather than individual samples,</p>
-<blockquote><p>Pairwise Difference Learning for Classification (PDC) enhances supervised learning in low-data regimes by training a binary similarity classifier on pairs of instances rather than individual samples, effectively inflating the training set from $n$ to $O(n^2)$ examples. However, the PDC framework leaves critical implementation choices underspecified, particularly regarding input representation and pair selection strategies. This work systematically investigates these design decisions through extensive empirical evaluation. We compare four feature encoders (paired features, triplet with relative difference, absolute difference, and a novel triplet with absolute difference) alongside four pair selection strategies ranging from exhaustive to kernel-thinning-based schemes. Experiments across nearly 200 benchmark classification datasets using Decision Tree, Multilayer Perceptron, Gaussian Naive Bayes, and Support Vector Classifier as base models reveal that the proposed triplet with absolute difference encoder ($φ_{\mathrm{3dabs}}$) achieves the highest average F1 scores. More notably, restricting training to upper-triangle pairs reduces computational time by approximately 40% with negli…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 成对差分学习（PDC）在低数据分类中把训练集从 n 膨胀到 O(n²) 个样本对，但输入表示与训练对选择两个关键实现选择未被充分研究。</p>
+<p><strong>方法</strong> 系统对比 4 种特征编码器（配对特征、带相对差的三元组、绝对差、新提出的带绝对差的三元组 φ3dabs）× 4 种训练对选择策略（穷举到基于 kernel thinning）；在近 200 个基准分类数据集上用决策树、MLP、高斯朴素贝叶斯、SVC 做基模型评估。</p>
+<p><strong>关键数字</strong> φ3dabs 平均 F1 最高；只用上三角对训练计算时间约省 40% 且精度损失可忽略；kernel thinning 无精度收益反而显著增加开销；PDC 配置在 94% 测试情形优于基模型，但无单一配置全面占优。</p>
+<p><strong>为什么值得看</strong> 把 PDC 的工程决策（编码、选对）系统测了一遍，给出省 40% 算力的实用默认配置。</p>
+<p><a href="https://arxiv.org/abs/2610.21644">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21644">阅读原文 ↗</a></p>
 </body>
 </html>

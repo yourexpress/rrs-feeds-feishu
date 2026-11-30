@@ -22,9 +22,11 @@
 <h1>Deep Generative Models for Phylogenetic Inference with Complex Evolutionary Processes</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Inference of phylogenetic trees from sequences plays a central role in understanding evolutionary relationships, with applications ranging from tracking pathogen spread to reconstructing the history of life.</p>
-<blockquote><p>Inference of phylogenetic trees from sequences plays a central role in understanding evolutionary relationships, with applications ranging from tracking pathogen spread to reconstructing the history of life. Conventionally, practitioners obtain posteriors over trees using likelihood-based methods like MCMC. However, likelihoods are only available for simple evolutionary models with restrictive assumptions. For realistic evolutionary models, inference using conventional methods is prohibitively expensive, inaccurate, or even impossible. In practice, practitioners settle for using as flexible a conventional method as possible, even though they expect it is misspecified. In principle, we could use simulation-based inference: simulate tree and sequence data from an evolutionary model and train a neural network to predict the posterior over trees given sequences. However it is a mathematical challenge to represent and train complex posterior distributions over trees. Here we present a flexible family of conditional generative models over trees. Our models iteratively build trees using three natural paradigms -- top-down, middle-out, or bottom-up -- and are trained using a discrete diffu…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 系统发育树推断：真实进化模型下似然方法（MCMC）不可行或不准确，能否用基于仿真的深度生成模型替代。</p>
+<p><strong>方法</strong> 提出一族树的灵活条件生成模型：用自上而下、自中而外、自下而上三种自然范式迭代建树，以离散扩散框架训练；模拟进化模型生成树与序列数据，训练网络直接预测序列条件下的树后验。</p>
+<p><strong>关键数字</strong> 在最多 65 个类群、&gt;10⁵ token 的真实与合成数据上，比此前最优仿真方法 Phyloformer 2 更准确地恢复 MCMC 后验；与常用但设定可能错误的 IQ-Tree 相比，简单数据上树估计相当，更真实数据上本方法稳定更准。</p>
+<p><strong>为什么值得看</strong> 把扩散生成模型带到系统发育推断，突破似然可用性的限制，病原追踪等场景有直接应用潜力。</p>
+<p><a href="https://arxiv.org/abs/2610.19053">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19053">阅读原文 ↗</a></p>
 </body>
 </html>

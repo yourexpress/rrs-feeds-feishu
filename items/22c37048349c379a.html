@@ -22,9 +22,11 @@
 <h1>Does On-Policy Distillation Need to Complete Every Rollout?</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>On-policy distillation (OPD) effectively transfers capabilities from a teacher to a student through feedback on student-generated rollouts.</p>
-<blockquote><p>On-policy distillation (OPD) effectively transfers capabilities from a teacher to a student through feedback on student-generated rollouts. However, generating complete student rollouts and computing teacher feedback for every token make OPD computationally expensive. We introduce Stochastic Truncated On-Policy Distillation (STOPD), which accelerates OPD by randomly truncating student rollouts and correcting the resulting sampling bias with blockwise inverse-probability weighting (IPW). At each training step, we sample a stopping position for each rollout before generation and let the student generate until that position or natural termination. We obtain teacher feedback on every generated token and use blockwise IPW to compensate for the lower probability of retaining later tokens while controlling the weights. We prove that this weighting preserves Vanilla OPD's gradient sum in expectation and derive one-step update-error bounds for SGD, Adam, and Muon. We evaluate STOPD across multiple teacher-student model pairs, task domains, and optimizers. STOPD reduces generated tokens by 25-48% while maintaining accuracy comparable to Vanilla OPD, achieving 1.3-2.2x training speedups.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 在线策略蒸馏（OPD）需要完成每一个 rollout 吗——完整 rollout 生成与逐 token 教师反馈的计算开销能否削减。</p>
+<p><strong>方法</strong> 提出 STOPD（Stochastic Truncated OPD）：随机截断学生 rollout，用分块逆概率加权（IPW）纠正截断引入的采样偏差——每步在生成前采样停止位置，学生生成到该位置或自然结束，教师对每个生成 token 给反馈，blockwise IPW 补偿后段 token 保留概率更低的问题；理论上证明该加权在期望上保持 vanilla OPD 的梯度总和，并给出 SGD/Adam/Muon 的一步更新误差界。</p>
+<p><strong>关键数字</strong> 生成 token 减少 25%~48%，准确率与 vanilla OPD 相当；训练加速 1.3~2.2×；跨多组师生模型对、任务域与优化器验证。</p>
+<p><strong>为什么值得看</strong> 截断 + 加权即可省近一半生成量且保精度，OPD 训练成本敏感场景的实用加速方案。</p>
+<p><a href="https://arxiv.org/abs/2610.21337">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21337">阅读原文 ↗</a></p>
 </body>
 </html>

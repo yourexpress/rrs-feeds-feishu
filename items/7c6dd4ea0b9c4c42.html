@@ -22,9 +22,11 @@
 <h1>Diagnosing GNN Failure Modes with Layer-Wise Probe Entropy</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Graph neural networks (GNNs) are typically evaluated only at their final layer, obscuring how task-relevant information evolves during message passing.</p>
-<blockquote><p>Graph neural networks (GNNs) are typically evaluated only at their final layer, obscuring how task-relevant information evolves during message passing. We introduce a post-hoc diagnostic that freezes a trained GNN, fits an independent linear probe to each layer, and tracks probe accuracy alongside normalized predictive entropy. Across real and synthetic graph settings, layer-wise probe entropy distinguishes beneficial, neutral, and harmful smoothing, a capability not demonstrated by existing geometric measures. Moreover, by comparing shallow and deep models, we show that the onset of entropy degradation separates the two main GNN failure modes: structural mismatch under heterophily, which appears from the earliest layers even in shallow models, and excessive-depth oversmoothing, which emerges only as propagation depth increases. These results establish probe-entropy trajectories as a tool for analyzing information flow in GNNs and motivate future work on adaptive depth selection and early-exit mechanisms.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> GNN 只在最后一层被评估，掩盖了消息传递过程中任务相关信息如何演化——能否定位 GNN 的失败模式发生在哪一层。</p>
+<p><strong>方法</strong> 提出事后诊断方法：冻结训练好的 GNN，在每层拟合独立线性探针，跟踪探针准确率与归一化预测熵；比较浅层与深层模型，观察熵退化的起始位置。</p>
+<p><strong>关键数字</strong> 摘要未给出单一数值；核心发现：熵退化起始点区分两种主要失败模式——异质性下的结构失配从最早层就出现（浅层模型也有），而过深导致的过平滑只在传播深度增加时才显现；层间探针熵能区分有益/中性/有害平滑，现有几何度量做不到。</p>
+<p><strong>为什么值得看</strong> 把「信息流在哪一层坏掉」变成可观测信号，为自适应深度选择与早退机制铺路。</p>
+<p><a href="https://arxiv.org/abs/2610.22595">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22595">阅读原文 ↗</a></p>
 </body>
 </html>

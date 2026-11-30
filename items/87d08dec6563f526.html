@@ -22,9 +22,11 @@
 <h1>Continuum Attention</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>We introduce Continuum Attention (CA), a causal Transformer attention operator that replaces discrete key and value lookup with integration over a continuous, piecewise linear memory curve.</p>
-<blockquote><p>We introduce Continuum Attention (CA), a causal Transformer attention operator that replaces discrete key and value lookup with integration over a continuous, piecewise linear memory curve. Each query induces an exponential relevance density along the curve. Integrating the density and interpolated values yields exact normalized attention from closed form exponential moments, including half token boundary contributions. The gradients follow analytically from moments of order at most two, enabling parallel GPU implementations while retaining quadratic sequence complexity and the standard Transformer decoder. Compared with ordinary softmax and focal attention, CA reduces mean validation negative log likelihood by 0.0200 and 0.0480 nats per byte, respectively, winning all paired comparisons. An additional disjoint validation slice yields a 0.0457 nats per byte advantage over the strongest selected softmax baseline, with a paired 95% confidence interval. These findings motivate continuous integration as a promising attention alternative while leaving larger scale generalization open.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> Transformer 注意力能否从离散的 key/value 查找改为对连续记忆曲线的积分。</p>
+<p><strong>方法</strong> 提出 Continuum Attention（CA）：因果注意力算子用分段线性记忆曲线上的积分替代离散键值查找；每个 query 沿曲线诱导指数相关密度，由闭式指数矩积分得到精确归一化注意力（含半 token 边界贡献）；梯度由至多二阶矩解析导出，可并行 GPU 实现，保持二次序列复杂度与标准 decoder 结构。</p>
+<p><strong>关键数字</strong> 相比普通 softmax 与 focal attention，验证集平均负对数似然分别降低 0.0200 与 0.0480 nats/byte，全部成对比较获胜；额外 disjoint 验证切片上比最强 softmax 基线低 0.0457 nats/byte（成对 95% 置信区间）。</p>
+<p><strong>为什么值得看</strong> 用连续化视角重做注意力，闭式积分 + 解析梯度兼顾质量与可并行性，为注意力机制打开新的设计空间。</p>
+<p><a href="https://arxiv.org/abs/2610.20586">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20586">阅读原文 ↗</a></p>
 </body>
 </html>

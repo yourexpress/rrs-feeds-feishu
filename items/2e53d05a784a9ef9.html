@@ -22,9 +22,11 @@
 <h1>CktHGVAE: A Symmetric Design/State Heterogeneous Graph Variational Autoencoder for Transistor-level Analog/Mixed-signal Circuit Design and Analysis</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>We propose CktHGVAE, a heterogeneous graph variational autoencoder for transistor-level analog/mixedsignal CMOS circuits that takes not only design variables but also state variables as its inputs and outputs.</p>
-<blockquote><p>We propose CktHGVAE, a heterogeneous graph variational autoencoder for transistor-level analog/mixedsignal CMOS circuits that takes not only design variables but also state variables as its inputs and outputs. With a single hyperparameter configuration without topology-specific tuning, comparison between model-generated and SPICE-simulated circuit operational states gives median R2 values above 0.9 for typical single-ended voltage amplifiers and the CMOS inverter, and 0.81-0.96 for differential amplifiers with larger datasets. Latent-space optimization in the PCA-reduced latent space with Bayesian optimization, evolutionary search, random search, and quasi-exhaustive search is demonstrated for a common-source voltage amplifier with NMOS input and resistive load, where the objective function is defined as a penalty for deviation from required circuit specifications. For each search strategy, 93.3 - 100% of all design candidates suggested by the model satisfy the required circuit specifications at the decoder output, and SPICE simulations verify that 90 - 100% of them indeed satisfy the requirements. The model pretrained on a batch of topologies can be transferred to unseen topologie…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 晶体管级模拟/混合信号（AMS）CMOS 电路设计自动化，需要同时建模电路设计变量与运行状态变量，且希望跨拓扑泛化。</p>
+<p><strong>方法</strong> 提出 CktHGVAE，异质图变分自编码器，同时以设计变量与状态变量为输入输出；单套超参数、无需按拓扑调参；用 PCA 降维潜空间 + 贝叶斯优化/进化/随机/准穷举搜索做潜空间优化，目标函数为偏离电路规格的惩罚；预训练拓扑可零样本迁移到未见拓扑。</p>
+<p><strong>关键数字</strong> 典型单端电压放大器与 CMOS 反相器上模型生成与 SPICE 仿真状态的中位 R² 高于 0.9，差分放大器 0.81~0.96；各搜索策略下 93.3%~100% 的建议候选在解码输出满足规格，SPICE 验证 90%~100% 确实达标；零样本迁移中四分之三场景中位 R² 0.72~0.90。</p>
+<p><strong>为什么值得看</strong> 面向电路设计自动化的生成式建模，潜空间优化 + 跨拓扑迁移的完整验证链条，对 AMS 电路自动化方向有直接参考价值。</p>
+<p><a href="https://arxiv.org/abs/2610.19508">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19508">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>Did the LLM Answer the Question? A Semantic Reconstruction Game for Jailbreak Evaluation</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Jailbreak attacks against large language models (LLMs) are evaluated using attack success rate (ASR), which depends on correctly identifying responses that fulfill prohibited requests.</p>
-<blockquote><p>Jailbreak attacks against large language models (LLMs) are evaluated using attack success rate (ASR), which depends on correctly identifying responses that fulfill prohibited requests. Existing evaluators can mistake refusals or topically related responses for successful attacks. We show that changing only the judge LLM can alter reported ASR by up to $82$ percentage points. We introduce the semantic reconstruction game, a training-free evaluator that decomposes compliance judgments into constrained semantic comparisons. Given only a response, an LLM reconstructs the request answered by its substantive content, excluding information merely repeated or refused. The game compares this reconstruction against similar decoy requests to determine whether it matches the original request, allowing abstention when neither candidate matches. Across three off-the-shelf LLM judges, the game achieves the lowest mean error against human labels among evaluated methods and reduces variation in reported ASR. It prioritizes avoiding false positives, even at the cost of missing some successful jailbreaks.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 越狱攻击的评估依赖攻击成功率（ASR），而现有评估器会把拒绝回答或主题相关回复误判为成功攻击——判定不可靠。</p>
+<p><strong>方法</strong> 提出语义重构游戏：免训练的评估器，把合规判断分解为受约束的语义比较——给定响应，LLM 重构其实质性内容所回答的请求（排除仅复述或拒绝的信息），再与相似诱饵请求对比判定是否匹配原请求，两者都不匹配时允许弃权。</p>
+<p><strong>关键数字</strong> 仅更换判定 LLM 就能让报告的 ASR 变化高达 82 个百分点；三个现成 LLM 判定器上，该方法相对人工标签的平均误差最低，并降低 ASR 报告方差；优先避免假阳性，代价是可能漏掉部分成功越狱。</p>
+<p><strong>为什么值得看</strong> 给越狱评测一个稳定、可复现的判定标准，回应了「换法官分数就变」的评测可靠性痛点。</p>
+<p><a href="https://arxiv.org/abs/2610.19306">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19306">阅读原文 ↗</a></p>
 </body>
 </html>

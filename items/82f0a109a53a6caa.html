@@ -22,9 +22,11 @@
 <h1>Decoupled Marginal Sharpening for Training-Free Inference-Time Scaling</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>We study how to improve LLM reasoning at inference time without updating model weights or using external reward models.</p>
-<blockquote><p>We study how to improve LLM reasoning at inference time without updating model weights or using external reward models. Recent reward-free power-sampling methods define the sequence-level power target $π_α(y\mid x)\propto p_0(y\mid x)^α$, where $α&gt;1$, which increases the relative probability of completions that are already likely under the base model. Existing methods use Metropolis--Hastings or Sequential Monte Carlo (SMC) to approximately sample from this target. However, two challenges arise at different levels. At the target level, full-sequence sharpening can concentrate probability on a few exact reasoning--answer trajectories, suppressing alternative paths that support the same answer. At the sampler level, finite-particle SMC can suffer from path collapse when resampling repeatedly duplicates a few high-weight prefixes. To address these challenges, we propose Decoupled Marginal Sharpening (DMS), which separately controls how strongly the model favors particular reasoning paths and how strongly it favors final answers after aggregating support across those paths. At the target level, DMS first samples from a sharpened reasoning distribution, then marginalizes the model's ans…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 不做权重更新、不用外部奖励模型，如何在推理时提升 LLM 推理能力（inference-time scaling）。</p>
+<p><strong>方法</strong> 提出 Decoupled Marginal Sharpening（DMS）：把「偏好哪些推理路径」与「聚合路径支持后偏好哪些最终答案」分开控制——先从锐化的推理分布采样，再对加权推理群体诱导出的答案边缘分布做更强锐化；采样器层面提出 Fully Adapted Annealed SMC，结合退火幂目标序列、局部全适配提议与预测性祖先重采样，缓解路径坍缩。</p>
+<p><strong>关键数字</strong> 在 MATH500、GPQA-Diamond、HumanEval、AIME24/25 四个基准 × 三个基座模型上，DMS 在所有任务中取得最高的平均 pass@1。</p>
+<p><strong>为什么值得看</strong> 免训练免奖励模型的推理时扩展，路径探索与答案聚合解耦的思路简洁有效，四个基准全胜。</p>
+<p><a href="https://arxiv.org/abs/2610.20483">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20483">阅读原文 ↗</a></p>
 </body>
 </html>

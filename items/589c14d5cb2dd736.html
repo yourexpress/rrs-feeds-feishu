@@ -22,9 +22,11 @@
 <h1>Data Density Scaling Laws for Image Self-Distillation</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Current scaling law formulations suggest that increasing the number of unique samples in a dataset improves model performance, while repeated exposure to the same samples provides diminishing value.</p>
-<blockquote><p>Current scaling law formulations suggest that increasing the number of unique samples in a dataset improves model performance, while repeated exposure to the same samples provides diminishing value. In this work, we examine this assumption for image self-distillation models. Through systematic experiments across diverse datasets, namely Maxar, SATLAS, Waymo, nuPlan, Ego4D, ImageNet, and YFCC15M, we demonstrate that the effects of sample repetition on downstream performance are non-trivial and dataset-dependent. We identify settings where repeatedly training on a smaller random subset can outperform training on a larger set of unique samples. This finding highlights a limitation of existing scaling laws. To address this gap, we propose a modified version of a Chinchilla-style scaling law that explicitly accounts for two factors: the number of unique samples and repetition per sample. This formulation provides a framework for understanding data-compute trade-offs and improves prediction in some regimes where repetition plays a central role, although its benefits are not consistent across datasets. Finally, we examine how subset selection and augmentation affect downstream performance…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 现有 scaling law 认为增加数据集唯一样本数提升性能、重复样本收益递减——这一假设对图像自蒸馏模型是否成立。</p>
+<p><strong>方法</strong> 在 Maxar、SATLAS、Waymo、nuPlan、Ego4D、ImageNet、YFCC15M 等数据集上系统实验样本重复的影响；提出 Chinchilla 式修正 scaling law，显式建模唯一样本数与每样本重复次数两个因子；并考察子集选择与增强对下游性能的作用。</p>
+<p><strong>关键数字</strong> 摘要未给出单一具体数值；核心发现是存在「小随机子集重复训练优于更大唯一样本集」的设置，且修正 law 的预测增益并不跨数据集一致。</p>
+<p><strong>为什么值得看</strong> 挑战「数据越多越好」的直觉，重复与唯一样本的权衡直接影响数据管线与算力分配决策。</p>
+<p><a href="https://arxiv.org/abs/2610.19013">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19013">阅读原文 ↗</a></p>
 </body>
 </html>

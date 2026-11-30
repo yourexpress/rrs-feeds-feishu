@@ -22,9 +22,11 @@
 <h1>DTDD: Divergence-Triggered Dynamic Distillation for Reliable On-Policy Supervision</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>On-policy distillation (OPD) provides dense token-level supervision on student rollouts, but this supervision can become unreliable when the student and teacher diverge, either because of a large init</p>
-<blockquote><p>On-policy distillation (OPD) provides dense token-level supervision on student rollouts, but this supervision can become unreliable when the student and teacher diverge, either because of a large initial policy gap or compounding errors in long-horizon reasoning and tool use. We introduce Divergence-Triggered Dynamic Distillation (DTDD), an adaptive OPD framework that uses segment-level student-teacher divergence to trigger teacher takeover during training. When divergence triggers an intervention during reasoning, the student prefix continues to receive standard OPD supervision. The teacher then generates a recovery suffix, which the student learns through behavior cloning, using cross-entropy on the teacher-generated tokens. We evaluate DTDD in three regimes: long-horizon reasoning, distillation from a base initialization without offline supervised fine-tuning (SFT), and multi-turn agents. We also compare alternative trigger designs and teacher-intervention rates. DTDD reduces the post-warmup peak gradient norm by $8.6\times$ and, from a base initialization, reaches $21.3\%$ held-out math accuracy in $2.6\times$ fewer optimizer updates than OPD; both methods finish near $22\%$. I…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 在线策略蒸馏（OPD）中师生分歧（初始策略差距大、长程推理/工具使用误差累积）会让 token 级监督变得不可靠。</p>
+<p><strong>方法</strong> DTDD（Divergence-Triggered Dynamic Distillation）：用段级师生分歧触发教师接管——分歧触发干预时，学生前缀继续标准 OPD 监督，教师生成恢复后缀，学生用交叉熵行为克隆学习；评估三个场景（长程推理、无离线 SFT 的基础初始化蒸馏、多轮 agent），并对比触发设计与干预率。</p>
+<p><strong>关键数字</strong> 预热后峰值梯度范数降 8.6×；从基础初始化出发，用 OPD 的 2.6× 更少优化步达到 21.3% 留出数学准确率（两者终值均接近 22%）；ALFWorld 上 LoRA 与 agentic code 的最佳观测性能分别 +4.8 与 +4.1 个百分点；23 个实验臂表明：教师明显优于学生、能从学生所在状态恢复、且干预不过多不过少时接管才有帮助。</p>
+<p><strong>为什么值得看</strong> OPD 可靠性问题的系统解法，触发机制 + 行为克隆的组合在长程推理与多轮 agent 上都有实证收益。</p>
+<p><a href="https://arxiv.org/abs/2610.19302">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19302">阅读原文 ↗</a></p>
 </body>
 </html>

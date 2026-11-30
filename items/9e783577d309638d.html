@@ -22,9 +22,11 @@
 <h1>Coordination-Free Workload Regularization for Variable-Cost Distributed Training</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Synchronous data-parallel training usually assigns every rank the same number of records, even when record costs vary by orders of magnitude.</p>
-<blockquote><p>Synchronous data-parallel training usually assigns every rank the same number of records, even when record costs vary by orders of magnitude. For variable-length models, this converts input variation into idle time because each step waits for its most expensive rank-local batch. We present Batch Cost Lookahead (BCL), a coordination-free data-loading policy that buffers a bounded rank-local window and repartitions it into fixed-cardinality packs with balanced estimated cost. BCL preserves the trainer's record-count contract and requires neither cross-rank metadata exchange nor runtime modification. In simulation over public workload distributions, enabling BCL reduces per-rank estimated batch-cost variability by up to 82.8%. Across 13 NeMo-RL SFT corpora on eight H200 GPUs, rank-local BCL runs 1.050 to 1.167 times faster than pooled MFFD. Compiled H200 measurements on an internal sequence workload show speedups of 1.197 to 1.343 times over packed execution from one to four nodes. We also identify a memory-feasibility boundary: a p99 cap for high-variance or OOM-prone data bounds outliers before BCL balances the rest. These results show that substantial variable-cost imbalance can be…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 同步数据并行训练中，每条记录成本相差可达数量级，而每个 rank 分到相同条数，导致每步都等最贵的 rank 本地 batch，输入变化变成空闲时间。</p>
+<p><strong>方法</strong> 提出 Batch Cost Lookahead（BCL）：无需协调的数据加载策略，缓冲有界 rank 本地窗口并按估算成本均衡重分为固定基数 pack；保持训练器的记录数契约，无需跨 rank 元数据交换或运行时修改。</p>
+<p><strong>关键数字</strong> 公共负载分布仿真中 per-rank 估算 batch 成本变异最高降 82.8%；13 个 NeMo-RL SFT 语料、8 张 H200 上比 pooled MFFD 快 1.050~1.167 倍；内部序列负载编译 H200 实测 1~4 节点加速 1.197~1.343 倍；识别出内存可行性边界（高方差/OOM 风险数据先加 p99 上限再均衡）。</p>
+<p><strong>为什么值得看</strong> 只在数据加载器层面动手就消掉大部分变长样本导致的失衡，训练加速立竿见影且不碰训练器内部。</p>
+<p><a href="https://arxiv.org/abs/2610.21162">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21162">阅读原文 ↗</a></p>
 </body>
 </html>

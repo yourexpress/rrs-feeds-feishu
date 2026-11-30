@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hy-MT3-30B-A3B GGUF on Your Own Device: A 102-Language Translator in 18 GiB, and What the KV Cache Adds at 8K and 32K</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Hy-MT3-30B-A3B GGUF on Your Own Device: A 102-Language Translator in 18 GiB, and What the KV Cache Adds at 8K and 32K</h1>
+<p class="meta-line">DEV Community（GINIGEN AI） · 2026-11-29 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fquickchart.io%2Fchart%3Fw%3D1000%26h%3D420%26bkg%3Dwhite%26c%3D%257B%2522type%2522%253A%2522bar%2522%252C%2522data%2522%253A%257B%2522labels%2522%253A%255B%2522IQ2%2522%252C%2522Q4_K_M%2522%252C%2522Q8_0%2522%255D%252C%2522datasets%2522%253A%255B%257B%2522label%2522%253A%2522GiB%2522%252C%2522data%2522%253A%255B12.19%252C18.16%252C30.54%255D%252C%2522backgroundColor%2522%253A%2522%25230ca678%2522%257D%255D%257D%252C%2522options%2522%253A%257B%2522title%2522%253A%257B%2522display%2522%253Atrue%252C%2522text%2522%253A%2522Hy-MT3-30B-A3B%2520GGUF%2520files%2520%2528GiB%2529%2522%257D%252C%2522legend%2522%253A%257B%2522display%2522%253Afalse%257D%257D%257D" alt="" referrerpolicy="no-referrer">
+<p><strong>核心话题</strong> 腾讯 Hy-MT3-30B-A3B（102 语言翻译 MoE）GGUF 量化版本地部署的资源测算，以及 KV cache 在 8K/32K 上下文下的开销。</p>
+<p><strong>要点</strong> 30B 总参数、约 3B 每 token 激活，48 层、128 路由专家（8 激活 + 1 共享），覆盖 102 种语言（上一代 Hy-MT2 为 38 种），Apache 2.0 许可。GGUF 三档文件：IQ2 12.19 GiB、Q4_K_M 18.16 GiB、Q8_0 30.54 GiB（字节数来自 Hugging Face API）。全部 48 层都保留 KV cache（4 KV heads × 128 维），fp16 下每 token 96 KiB。</p>
+<p><strong>关键数字</strong> KV cache：8K 上下文 0.750 GiB、32K 上下文 3.000 GiB（fp16）；Q4_K_M + 8K + q8 cache 单用户翻译约 18.56 GiB，24GB GPU 或 32GB 笔记本即可运行；decode 每 token 约读取 2GB 权重，带宽受限。</p>
+<p><strong>为什么值得看</strong> 把「多少参数、多少激活、多少 cache」三个数讲透，翻译类模型本地部署（合同、工单等敏感文本不出设备）的落地判断可以直接套用。</p>
+<p><a href="https://dev.to/ginigen_ai_010d9180cbbdb1/hy-mt3-30b-a3b-gguf-on-your-own-device-a-102-language-translator-in-18-gib-and-what-the-kv-cache-5a8i">阅读原文</a></p>
+<p><a class="origin" href="https://dev.to/ginigen_ai_010d9180cbbdb1/hy-mt3-30b-a3b-gguf-on-your-own-device-a-102-language-translator-in-18-gib-and-what-the-kv-cache-5a8i">阅读原文 ↗</a></p>
+</body>
+</html>
