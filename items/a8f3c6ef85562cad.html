@@ -22,9 +22,11 @@
 <h1>FIRM: Fisher-Informed Retention Merging for Federated LLM Unlearning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Federated LLM unlearning addresses targeted knowledge removal when forget and retain data remain distributed across private clients and are inaccessible to the server.</p>
-<blockquote><p>Federated LLM unlearning addresses targeted knowledge removal when forget and retain data remain distributed across private clients and are inaccessible to the server. The resulting locally trained adapters encode conflicting objectives, making their aggregation fundamentally different from conventional federated optimization. A key failure mode is magnitude explosion, whereby unnormalized cross-client aggregation increases the merged update magnitude and degrades retained utility under stronger unlearning. We propose FIRM (Fisher-Informed Retention Merging), a single-round framework for stable and retention-aware server-side aggregation. FIRM uses client-local Fisher statistics as a unified sensitivity signal to construct a Fisher-normalized base merge and impose explicit control over retain-sensitive parameters. Its second-order retention projection admits a unique minimum-distance solution, while the corresponding dual scales with the number of retain clients rather than the model dimension. Experiments across WMDP, TOFU, and MUSE-HP using Zephyr-7B and Llama-3-8B show utility gains at comparable forgetting on WMDP and MUSE-HP, with metric-dependent trade-offs on TOFU. Controlle…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 联邦 LLM 遗忘中 forget/retain 数据分布在各私有客户端且服务器不可访问，本地适配器聚合时存在幅度爆炸，在更强遗忘下损害保留效用。</p>
+<p><strong>方法</strong> FIRM 单轮聚合框架：用客户端局部 Fisher 统计量作为统一敏感度信号，构造 Fisher 归一化基础合并并对保留敏感参数施加显式控制；二阶保留投影具有唯一最小距离解，对偶规模随保留客户端数而非模型维度增长。</p>
+<p><strong>关键数字</strong> 在 WMDP、TOFU、MUSE-HP 上以 Zephyr-7B 与 Llama-3-8B 实验，遗忘相当的情况下 WMDP 与 MUSE-HP 上效用提升，TOFU 上指标依赖的权衡。</p>
+<p><strong>为什么值得看</strong> 为联邦遗忘的聚合稳定性提供二阶敏感度视角，是少见的端到端联邦 LLM unlearning 方案。</p>
+<p><a href="https://arxiv.org/abs/2610.21720">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21720">阅读原文 ↗</a></p>
 </body>
 </html>

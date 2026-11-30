@@ -22,9 +22,11 @@
 <h1>Fault Detection and Bit-Error Rate Diagnostics in Optical Wireless Links Using Edge-AI</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Optical Wireless Communication (OWC) systems provide high-bandwidth, spatially secure, and RF-interference-free digital transmission.</p>
-<blockquote><p>Optical Wireless Communication (OWC) systems provide high-bandwidth, spatially secure, and RF-interference-free digital transmission. However, direct free-space optical links suffer from extreme sensitivity to line-of-sight disruptions, optical attenuation, high ambient light saturation, and transmitter-receiver misalignment. Traditional channel diagnostic frameworks rely on external computing nodes or cloud-based processing, which introduces severe diagnostic latency and reduces edge node autonomy. This paper presents an autonomous, self-diagnosing optical wireless receiver node that integrates physical-layer signal telemetry extraction with an on-device TinyML classification engine. Built around an ESP32-S3 microcontroller, the receiver recovers 1000 bit/s On-Off Keying (OOK) digital payloads using a 5-sample majority voting mechanism while concurrently extracting real-time channel features: Bit Error Rate (BER), received signal voltage (Vsignal), Signal-to-Noise Ratio (SNRdB), and ambient light baseline (Lambient). Evaluated against a Random Forest baseline (77.22% accuracy) and a floating-point neural network (78.48% accuracy), a post-training INT8 quantized TensorFlow Lite Mic…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 自由空间光通信链路对视线中断、光学衰减、环境光饱和与收发器错位极敏感，传统云/外部诊断延迟高、边缘节点自治性差。</p>
+<p><strong>方法</strong> 自主自诊断光接收节点：ESP32-S3 上集成物理层信号遥测提取与片上 TinyML 分类引擎，5 样本多数投票恢复 1000 bit/s OOK 载荷，并实时提取 BER、信号电压、SNR 与环境光基线。</p>
+<p><strong>关键数字</strong> INT8 量化 TFLite Micro 模型仅占 3.32 kB SRAM，总体准确率 74.68%（随机森林基线 77.22%、浮点 NN 78.48%），覆盖正常、光学滤波衰减、环境光干扰、严重遮挡四类工况。</p>
+<p><strong>为什么值得看</strong> 边缘自感知光 IoT 节点的完整落地样例，展示微控制器上的实时确定性故障分类。</p>
+<p><a href="https://arxiv.org/abs/2610.21402">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21402">阅读原文 ↗</a></p>
 </body>
 </html>

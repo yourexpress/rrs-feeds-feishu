@@ -22,9 +22,11 @@
 <h1>Generative Representation Learning for Scalable Latent Tokenization</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>We introduce an approach for self-supervised representation learning designed to be used as a tokenizer for generative modeling.</p>
-<blockquote><p>We introduce an approach for self-supervised representation learning designed to be used as a tokenizer for generative modeling. Our objective supervises a representation loss by factorizing the pointwise mutual information of the data, which we estimate by taking information differences between conditional predictions from a learned generative model. We justify our algorithm theoretically and empirically, demonstrating that our generative approach to representation learning avoids dimensional collapse and feature suppression in cases where commonly used methods like DINO and LeJEPA fail. Moreover, we show our representation learning technique is scalable; expending more compute leads to predictably better latent tokenization. For the first time, we perform a careful analysis of the combined flop efficiency of tokenizer and generative model and demonstrate that our approach is a compute-optimal improvement over direct diffusion for pixel-space generation, obtaining an FID-50K of 2.18 with JiT-L. Applied to ImageNet and the text-to-image dataset GPIC, we show tokenizer encoder scaling laws for diffusability, where extrapolating our approach achieves representations in 7x fewer FLOPs…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 作为生成建模分词器的自监督表示学习，常用方法（DINO、LeJEPA）会出现维度坍缩与特征抑制。</p>
+<p><strong>方法</strong> 用生成模型条件预测间的信息差分解数据的点互信息作为表示损失；给出理论论证并在 ImageNet 与文生图数据集 GPIC 上验证可扩展性；首次做分词器+生成模型联合 FLOP 效率分析。</p>
+<p><strong>关键数字</strong> JiT-L 上 FID-50K 达 2.18；外推显示 ImageNet 上比 DINOv2 少 7 倍 FLOPs、GPIC 上比 WebSSL 少 8 倍 FLOPs 达成同等可分词性。</p>
+<p><strong>为什么值得看</strong> 把可分词性纳入计算最优分析，展示比像素空间直接扩散更优的隐式分词生成路径。</p>
+<p><a href="https://arxiv.org/abs/2610.20533">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20533">阅读原文 ↗</a></p>
 </body>
 </html>

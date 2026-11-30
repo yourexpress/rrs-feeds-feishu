@@ -22,9 +22,11 @@
 <h1>Harness Policy Distillation: Aligning Agent Policies with Runtime Semantics</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Deploying a general-purpose model as an agent means running it inside a product-specific runtime harness that decides which actions are executable, how state advances, and when the loop may terminate.</p>
-<blockquote><p>Deploying a general-purpose model as an agent means running it inside a product-specific runtime harness that decides which actions are executable, how state advances, and when the loop may terminate. Ordinary trajectory supervision shows which action was taken but leaves the runtime semantics behind that action implicit. We introduce Harness Policy Distillation (HPD), which makes these runtime control semantics an explicit training target alongside actions to align the harness policy. HPD replays reference trajectories through the harness to recover the runtime semantics that are implicit in ordinary trajectory data, and represents them as control documents at each model-call boundary. These documents provide privileged information for a teacher to generate actions, while harness verification ensures that the resulting targets are executable under the runtime contract. We jointly train a shared model on the runtime semantics recovered from control-state privileged information and native history, thereby internalizing these semantics into the model policy. At deployment, the trained model uses the original harness interface without requiring the control document or any additional s…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 通用模型作 agent 部署时运行在产品特定 harness 中（决定可执行动作、状态推进与终止），普通轨迹监督只显示动作、隐含了运行时语义。</p>
+<p><strong>方法</strong> Harness Policy Distillation：回放参考轨迹恢复隐式运行时语义，表示为模型调用边界的控制文档；teacher 依特权信息生成动作，harness 验证保证目标可执行；共享模型联合训练内化语义，部署时无需控制文档。</p>
+<p><strong>关键数字</strong> TRAJECT-Bench + Pi harness 上，Qwen3-8B 自主任务成功率从 3.09% 提到 22.98%，运行时合规从 19.90% 提到 49.23%。</p>
+<p><strong>为什么值得看</strong> 把产品运行时契约变成稠密监督信号，直接提升部署 agent 的合规与任务完成率。</p>
+<p><a href="https://arxiv.org/abs/2610.20261">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20261">阅读原文 ↗</a></p>
 </body>
 </html>

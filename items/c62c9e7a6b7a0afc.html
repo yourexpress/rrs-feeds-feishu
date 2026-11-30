@@ -22,9 +22,11 @@
 <h1>Human Interventions as Labels: Localizing, Steering, and (Sometimes) Editing the Computations Behind LLM Agent Failures</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>When an LLM agent misbehaves, a human steps in, and that intervention is usually discarded or replayed as training data.</p>
-<blockquote><p>When an LLM agent misbehaves, a human steps in, and that intervention is usually discarded or replayed as training data. We treat it instead as a measurement: a label pointing at the internal computation that failed. We study it in a controlled agent environment, on one failure (asking a clarifying question when the request was already unambiguous), with labels from a rule-based overseer validated against blind human judgment. Claims cover eligible models, which both over-ask and sometimes act on matched unambiguous requests: five of thirteen qualified (Qwen2.5-3B, gemma-2-2b, OLMo-3-7B, Mistral-Nemo-12B, Phi-4). Four findings. First, the ask-vs-act decision is causally localizable in every eligible family: a direction learned from intervention labels flips 72-100% of held-out over-asks at a definite residual-stream depth, with site and dose chosen on training data, and random directions under the same procedure flip at most one episode. Second, over-asking has two mechanistic signatures: in four families the model demonstrably knows the request is unambiguous (the belief is decodable, causally inert and orthogonal to the decision) and asks anyway; in the fifth, the rare over-asks …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM agent 出错时人工介入通常被丢弃或当作训练数据重放；能否把它当作指向内部失败计算的测量标签。</p>
+<p><strong>方法</strong> 在受控 agent 环境中研究单一失败类型（请求已明确仍追问澄清），用经盲审验证的规则监督者打标签；学习干预方向、探测读出、门控转向，并对比把修复并入权重的 LoRA 与行为克隆。</p>
+<p><strong>关键数字</strong> 13 个合格模型中 5 个合格；干预方向翻转 72–100% 保留的 over-ask，随机方向最多翻转 1 个 episode；一个模型上约束到因果带的 LoRA 通过全部预定标准而行为克隆破坏保留，三个家族相反。</p>
+<p><strong>为什么值得看</strong> 把人工干预变成可定位、可转向、可编辑的内部计算测量，机制分析扎实且诚实报告失败。</p>
+<p><a href="https://arxiv.org/abs/2610.21708">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21708">阅读原文 ↗</a></p>
 </body>
 </html>

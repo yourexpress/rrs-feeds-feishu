@@ -22,9 +22,11 @@
 <h1>How Many Ranks Does a Token Need? A Noise-Floor Squelch for Rank-One LoRA Experts</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Low-rank adaptation (LoRA) applies every rank-one component of its update to every token, and mixture-of-experts variants replace this with a learned router that activates a fixed number of components.</p>
-<blockquote><p>Low-rank adaptation (LoRA) applies every rank-one component of its update to every token, and mixture-of-experts variants replace this with a learned router that activates a fixed number of components. We argue that the number of components a token needs is a detection question with a classical answer. A token's responses to the rank-one components of a trained LoRA consist of a few large values on a Gaussian noise floor whose width matches that of an untrained adapter, and the floor carries cross-talk rather than adaptation. We introduce SQUELCH, a router-free mixture of rank-one experts that (i) soft-thresholds each token's responses at a multiple of its own robust noise level, so the active rank varies per token; (ii) chooses that multiple for each module by Stein's unbiased risk estimate, so no rank budget is specified; and (iii) replaces the resulting marginal keep-or-drop decisions by one explaining-away step on the value Gram matrix, which suppresses redundant co-active components and recruits complementary ones. SQUELCH adds no trainable parameters to LoRA. We prove that the squelch is within a logarithmic factor of the oracle input-dependent allocation, that the selected t…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LoRA 对每个 token 应用其更新的每个秩一分量，MoE 变体用学习路由激活固定数量；token 实际需要多少个秩本质是检测问题。</p>
+<p><strong>方法</strong> SQUELCH：无路由器的秩一专家混合——按 token 自身鲁棒噪声水平的倍数软阈值化响应，活跃秩逐 token 变化；用 Stein 无偏风险估计选择阈值倍数（无需指定秩预算）；在值 Gram 矩阵上做 explaining-away 抑制冗余共激活、招募互补分量。</p>
+<p><strong>关键数字</strong> 不增加可训练参数；平均每 token 激活 32 分量中的 8.6 个；相对 LoRA 提升 2.2–3.2 点、相对最强混合基线提升 0.8–1.2 点。</p>
+<p><strong>为什么值得看</strong> 用经典噪声地板理论回答秩分配问题，免路由、免预算的 LoRA 增强方案。</p>
+<p><a href="https://arxiv.org/abs/2610.19033">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19033">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>Function-Space Temporal Self-Distillation for Policy Optimization</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Reinforcement Learning with Verifiable Rewards (RLVR) improves reasoning in language models, but scalar outcomes provide coarse supervision over response trajectories.</p>
-<blockquote><p>Reinforcement Learning with Verifiable Rewards (RLVR) improves reasoning in language models, but scalar outcomes provide coarse supervision over response trajectories. Self-distillation offers denser token-level guidance by comparing an unassisted policy with a feedback-informed self-teacher, yet the teacher evolves with the student, creating unstable targets and motivating additional regularization. We introduce Function-Space Policy Optimization (FSPO), a single-policy framework that combines current privileged adaptation with function-space temporal consolidation. FSPO stores sparse historical next-token distributions as fixed temporal targets, providing temporal separation without maintaining a persistent teacher model. It further introduces privileged disagreement correction to explicitly suppress locally overvalued actions, reliability-adaptive grounding that strengthens reference supervision when self-generated evidence repeatedly fails, and quality and coverage-aware temporal memory that retains verified behaviors and improves privileged demonstrations. Across reasoning and tool-use benchmarks, FSPO achieves the highest average accuracy under a 5-hour training budget, impro…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> RLVR 提升语言模型推理，但标量奖励对轨迹监督粗糙；自蒸馏提供 token 级指导，然而 teacher 随 student 演化导致目标不稳定。</p>
+<p><strong>方法</strong> Function-Space Policy Optimization：存储稀疏历史 next-token 分布作固定时间目标（免持久 teacher 模型）；特权分歧校正抑制局部高估动作；可靠性自适应 grounding 与质量/覆盖感知的时间记忆。</p>
+<p><strong>关键数字</strong> 5 小时训练预算下平均准确率超最强基线约 4 个百分点；Olmo3-7B-Instruct 上峰值内存从约 70 GB 降至 56 GB。</p>
+<p><strong>为什么值得看</strong> 单策略框架兼得推理提升与内存效率，适配推理与工具使用基准。</p>
+<p><a href="https://arxiv.org/abs/2610.19687">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19687">阅读原文 ↗</a></p>
 </body>
 </html>

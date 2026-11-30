@@ -22,9 +22,11 @@
 <h1>Isolating a Language Model's Judgment with a Label-Free Subspace</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Language models are often asked to make judgments: whether a proposed answer is correct, whether one statement follows logically from another, or whether a response is safe.</p>
-<blockquote><p>Language models are often asked to make judgments: whether a proposed answer is correct, whether one statement follows logically from another, or whether a response is safe. Yet changing the instructions that specify how the judgment should be expressed can make the final answer less reliable, even for the same input. We ask whether this reflects a change in internal judgment or a failure to express it. Comparing hidden-state vectors for the same input under different instructions, we find that their differences concentrate in a low-dimensional expression subspace. We identify this subspace without benchmark labels and remove its contribution from a linear predictor to obtain an isolated judgment. Across correctness, entailment, and safety, the isolated judgment remains reliable under instructions not used to identify the subspace, even when the model's final answer and the original predictor degrade. When the judgment question is negated, isolation raises the predictor's AUROC from 0.504 to 0.825 for entailment and from 0.480 to 0.891 for safety. We also find that judgment is readable in earlier layers, before the expression subspace begins to disrupt the predictor. Together, thes…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 改变指定判断表达方式的指令会降低语言模型最终答案的可靠性——这是内部判断变了还是表达失败？</p>
+<p><strong>方法</strong> 对比同一输入在不同指令下的隐藏态向量，发现差异集中在低维"表达子空间"；无需基准标签识别该子空间，将其贡献从线性预测器中移除得到隔离判断。</p>
+<p><strong>关键数字</strong> 否定判断问题时，隔离将 entailment 的 AUROC 从 0.504 提到 0.825、safety 从 0.480 提到 0.891；判断在表达子空间干扰前的更早层即可读出。</p>
+<p><strong>为什么值得看</strong> 把"判断"与"表达"分离的可操作路径，在最终答案不可靠时仍能恢复内部判断。</p>
+<p><a href="https://arxiv.org/abs/2610.21256">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21256">阅读原文 ↗</a></p>
 </body>
 </html>

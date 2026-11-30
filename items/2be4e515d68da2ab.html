@@ -22,9 +22,11 @@
 <h1>Independent Data-Integrity Verification for LLM-Driven Functional Coverage Closure in Hardware Design</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>LLM agents can write directed tests that close functional coverage, but coverage only shows that a state was reached, not that the data on the way there was correct.</p>
-<blockquote><p>LLM agents can write directed tests that close functional coverage, but coverage only shows that a state was reached, not that the data on the way there was correct. This is a long-known point in verification and we do not claim it as new. We describe a small coverage-closure agent that applies it to an LLM loop: coverage is read from the report that the simulation itself exports (cocotb-coverage YAML) and never taken from the model's account, and data integrity is checked by scoreboards that are separate from the model. On three architecturally distinct RTL designs (an asynchronous FIFO, a UART transmitter and an AHB2APB bridge) the agent raised coverage from 91.7%, 88.9% and 67.4% to 100% within its 8-iteration budget in every logged run, using one design-agnostic agent. A reactive scoreboard monitor attached to the FIFO's base testbench also found a clock-domain-crossing bug in the author's own stimulus code. The monitor is not yet attached to the LLM-generated tests, so their data integrity is not independently checked; one manual check on a single FIFO test is reported as preliminary. We list the weaknesses of this evidence: three designs, no baseline, no ablation, and logged …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM agent 能写定向测试关闭功能覆盖率，但覆盖率只证明状态被到达、不证明沿途数据正确，数据完整性缺乏独立验证。</p>
+<p><strong>方法</strong> 小型覆盖闭合 agent：覆盖率取自仿真自导出报告（cocotb-coverage YAML）而非模型陈述，数据完整性由独立于模型的 scoreboard 检查。</p>
+<p><strong>关键数字</strong> 三个架构不同 RTL 设计（异步 FIFO、UART 发送器、AHB2APB 桥）覆盖率从 91.7%/88.9%/67.4% 提到 100%（8 轮预算内每次记录运行均达成）；附加 scoreboard 还抓到作者自己激励代码中的跨时钟域 bug。</p>
+<p><strong>为什么值得看</strong> 诚实汇报证据弱点（3 设计、无基线、无消融），对 LLM 验证闭环的可信评估有参考价值。</p>
+<p><a href="https://arxiv.org/abs/2610.21570">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21570">阅读原文 ↗</a></p>
 </body>
 </html>

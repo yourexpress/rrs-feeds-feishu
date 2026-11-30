@@ -22,9 +22,11 @@
 <h1>Federated Art Chase: Privacy Leakage and Data Poisoning in Federated Fine-Tuning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Federated learning (FL) is increasingly used to adapt a pretrained, centrally fine-tuned model to data that remain on user devices, beyond training a model from scratch.</p>
-<blockquote><p>Federated learning (FL) is increasingly used to adapt a pretrained, centrally fine-tuned model to data that remain on user devices, beyond training a model from scratch. In this report, prepared for the 4th Federated Machine Learning International Summer School, we study the privacy and integrity of this approach with a reproducible pipeline. An ImageNet-pretrained MobileNetV4-Conv-Small model is fine-tuned centrally on ten Quick, Draw! classes (97.50% test accuracy) and then adapted with head-only FedAvg over ten non-IID clients, which raises client training accuracy from 90.34% to 91.49% while preserving global accuracy. We evaluate four adversarial scenarios. First, from a single one-step client update, an honest-but-curious server recovers the complete private label set, but its reconstructions follow class prototypes rather than the private drawings (mean SSIM 0.130). Second, from a one-round FedAvg aggregate, label-count recovery falls from 87.5% with one client to 75.0% with five and ten clients, below the 80.0% of an uninformed uniform guess. Third, under FedAvg, a backdoor injected by 30%, 50%, and 100% of the clients reaches an attack success rate (ASR) of 21.9%, 31.3%, a…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 联邦学习越来越多用于在用户设备数据上适配预训练模型，其隐私泄露与数据投毒风险需要量化剖析。</p>
+<p><strong>方法</strong> 可复现流水线：ImageNet 预训练 MobileNetV4 中心微调十类 Quick Draw! 后以 head-only FedAvg 适配十个非 IID 客户端；评估诚实好奇服务器标签重建、标签计数恢复、后门投毒、标签翻转与 FLTrust 防御。</p>
+<p><strong>关键数字</strong> 单步客户端更新可恢复完整私有标签集（重建 SSIM 仅 0.130）；后门在 30%/50%/100% 恶意客户端下 ASR 为 21.9%/31.3%/54.7%；FLTrust 将后门 ASR 降至 1.8%/4.0%、标签翻转 ASR 从 12.6% 降至 0.8%。</p>
+<p><strong>为什么值得看</strong> 联邦微调攻防的量化基准报告，附可运行 Colab 代码，适合作为安全基线参考。</p>
+<p><a href="https://arxiv.org/abs/2610.21547">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21547">阅读原文 ↗</a></p>
 </body>
 </html>
