@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPUFREELINSCALELLM: Architecting Memory Hierarchy for Scalable LLM Inference on SIMD Multicores</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>GPUFREELINSCALELLM: Architecting Memory Hierarchy for Scalable LLM Inference on SIMD Multicores</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-11-27 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> prefill 以计算密集 MMM 为主、decode 反复做访存密集 MVM；本文研究无 GPU 的 SIMD 多核上访存层级如何组织与扩展。
+<strong>方法</strong> LinScaleLLM：每核私有 L1/L2，每四核一簇共享 L3 与 DRAM 控制器；SIMD 化 MVM 使 L2 延迟成主瓶颈，故引入预取前瞻与预取度解耦的延迟感知预取。
+<strong>关键数字</strong> D12/K1 在 ≤16 核下 L2 demand-miss 约 3.3%；64 核达 127.55x；模拟 Llama3.21B decode step，64 核相对单核 114.0x；prefill 单核 12.20x、64 核 71.23x。
+<strong>为什么值得看</strong> 给出"无 GPU 也能跑 LLM"的访存层级设计，并量化瓶颈转向带宽。</p>
+<p><a href="https://arxiv.org/abs/2611.37426">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.37426">阅读原文 ↗</a></p>
+</body>
+</html>

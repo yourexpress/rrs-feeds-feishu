@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Throttling: The Case for Dynamic NIC Oversubscription in IaaS Clouds</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Beyond Throttling: The Case for Dynamic NIC Oversubscription in IaaS Clouds</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-11-26 · 论文PDF</p>
+
+<blockquote><p>Cloud platforms routinely oversubscribe resources to exploit the gap between allocated and actual usage. Network bandwidth is a notable exception: because network activity is bursty and hard to predict, providers instead expose instances with a variable NIC bandwidth governed by credit-based throttling, which is opaque to users and can limit throughput even when the host has spare capacity. In this paper, we argue that NIC bandwidth oversubscription should be handled by the scheduler rather than by throttling. We characterize network usage in a production IaaS infrastructure operated by OVHcloud, covering more than 75,000 VMs. We find that NIC capacity is largely unused, that individual VM peaks cannot be inferred from VM attributes, and that host-level peaks are short-lived, rare, and highly heterogeneous across hosts, such that no single static oversubscription ratio is safe. Building on these observations, we outline a dynamic NIC filter: a placement-time admission check that estimates each host's future peak demand from observations pooled across similar hosts, allowing instances to keep a constant bandwidth allocation while the physical capacity is safely shared.</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.36366">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do Inference Optimisations Survive the Closed Loop? A Cross-Layer Time-Budget Analysis of SmolVLA with Jetson Orin Nano Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Do Inference Optimisations Survive the Closed Loop? A Cross-Layer Time-Budget Analysis of SmolVLA with Jetson Orin Nano Inference</h1>
+<p class="meta-line">arXiv (cs.AR) · 2026-11-26 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> VLA 推理优化常在组件边界测，但部署效果取决于收益能否在远程执行与闭环中存活。
+<strong>方法</strong> 以 SmolVLA 追踪收益从组件到 PC-Jetson 请求、再到 LIBERO-Spatial episode 的转移；Jetson Orin Nano 经 HTTP 推理，每配置 50 个 episode。
+<strong>关键数字</strong> (2,20,20) 调度使 episode 均时 90.8s 降至 28.5s（68.6%），成功率 78% vs 72%；仅权重量化省 35.3% 参数与 25.0% 峰值分配，但无配置在硬件在环优于 FP16 延迟。
+<strong>为什么值得看</strong> 用硬指标说明优化常在闭环失效。</p>
+<p><a href="https://arxiv.org/abs/2611.36267">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.36267">阅读原文 ↗</a></p>
+</body>
+</html>

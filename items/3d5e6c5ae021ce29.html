@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qSink: Hiding QEC Decoder Latency through Conditional-Correction Sinking</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>qSink: Hiding QEC Decoder Latency through Conditional-Correction Sinking</h1>
+<p class="meta-line">arXiv (cs.AR) · 2026-11-26 · 论文PDF</p>
+
+<blockquote><p>Parallel window decoding is a leading approach to scalable quantum error correction because it increases decoder throughput by processing decoding windows concurrently. However, dependencies between decoding windows can delay the decoder feedback required for measurement-dependent execution. In fault-tolerant Clifford+T circuits, for example, the decoded outcome of a T-gate teleportation determines whether a conditional S correction is required, forcing dependent execution to wait until this result becomes available. Across our evaluation of QASMBench circuits spanning diverse algorithms, gate compositions, and circuit scales, these decoding-induced stalls account for up to 55% of total execution time. To address this bottleneck, we propose qSink, a scheduling methodology that hides decoding latency by moving conditional corrections past compatible subsequent Clifford+T operations, allowing these operations to execute earlier while decoding proceeds. We integrate qSink into the Lattice Surgery Compiler to build qSink-compiler, a quantum-error-correction-aware compiler that applies these transformations and annotates the resulting schedule with decoder-dependency metadata. We also i…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.36028">阅读原文 ↗</a></p>
+</body>
+</html>

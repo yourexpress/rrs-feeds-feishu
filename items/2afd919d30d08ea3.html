@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool-Relevance-Aware Cache Eviction with Conformal Guarantees for Agentic Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Tool-Relevance-Aware Cache Eviction with Conformal Guarantees for Agentic Inference</h1>
+<p class="meta-line">arXiv (cs.PF) · 2026-07-30 · 论文PDF</p>
+
+<p><strong>研究问题</strong> 工具密集的 agentic LLM 把大部分 KV cache 花在工具 schema 上，"一个 turn 要留多少 schema 才保住成功率"此前未知。
+<strong>方法</strong> 测量：Berkeley Function Calling 基准一个 turn 暴露约 28 个工具、参考调用平均只调 1.7 个；未调用工具 schema 占前缀 77%–86%，prefill 移除后成功率基本不变，同量随机移除却灾难性。据此提出 TRACE：预测器排序工具、只用这些 schema 预填，再以共形层按风险预算校准 keep 大小。
+<strong>关键数字</strong> 仅留基线前缀 17%、长上下文 25%，代价 3–5 分；α=0.10 时四个设置都选出压缩成员，收益 3.9–6.2 倍。
+<strong>为什么值得看</strong> 给出按工具相关性压缩 agent KV cache 的原则，并配成功率保证。</p>
+<p><a href="https://arxiv.org/abs/2611.34954">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.34954">阅读原文 ↗</a></p>
+</body>
+</html>

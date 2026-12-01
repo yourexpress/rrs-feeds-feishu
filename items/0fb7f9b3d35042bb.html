@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree Speculative Decoding with In-Call KV Repair on a Commercial Static-Graph NPU</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Tree Speculative Decoding with In-Call KV Repair on a Commercial Static-Graph NPU</h1>
+<p class="meta-line">arXiv (cs.AR) · 2026-11-26 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 树形投机解码能一次验证多条草稿分支，但静态图 NPU 固定 query 长度、物理 KV 归运行时所有。
+<strong>方法</strong> 树验证器把修复行与树行打包进一次固定 32 行调用，用 rotary 表与祖先掩码表达树；再以精确水位线在下次调用内重打乱序 token，省去 cache-movement 调用。
+<strong>关键数字</strong> 移除 chunk-boundary replay 使线性基线 59.3→92.3 tokens/s；120 道 GSM8K 上超最快线性基线 12.2%（4B）、13.2%（8B），每 token 能耗降约 10%。
+<strong>为什么值得看</strong> 把树形投机落到商用静态图 NPU，并报告"改形状会改数值"的陷阱。</p>
+<p><a href="https://arxiv.org/abs/2611.35587">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.35587">阅读原文 ↗</a></p>
+</body>
+</html>

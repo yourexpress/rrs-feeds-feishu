@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuroEdge: Sub-50ms Adaptive Speculative Decoding Engine for Local Small Language Models</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>NeuroEdge: Sub-50ms Adaptive Speculative Decoding Engine for Local Small Language Models</h1>
+<p class="meta-line">DEV Community（Mecky Alvin Tanuwidjaya） · 2026-11-30 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzv3eu6mn88id38jr5ehz.png" alt="" referrerpolicy="no-referrer">
+<p><strong>核心话题</strong> 端侧跑 LLM 的取舍：小量化模型牺牲质量、大模型生成慢；静态草稿长度的投机解码在负载变化时失效。
+<strong>要点</strong> NeuroEdge 基于 llama.cpp，输出与目标模型等价。按每步 token 熵调草稿窗口：确定性时扩到 12 token、不确定时缩到 1–2；0.5B 草稿与 8B 目标共享量化 KV 页。朴素 KV 截断每次拒绝多约 18 ms，改用指针式环缓冲以 O(1) 作废被拒槽位。
+<strong>关键数字</strong> 本地代码生成吞吐 2.6x（单消费 GPU 28→73 TPS），准确率零下降；双模型峰值显存额外开销 &lt;420 MB。
+<strong>为什么值得看</strong> 熵感知动态投机做成可插拔封装，并记下 KV 回滚这个坑。</p>
+<p><a href="https://dev.to/malvintnw/neuroedge-sub-50ms-adaptive-speculative-decoding-engine-for-local-small-language-models-5605">阅读原文</a></p>
+<p><a class="origin" href="https://dev.to/malvintnw/neuroedge-sub-50ms-adaptive-speculative-decoding-engine-for-local-small-language-models-5605">阅读原文 ↗</a></p>
+</body>
+</html>

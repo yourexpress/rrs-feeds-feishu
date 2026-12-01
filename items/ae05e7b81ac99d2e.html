@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power-Aware Simulation and Formal Equivalence for Unmodified SystemC and SystemVerilog RTL</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Power-Aware Simulation and Formal Equivalence for Unmodified SystemC and SystemVerilog RTL</h1>
+<p class="meta-line">arXiv (cs.AR) · 2026-11-26 · 论文PDF</p>
+
+<blockquote><p>Modern systems-on-chip specify power gating, domain isolation, and state retention in external IEEE Std 1801 Unified Power Format (.upf) Tcl scripts so that RTL modules stay portable across simulation, synthesis, and formal sign-off. C++17 verification environments built on SystemC, Verilator, and UVM-SystemC have no runtime for those scripts: prior SystemC power libraries either estimate transaction-level energy without corrupting hardware state or embed custom C++ macros inside RTL modules, breaking synthesis and formal equivalence. Forcing signals from external observers also violates IEEE 1666-2023 scheduler and single-writer invariants, while synthesizable SystemC integers and Verilator models use two-state types that drop Verilog 'X values and mask missing isolation cells. We present systemc-lp, a C++17 IEEE 1801 engine built on a UPF-agnostic, +256-line policy interface in the SystemC 3.0.3 kernel. Keeping power intent out of RTL lets one unmodified design and .upf specification drive bypassed functional runs when UPF is disabled; cycle-accurate simulation with process gating, four-state 'X/'Z and two-state CORRUPT_JITTER corruption, and header-only UVM/TLM/FC4SC adapters wh…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.36723">阅读原文 ↗</a></p>
+</body>
+</html>

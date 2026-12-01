@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROSS: Dual-Plane Simulation for Efficient and Accurate LLM Serving Systems</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>ROSS: Dual-Plane Simulation for Efficient and Accurate LLM Serving Systems</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-10-27 · 论文PDF</p>
+
+<blockquote><p>Modern large language model (LLM) serving systems expose a large and evolving design space spanning parallelism strategies, scheduling policies, and resource budgets, making system-level simulation a cost-effective tool for evaluating these choices. Existing simulators rely on either simulator-side abstractions or full-runtime replay, sacrificing either fidelity or efficiency. We trace this to a \emph{computation--control asymmetry}: model execution is compute-intensive yet predictable, whereas serving control is lightweight but highly state-dependent. ROSS decouples these concerns into two planes. A \emph{data plane} predicts per-iteration latency via a stage-wise regression model that captures the resolved effects of asynchronous CPU--GPU overlap without reconstructing fine-grained dependencies. A \emph{control plane} invokes the serving framework's load-balancing, scheduling, and memory-management modules over simulated state without simulator-side re-implementation or full-runtime replay. Evaluated across NVIDIA H200/B200, seven models (up to 671B parameters) and two serving frameworks (vLLM, SGLang), ROSS achieves below 6\% median error for workload end-to-end duration and tim…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.34978">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTAQ: Reasoning Termination Aware Quantization for Mixture of Experts Architectures</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>RTAQ: Reasoning Termination Aware Quantization for Mixture of Experts Architectures</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-27 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 约 2 bit 的 MoE 推理模型在长程推理上常崩溃。
+<strong>方法</strong> 归因：主因不是丢知识而是停不下来——输出结束思考标记后几乎总能答对，剩余错误多来自不闭合轨迹；终止决策由约 2% 路由专家主导。RTAQ 三步：每专家建激活加权 DP 码本；终止感知比特分配把终止专家固定高精度、其余背包优化；GPTQ 式误差补偿重校准。
+<strong>关键数字</strong> 路由专家 2.0 bit 时，AIME 等长程基准保留全精度 94~98%；路由专家内存缩 6.3 倍，吞吐约为 BF16 两倍。
+<strong>为什么值得看</strong> 把崩溃定位到"无法终止推理"的机制，并给出可操作的比特分配。</p>
+<p><a href="https://arxiv.org/abs/2611.37751">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.37751">阅读原文 ↗</a></p>
+</body>
+</html>

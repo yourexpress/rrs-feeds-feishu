@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-27 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> RLVR 后训练内存开销大、成本高，已成研究瓶颈与训练大额支出。
+<strong>方法</strong> PocketRL 两机制：ActGRA 用 QR 分解把每层梯度与优化器状态投影到拟合输入激活的小基，保留梯度远多于随机投影；以 16-bit 权重训练、每权重额外半字节承载舍入误差，同一权重也用于推理；不做 CPU offload。
+<strong>关键数字</strong> 单张 RTX 5090 训 7B、四张训 27B；7B 显存降 84%；不到 8 小时、$4.71 训出有竞争力的 7B，成本不到同类 9%。
+<strong>为什么值得看</strong> 把"单卡跑 7B RL"变成可复现的美元数字，两条机制都可迁移。</p>
+<p><a href="https://arxiv.org/abs/2611.37942">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.37942">阅读原文 ↗</a></p>
+</body>
+</html>
