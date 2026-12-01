@@ -22,9 +22,11 @@
 <h1>Memorilla: Latent Semantic Memory for LLMs</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Memory enables large language models (LLMs) to use information beyond their parameters, such as past user conversations, long documents, or an agent's earlier actions.</p>
-<blockquote><p>Memory enables large language models (LLMs) to use information beyond their parameters, such as past user conversations, long documents, or an agent's earlier actions. For a frozen LLM, access to this accumulated knowledge is limited to what a memory system places in its context window. However, gathering and combining relevant information needed for each query while keeping the model's context short remains challenging for existing systems. Here we introduce Memorilla, a memory system that gathers information from an entire document collection into a fixed number of query-dependent 'memory tokens' for a frozen LLM. Memorilla encodes documents (such as user chats, book chapters) once into reusable embeddings, then learns to retrieve and place query-specific information in the LLM's input embedding space. Using only 16 memory tokens, Memorilla achieves the best performance against baselines including Mem0 and MemoRAG on five of eight benchmarks spanning personalization, long-document and knowledge-intensive question answering. Notably, on FactKG, it reaches 84.33% accuracy versus 80.43% with full-context inference, while using 108x fewer tokens to represent the source documents. Fur…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 冻结 LLM 只能靠记忆系统塞进上下文来利用参数外信息；如何在上下文保持短的同时从整个文档集合取用相关信息？
+<strong>方法</strong> Memorilla：文档一次编码为可复用嵌入，学习检索并在输入嵌入空间放置查询特定信息，把整库压缩为固定数量的查询相关 memory tokens。
+<strong>关键数字</strong> 仅 16 个 memory tokens，8 个基准中 5 个优于 Mem0、MemoRAG 等基线；FactKG 达 84.33% vs 全上下文推理 80.43%，表示源文档的 token 少 108 倍；TextWorld 中 agent 平均成功率从全历史上下文学习的 18.6% 升至 24.2%。
+<strong>为什么值得看</strong> 固定少量 token 达到甚至超过全上下文效果，朝持续学习 agent 迈进一步。</p>
+<p><a href="https://arxiv.org/abs/2610.21375">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21375">阅读原文 ↗</a></p>
 </body>
 </html>

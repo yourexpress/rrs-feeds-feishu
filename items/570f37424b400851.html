@@ -22,9 +22,11 @@
 <h1>Network-Wide Freeway Speed Nowcasting and Forecasting from Sparse Fixed Sensors with a Probe-Supervised Graph Convolutional Recurrent Network</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Traffic agencies need current and near-future speeds on every link of their network, but their fixed sensors cover only part of it.</p>
-<blockquote><p>Traffic agencies need current and near-future speeds on every link of their network, but their fixed sensors cover only part of it. We study joint nowcasting and next-hour forecasting of hourly speeds on all 4{,}127 directional freeway links of the Dallas--Fort Worth region from sensors on 643 links (15.6%). Historical probe-vehicle data supervise every link in training; only sensor readings are used at inference. We call this setting probe-supervised sparse sensing. We propose GCRN+, a graph convolutional recurrent network that predicts deviations from a historical speed profile. It combines a parameter-free, direction-aware kernel interpolation of sensor anomalies, used as input features and as an output baseline, with a diffusion-convolutional GRU on the directed road graph, a low-rank adaptive graph and learnable link embeddings. It scales linearly with network size and trains on a CPU. Sensor readings are emulated from probe speeds, which isolates spatio-temporal inference from detector calibration. On four held-out test days, GCRN+ attains an RMSE of 2.21~mph for the current hour and 2.39~mph for the next hour on unsensored links, against 3.23~mph for the historical average. …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 交通部门需要全网络每条链路的当前与近未来速度，但固定传感器只覆盖部分链路。
+<strong>方法</strong> GCRN+ 预测相对历史速度剖面的偏差：参数自由、方向感知的核插值作输入特征与输出基线，叠加有向路图上的扩散卷积 GRU、低秩自适应图与可学习链路嵌入；训练时探针车辆数据监督每条链路，推理只用传感器读数（probe-supervised sparse sensing）。
+<strong>关键数字</strong> 达拉斯—沃斯堡 4,127 条方向性高速链路仅 643 条有感（15.6%）；无感链路当前小时 RMSE 2.21 mph、下小时 2.39 mph（历史平均 3.23）；同类插值基线 2.53/2.75；拥堵检测召回 77%→89%（precision 0.94）。
+<strong>为什么值得看</strong> 稀疏感知下的全网络速度预测，显著优于历史均值与适配近期模型。</p>
+<p><a href="https://arxiv.org/abs/2610.22630">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22630">阅读原文 ↗</a></p>
 </body>
 </html>

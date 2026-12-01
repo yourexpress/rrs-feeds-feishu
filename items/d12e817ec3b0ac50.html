@@ -22,9 +22,11 @@
 <h1>MAEM: Mitigating Recency Bias via a Replay-Free, Capacity-Controlled Dynamic Mixture of Experts for Class-Incremental Graph Learning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Graph Neural Networks (GNNs) excel on graph-structured data but suffer catastrophic forgetting when classes arrive sequentially.</p>
-<blockquote><p>Graph Neural Networks (GNNs) excel on graph-structured data but suffer catastrophic forgetting when classes arrive sequentially. In class-incremental graph learning, predictions are often dominated by recently learned classes, causing severe recency bias. Dynamic expansion can isolate knowledge across sessions, but many methods assume task-incremental settings and require task identities at test time to select branches or heads---information unavailable in class-incremental learning. Learnable routers offer an alternative, yet continual fine-tuning the router on new data can bias routing toward recent components. We propose MAEM, a replay-free, capacity-controlled dynamic mixture-of-experts framework for class-incremental graph learning. MAEM builds representations with Simplified Graph Convolution (SGC) and trains a dedicated expert for each new session, then freezes it to protect prior knowledge. For routing without task IDs or a shared trainable router, each expert uses a masked autoencoder (MAE); test nodes are assigned to the expert with the lowest reconstruction error, reducing routing-level recency bias. When the expert pool reaches a fixed capacity, MAEM merges the least-us…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 类增量图学习中近期类主导预测造成严重 recency bias；类增量场景无任务 ID，无法靠分支/头选择，可学习路由器又会被持续微调带偏。
+<strong>方法</strong> MAEM：SGC 建表征、每新会话训练专属 expert 后冻结；无任务 ID 时各 expert 用掩码自编码器，测试节点分给重构误差最小者；容量满时用 Git Re-Basin 对齐合并最少使用的 expert，并以 MAE 分布合成的拓扑感知伪数据蒸馏为融合 expert——全程不存不重访历史图数据。
+<strong>关键数字</strong> 4 个类增量图基准上缓解 recency bias、超越强持续学习基线，且容量有界。
+<strong>为什么值得看</strong> 免回放 + 容量受控的类增量图学习，路由不依赖任务 ID。</p>
+<p><a href="https://arxiv.org/abs/2610.20238">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20238">阅读原文 ↗</a></p>
 </body>
 </html>

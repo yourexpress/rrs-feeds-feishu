@@ -22,9 +22,11 @@
 <h1>Neural Wasserstein Splines: Representation-Invariant Second-Order Priors for Trajectory Inference</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Population dynamics are often observed only as unpaired snapshots, which leave the evolution between measurements underdetermined.</p>
-<blockquote><p>Population dynamics are often observed only as unpaired snapshots, which leave the evolution between measurements underdetermined. Second-order regularization can constrain it, but a penalty on the accelerations of sampled particles is a prior on joint particle paths, and different particle representations of the same marginal curve can have different acceleration costs. We therefore introduce Neural Wasserstein Splines (NWSP), a sample-based method that learns a continuous population curve under a Wasserstein smoothness prior. A neural network maps latent variables to the control points of a cubic spline in time, so samples at any time come from the spline basis without numerical integration. We project the generator's velocity onto gradients of a finite dictionary of scalar potentials and differentiate this measure-dependent projection in time, obtaining a finite-dimensional surrogate for the intrinsic Wasserstein acceleration, trained jointly with distributional fit losses. For a fixed dictionary and ridge parameter, we prove that the population penalty depends only on the marginal curve and bound its sensitivity to moment-estimation errors. Learned potentials (NWSP-N) sharpen a…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 群体动力学常只有不成对的快照观测，演化欠定；二阶正则化约束的是联合粒子路径，而同一边际曲线的不同粒子表示会有不同加速度代价。
+<strong>方法</strong> NWSP 样本法：Wasserstein 平滑先验下学习连续群体曲线，神经网络把潜变量映射为时间三次样条控制点；把生成器速度投影到有限标量势字典梯度上并随时间微分，得到表示无关的内在 Wasserstein 加速度代理；可选学习势（NWSP-N）锐化估计。
+<strong>关键数字</strong> 16 个设置中 11 个排名前二；惩罚在 13/16 设置优于无正则样条，且带可证明的表示不变性。
+<strong>为什么值得看</strong> 给轨迹推断加上表示不变的第二阶先验，合成与单细胞基准上强竞争力。</p>
+<p><a href="https://arxiv.org/abs/2610.19878">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19878">阅读原文 ↗</a></p>
 </body>
 </html>

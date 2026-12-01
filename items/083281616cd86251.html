@@ -22,9 +22,11 @@
 <h1>On the Limits of Representation-Based Test-Time Adaptation for Multimodal LLMs</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Vision-language models suffer significant accuracy drops under common corruptions.</p>
-<blockquote><p>Vision-language models suffer significant accuracy drops under common corruptions. While test-time adaptation (TTA) successfully mitigates these shifts in CLIP-like contrastive models, its application to generative multimodal large language models (MLLMs) remains underexplored and uniquely challenging due to their sequential token generation. In this work, we demonstrate that representation-based TTA fails to recover performance in MLLMs. Our experiments reveal that even when violating standard TTA assumptions by leveraging target data offline, sample-blind feature alignment recovers only marginal accuracy. We attribute this failure to the nature of corruption shifts: unlike CLIP-like architectures, which benefit from a shared domain-shift direction within a single pooled classification embedding, MLLM visual token sequence shifts are nearly orthogonal and span the full embedding space.These findings bound what any sample-blind, position-shared correction at a single encoder site can achieve, establishing that representation-space interventions alone might be insufficient to ensure corruption robustness in MLLMs.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 测试时适应（TTA）在 CLIP 类对比模型上能缓解分布偏移，但生成式多模态 LLM（MLLM）的顺序 token 生成使其应用独特困难——表示型 TTA 在 MLLM 上是否还有效？
+<strong>方法</strong> 违反标准 TTA 假设、离线利用目标数据做样本不可知特征对齐，测出表示型 TTA 在 MLLM 的恢复上限；并分析损坏位移在视觉 token 序列中的几何结构。
+<strong>关键数字</strong> 即使离线取用目标数据，样本不可知特征对齐只恢复边际准确率；与 CLIP 单个池化嵌入内的共享域位移方向不同，MLLM 视觉 token 序列位移几乎正交、横跨整个嵌入空间。
+<strong>为什么值得看</strong> 划定表示空间干预的边界：MLLM 的损坏鲁棒性不能只靠表示型 TTA。</p>
+<p><a href="https://arxiv.org/abs/2610.19892">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19892">阅读原文 ↗</a></p>
 </body>
 </html>

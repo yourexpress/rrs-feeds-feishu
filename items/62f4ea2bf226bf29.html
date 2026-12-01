@@ -22,9 +22,11 @@
 <h1>Not All Change Is Damage: Update-Matched Unlearning for Large Language Models</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Unlearning aims to remove selected knowledge from large language models to mitigate privacy and safety risks while preserving useful capabilities.</p>
-<blockquote><p>Unlearning aims to remove selected knowledge from large language models to mitigate privacy and safety risks while preserving useful capabilities. For models that continue to be fine-tuned after release, this goal is insufficient: they must also resist relearning the deleted knowledge while preserving plasticity, the ability to learn new tasks. Existing defenses train against simulated relearning while trying to preserve useful capabilities, but low relearning alone cannot distinguish selective resistance from a general loss of plasticity. Evaluating preservation after an update requires deciding what the updated model should remain close to. A pre-update reference penalizes useful changes induced by the update simply because they depart from earlier outputs. We therefore formulate the reference-timing hypothesis that, at comparable target suppression, an update-matched reference better preserves plasticity than a pre-update one. To test and address this hypothesis, we propose Update-Matched Unlearning (UMU), which applies the same simulated relearning update to the defended model and to an undefended reference initialized from the same unlearned model, and uses new-task learning t…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 发布后继续微调的模型做 unlearning，还需抵抗"再学习"被删知识并保持可塑性；但低再学习无法区分选择性抵抗与整体可塑性丧失，评估"更新后应贴近什么"成为难题。
+<strong>方法</strong> 提出参考时序假设与 Update-Matched Unlearning（UMU）：对防御模型与同一 unlearned 起点初始化的未防御参考施加相同的模拟再学习更新，并用新任务学习指导模型选择。
+<strong>关键数字</strong> TOFU 与 FaithUn 上 Llama/Qwen 三种基础方法均提升：有害与良性再学习平均降 30.4/9.9 点，新任务准确率升 3.5 点；参考不施加更新时新任务准确率反低于基础方法，支持参考时序假设。
+<strong>为什么值得看</strong> 选择性防止知识恢复而不压制学习本身，重新定义"更新匹配"的 unlearning 目标。</p>
+<p><a href="https://arxiv.org/abs/2610.21230">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21230">阅读原文 ↗</a></p>
 </body>
 </html>

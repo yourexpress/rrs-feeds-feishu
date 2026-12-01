@@ -22,9 +22,11 @@
 <h1>Language Models Share a Readout Bottleneck in Working Memory</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Large language models (LLMs) reproduce a human working-memory signature on the N-back task: performance declines as memory load N increases, and errors concentrate on lures, items that repeat the current stimulus at a neighboring but incorrect serial position.</p>
-<blockquote><p>Large language models (LLMs) reproduce a human working-memory signature on the N-back task: performance declines as memory load N increases, and errors concentrate on lures, items that repeat the current stimulus at a neighboring but incorrect serial position. We ask whether this shared behavioral signature reflects a shared mechanism. The literature offers two candidate accounts. On a precision account, softmax attention cannot concentrate its weight on the item N positions back, so adjacent items are retrieved instead. On an interference account, attention selects the correct item, but the content of competing items corrupts the decision. We dissociate these accounts in 15 pretrained LLMs from three families (70 million to 14 billion parameters) and in minimal transformers trained from scratch. In all three families, the attention heads that carry the task attend to the target on most missed matches. Linear probes decode near-perfectly whether a matching letter occurred at the target or at a lure position, even on trials where the model false-alarms to the lure, although its own decisions barely distinguish the two. Sharpening attention yields negligible gains, whereas suppressin…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM 在 N-back 任务上复现人类工作记忆特征（负荷上升性能下降、错误集中在 lure 上），但这是否与人类共享同一机制——是注意力精度不足还是干扰，此前未解。
+<strong>方法</strong> 在 15 个预训练 LLM（三个家族，70M~14B 参数）与从零训练的最小 transformer 中分离两种解释：线性探针解码目标/lure 位置、锐化注意力、抑制非目标项字母身份。
+<strong>关键数字</strong> 多数漏配样本上承载任务的注意力头仍指向正确目标；抑制非目标项身份在几乎全部 model-by-load 条件下提升灵敏度 d′，锐化注意力收益可忽略；大模型中任务分散到更多头、去干扰收益更大。
+<strong>为什么值得看</strong> 把人类工作记忆的干扰理论延伸到 LLM，指出瓶颈在读出不在于定位。</p>
+<p><a href="https://arxiv.org/abs/2610.21176">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21176">阅读原文 ↗</a></p>
 </body>
 </html>

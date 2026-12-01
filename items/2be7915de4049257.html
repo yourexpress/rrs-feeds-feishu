@@ -22,9 +22,11 @@
 <h1>Learning Lean Feedback for Efficient Proof-Candidate Evaluation on GPUs</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Training language models for formal theorem proving requires large numbers of verifier calls.</p>
-<blockquote><p>Training language models for formal theorem proving requires large numbers of verifier calls. Slow checks and timeouts often leave GPUs waiting and withhold rewards from potentially correct proofs. We train neural evaluators to predict Lean 4 verdicts and compiler feedback on GPUs using 4.84M labelled programs. We compare two validity classifiers with a feedback model that annotates proof attempts with predicted goal states and error messages. A two-stage evaluator that screens candidates with a classifier and scores its positive predictions with the feedback model reaches 87.8% accuracy in predicting whether Lean accepts a candidate proof, evaluated on a 68,932-program benchmark collected from public provers. The combined evaluator processes 3.5 candidates per second on one H100, 4.2x the throughput of our 64-worker Lean baseline with environment reuse. Finally, we combine our evaluator with Lean verdicts to obtain a hybrid reward system that shortens GRPO training steps by approximately 31%. After one GRPO epoch with hybrid rewards, the prover achieves nearly the same miniF2F pass@1 as with Lean-only rewards (62.2% versus 62.4%) and a pass@32 of 72.4% versus 71.3%.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 形式定理证明的语言模型训练需要海量 verifier 调用，慢检查与超时让 GPU 空等并扣发本应正确的证明奖励。
+<strong>方法</strong> 用 4.84M 标注程序在 GPU 上训练神经评估器预测 Lean 4 判定与编译器反馈；两级评估器先分类筛选、再对正预测用反馈模型打分；并与 Lean 判定混合成混合奖励系统缩短 GRPO 训练。
+<strong>关键数字</strong> 预测 Lean 是否接受候选证明的准确率 87.8%（68,932 程序基准）；单 H100 每秒处理 3.5 个候选，为 64-worker Lean 基线吞吐的 4.2 倍；GRPO 训练步缩短约 31%；混合奖励一 epoch 后 miniF2F pass@1 62.2% vs 62.4%、pass@32 72.4% vs 71.3%。
+<strong>为什么值得看</strong> 把验证瓶颈搬上 GPU，训练提速且证明质量几乎不损。</p>
+<p><a href="https://arxiv.org/abs/2610.21881">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21881">阅读原文 ↗</a></p>
 </body>
 </html>

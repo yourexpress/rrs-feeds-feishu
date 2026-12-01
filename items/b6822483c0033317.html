@@ -22,9 +22,11 @@
 <h1>Noise-Robust Forced Alignment for Spontaneous Speech</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>We show that forced aligners degrade on spontaneous, noisy real-world speech, and that fillers, laughter, and disfluencies corrupt word boundaries, impacting many downstream applications.</p>
-<blockquote><p>We show that forced aligners degrade on spontaneous, noisy real-world speech, and that fillers, laughter, and disfluencies corrupt word boundaries, impacting many downstream applications. We revisit the classical GMM-HMM aligner with upsampled WavLM features instead of MFCCs, explicit phone units for fillers and non-lexical vocal events trained on verbatim-annotated spontaneous speech, and a discriminative projection fitted on clean and noise-corrupted feature pairs to improve robustness. The pipeline is self-bootstrapped from 149h of curated audio without manual or external boundary targets. On conversational (Buckeye) and disfluent (FluencyBank) speech it reaches word-boundary MAEs of 20.6 and 76.9ms, 19% and 17% lower than the strongest of ten baselines. Catastrophic misalignments (&gt;200ms) are 2.7 times rarer than Montreal Forced Aligners (MFA) best model even after widening MFA's search beam, which we show removes a large pruning artifact from its conversational error; event units halve the error next to laughter, while being meaningfully more robust than existing aligners.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 强制对齐器在自发、带噪的真实语音上退化，填充词、笑声与不流畅破坏词边界，拖累下游应用。
+<strong>方法</strong> 重访经典 GMM-HMM 对齐器：用上采样 WavLM 特征替代 MFCC、为填充词与非词汇发声事件设显式音素单元（在逐字标注的自发语音上训练）、用干净与噪声破坏特征对拟合判别投影提升鲁棒性；149h 精选音频自举、无需人工或外部边界目标。
+<strong>关键数字</strong> Buckeye 词边界 MAE 20.6ms、FluencyBank 76.9ms，比十基线中最强者低 19%/17%；灾难性错位（&gt;200ms）比 MFA 最佳模型少 2.7 倍；事件单元使笑声附近错误减半。
+<strong>为什么值得看</strong> 噪声鲁棒的自发语音对齐，明显优于 MFA 等既有对齐器。</p>
+<p><a href="https://arxiv.org/abs/2610.22583">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22583">阅读原文 ↗</a></p>
 </body>
 </html>

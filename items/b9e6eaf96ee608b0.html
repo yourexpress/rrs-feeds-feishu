@@ -22,9 +22,11 @@
 <h1>Learning to Compute Is Not Learning to Retain or Reuse in Looped Transformers</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Looped transformers compute by applying one block repeatedly, so they can run for more loops than they were trained with.</p>
-<blockquote><p>Looped transformers compute by applying one block repeatedly, so they can run for more loops than they were trained with. Recurrent reasoners are known to overthink: iterating past the trained depth can turn a correct answer into a wrong one. Such a late error can reflect failed computation, loss of retention, or a state that later computation cannot reuse. We separate these cases in in-context Mealy-machine execution, where a simulator supplies intermediate targets and exact counterfactuals for hidden-state interventions. Models trained to answer at loop 32 are fully correct there but keep only 22% of these answers at loop 64. Retention depends on what training asks for: supervising one randomly chosen position per example, instead of always the last, keeps 99.8%, and randomizing the number of training loops also helps; truncating gradients, as in progressive training against overthinking, does not. The computation itself is exact: position $k$ is computed at loop $k$, and swapping its loop-$k$ hidden vector for the one from another input redirects every later position to that input's exact continuation (237/237 pairs in each of ten models). Retention, however, is not reuse. Even …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 循环 transformer 可迭代超过训练深度，常把正确答成错误——这是计算失败、保留失败还是状态不可复用？三者此前未分离。
+<strong>方法</strong> 在上下文 Mealy 机执行中分离：模拟器提供中间目标与隐藏状态干预的精确反事实；比较监督单随机位置 vs 恒末位、随机训练循环数、梯度截断。
+<strong>关键数字</strong> loop 32 训练正确的模型到 loop 64 只剩 22% 正确；改监督随机单位置保留 99.8%；把位置 k 自 loop k 起固定使准确率跌至 4–6%，自 loop k+4 固定则无害；状态交换 237/237 对完全重定向后续计算。
+<strong>为什么值得看</strong> 证明"学会计算≠学会保留"，给反过度思考的训练方法划出新约束。</p>
+<p><a href="https://arxiv.org/abs/2610.19768">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19768">阅读原文 ↗</a></p>
 </body>
 </html>

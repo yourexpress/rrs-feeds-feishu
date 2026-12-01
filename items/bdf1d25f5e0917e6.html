@@ -22,9 +22,11 @@
 <h1>Learnable Hodge-Laplacian Driven Mixture of Experts for Steady-PDE Surrogates on Coarse Unstructured Meshes</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Current approaches for steady partial differential equations surrogate models on unstructured meshes apply a single mixing mechanism to the whole solution.</p>
-<blockquote><p>Current approaches for steady partial differential equations surrogate models on unstructured meshes apply a single mixing mechanism to the whole solution. This paper proposes an architecture that partitions the solution among vanilla transformer experts, each focused on a different spectral scale. The partition is built from a discrete Hodge Laplacian $L_0=\star_0^{-1} d_0^{\top}\star_1 d_0$, that serves as a fitting layer measuring high-frequency content. A gating mechanism takes the mesh as input and produces the per-vertex weights that recombine the expert outputs. AirFRANS is a steady Reynolds-averaged Navier--Stokes (RANS) airfoil benchmark. We evaluate our approach in a reduced remeshed version of the benchmark with each unstructured mesh counting 9.6K faces and 4.9K vertices. We compare our approach with the Transolver on the same dataset and dataset slit. Our approach reduces relative $L_2$ error by 31\% and interior mean squared error by 47\%.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 非结构网格上的稳态 PDE 代理模型通常对整个解套用单一混合机制，无法按谱尺度区分处理。
+<strong>方法</strong> 提出用离散 Hodge Laplacian 作拟合层度量高频含量，将解分区给各专注不同谱尺度的 vanilla transformer expert；门控机制以网格为输入产生逐顶点权重重组 expert 输出。在 AirFRANS（稳态 RANS 翼型基准）的降规模重网格版本上评估，对照 Transolver。
+<strong>关键数字</strong> 每个非结构网格 9.6K 面、4.9K 顶点；相对 L2 误差降低 31%，内部均方误差降低 47%。
+<strong>为什么值得看</strong> 谱尺度分区的 MoE 在粗非结构网格上显著优于 Transolver。</p>
+<p><a href="https://arxiv.org/abs/2610.20585">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20585">阅读原文 ↗</a></p>
 </body>
 </html>
