@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndexServe: Disaggregating the Indexer as a Service for Efficient Sparse-Attention LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>IndexServe: Disaggregating the Indexer as a Service for Efficient Sparse-Attention LLM Serving</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-11-30 · 论文PDF</p>
+
+<p>Sparse attention reduces attention computation by attending to only a small subset of historical tokens</p>
+<blockquote><p>Sparse attention reduces attention computation by attending to only a small subset of historical tokens. However, the indexer introduced to score all historical tokens still requires HBM storage that grows linearly with sequence length. In long-context serving scenarios, we find that the index state's growing memory demand exhausts HBM at low request concurrency, limiting the batch sizes and leading to low serving throughput. We present IndexServe, an indexer-as-a-service system that disaggregates the indexer's HBM storage and selection computation from its original serving engine. Our key insight is that index selection requires no model weights, allowing a separate index service to pool index memory and computation across multiple inference instances. Disaggregating the indexer is challenging because remote selection lies on the critical path of every sparse-attention layer, while the shared service must handle dynamically growing indexes of varying lengths. To tackle these challenges, IndexServe leverages direct device-to-device communication and builds a graph-compatible runtime to minimize remote selection overhead, while introducing PagedIndex and length-aware dynamic schedul…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.41127">阅读原文 ↗</a></p>
+</body>
+</html>

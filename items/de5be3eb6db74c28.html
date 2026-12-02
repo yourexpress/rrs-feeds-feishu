@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-28 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>混合线性注意力 LLM 同时维护随上下文增长的 KV 缓存与固定大小的循环状态，服务引擎需把同一量化预算分配给两者，而既有研究只单独研究其一。</p>
+<p><strong>方法：</strong>首次对 Gated DeltaNet 混合模型（Qwen3.5，0.8B-9B）的两类记忆做联合后训练免校准量化研究，以 Mamba-2 混合模型为对照；发现 4-bit KV 成本至多 0.03 nats，而 4-bit 状态约 1 nat，误差仅弱超加性，可近乎独立分配。</p>
+<p><strong>关键数字：</strong>Qwen3.5-4B 上 4-bit KV + 6-bit state + 误差反馈只用 bf16 缓存的 32%，代价 0.04 nats、GSM8K 0.555；4-bit KV + 8-bit state 在 40% 缓存时无损。无误差反馈时 8-bit state 会把 GSM8K 从 0.600 降到 0.345。</p>
+<p><strong>为什么值得看：</strong>首次给出混合注意力两类记忆的联合量化预算分配结论，误差反馈对状态量化的恢复作用显著。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.38968">Joint KV-Cache and Recurrent-State Quantization in Hybrid Linear-Attention LLMs</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.38968">阅读原文 ↗</a></p>
+</body>
+</html>

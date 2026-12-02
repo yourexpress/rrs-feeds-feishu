@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrefixChain: Compact Prefix Caching for Hybrid LLMs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>PrefixChain: Compact Prefix Caching for Hybrid LLMs</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-11-30 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>混合 LLM 用线性注意力层的固定大小循环状态限制长上下文内存增长，但循环状态被原地覆盖，回滚到前缀需反复保存大体积状态检查点，形成前缀缓存的容量瓶颈。</p>
+<p><strong>方法：</strong>关键洞察：循环状态跨 token 演化有强帧间冗余（每步先衰减旧状态再增量更新）。PrefixChain 借鉴帧间视频编码，把检查点组织成锚 I-state + 低秩残差 P-state 的闭环链，per-head 秩按离线读出误差画像分配；在线以异步层组编码流水线把编码移出前向路径，单融合 GPU kernel 重建多步链，并与 KV 缓存做依赖感知驱逐协调。</p>
+<p><strong>关键数字：</strong>3 个混合 LLM、4 个工作负载下检查点缩小 31.3x-55.7x 且质量损失可忽略；平均 TTFT 比 SGLang、vLLM、Marconi 等 SOTA 服务系统降至 5.03x，在线编码开销低。</p>
+<p><strong>为什么值得看：</strong>直击混合架构前缀缓存回滚痛点，检查点压缩两个数量级、TTFT 大幅改善，工程完整度高。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.40264">PrefixChain: Compact Prefix Caching for Hybrid LLMs</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.40264">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thompson-Sampled Curriculum for GRPO: Improving the Accuracy-Rollout Efficiency Frontier</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Thompson-Sampled Curriculum for GRPO: Improving the Accuracy-Rollout Efficiency Frontier</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-29 · 论文PDF</p>
+
+<p>Group Relative Policy Optimization (GRPO) learns from a prompt only when the answers sampled for it receive different rewards</p>
+<blockquote><p>Group Relative Policy Optimization (GRPO) learns from a prompt only when the answers sampled for it receive different rewards. On standard math datasets, about half of the generated answers (rollouts) fall in groups whose rewards are all equal, called zero-variance groups, and the compute spent on them produces no gradient. Existing remedies trade accuracy against cost. Filtering the pool once before training cannot follow the model as it learns, and discarding zero-variance groups after generation, as in DAPO, pays for the rollouts it discards. To avoid this waste, we develop and evaluate the Thompson-sampled curriculum (TSC). Before generation, TSC predicts the prompts that will produce varied rewards, and it updates this prediction during training. We map the frontier of accuracy against training efficiency on a math task for TSC and uniform sampling across batch configurations and rollout budgets, with the learning rate tuned for each method. TSC increases the accuracy gain from training by about 32% while removing 55-96% of the zero-variance groups, without generating extra rollouts. Uniform sampling stops improving as the budget grows, while TSC keeps improving, so TSC is the…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39369">阅读原文 ↗</a></p>
+</body>
+</html>

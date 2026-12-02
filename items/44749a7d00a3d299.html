@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't Forecast the Noise: Latent-Space Pretraining for Time-Series Foundation Models</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Don't Forecast the Noise: Latent-Space Pretraining for Time-Series Foundation Models</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-30 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>当前时间序列基础模型仿照语言建模在值空间做下一 token 预测，但观测序列只是随机过程的一次实现，值空间损失让模型学习带固有噪声的目标。</p>
+<p><strong>方法：</strong>提出 Latent Forecasting：联合训练 patch embedding、编码器与因果预测器在隐空间预测下一 patch；预测与 EMA 教师的隐变量对齐，对比损失分离不同 patch/序列的隐变量，SIGReg 正则防坍缩。框架与编码器/预测器架构解耦，冻结模型上训练小 head 把隐空间预测映射回值。</p>
+<p><strong>关键数字：</strong>GIFT-Eval 上仅用约 20% 预训练语料训练，GM-MASE 达 0.93；相近规模的 Moirai 式值空间模型为 0.94。</p>
+<p><strong>为什么值得看：</strong>证明隐空间预训练可行且更高效，规避值空间固有噪声，为时间序列基础模型打开新训练路线。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.41588">Don't Forecast the Noise: Latent-Space Pretraining for Time-Series Foundation Models</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.41588">阅读原文 ↗</a></p>
+</body>
+</html>

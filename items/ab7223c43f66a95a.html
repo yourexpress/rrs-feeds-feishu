@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HBFWeave: Coordinating DRAM and High Bandwidth Flash for Sparse LLM Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>HBFWeave: Coordinating DRAM and High Bandwidth Flash for Sparse LLM Inference</h1>
+<p class="meta-line">arXiv (cs.AR) · 2026-11-29 · 论文PDF</p>
+
+<p>协调 DRAM 与高带宽闪存的稀疏 LLM 推理（正文 8 页，不足 10 页门槛，未入选）</p>
+<blockquote><p>Long-context sparse attention reduces computation and read traffic, but the full KV cache must still be stored. High-bandwidth Flash (HBF) provides the needed capacity, but irregular sparse KV accesses can waste data in Flash page reads and cause plane imbalance. Continuous KV writes can stall reads during Flash program and stress endurance. To address these challenges, we present HBFWeave, a mixed DRAM-HBF system. It replaces a few Flash dies with DRAM to cache frequently reused KV pages while retaining most Flash capacity and read bandwidth. HBFWeave uses reuse-aware admission to reduce Flash reads within this cache budget and ready-plane scheduling to serve residual misses without waiting behind busy planes. Read-prioritized program waves and request-grouped blocks further limit write interference and garbage-collection (GC) copying. Across four sparse models and 16 workloads, HBFWeave achieves an average throughput speedup of 2.65$\times$ and P50/P90 TPOT speedups of 2.55$\times$/3.81$\times$ over HBF-only.</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39751">阅读原文 ↗</a></p>
+</body>
+</html>

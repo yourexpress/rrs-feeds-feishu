@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches</h1>
+<p class="meta-line">arXiv (cs.AR) · 2026-11-30 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>长上下文使 KV 缓存而非模型权重成为主导服务成本：缓存随上下文线性增长且每步解码全部重读；驱逐、稀疏注意力与低比特量化通过改变注意力所见内容降本，短提示上成立的精度在长上下文任务上可能崩塌。</p>
+<p><strong>方法：</strong>让无损压缩成为 KV 缓存的常驻形态：利用 BF16 KV 指数强集中设计固定长度编码 + 有界逃逸存储的无损页格式，每页自带编码值与逃逸记录、可独立存储、逐位重建并被注意力消费；压缩感知页生命周期管理原始页与压缩页；解码时注意力同时读两种格式并即时重建。</p>
+<p><strong>关键数字：</strong>常驻 KV 压缩约 1.3x；解码注意力比 FlashAttention-2 快至 1.27x；端到端解码比 stock vLLM 快至 1.19x，且保留每个原始 K/V 位。</p>
+<p><strong>为什么值得看：</strong>以无损压缩取代有损手段压缩常驻 KV，精度零损失的同时拿到确定性的存储与加速收益。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.40469">KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.40469">阅读原文 ↗</a></p>
+</body>
+</html>

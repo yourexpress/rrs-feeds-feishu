@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestMSQ: Nested Multi-State Quantization for Fast and Accurate LLM Prefill and Decoding</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>NestMSQ: Nested Multi-State Quantization for Fast and Accurate LLM Prefill and Decoding</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-29 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>不同请求对延迟与精度需求不同，传统做法需为每种精度部署独立模型；嵌套量化把低精度模型嵌在高精度模型的位中，一个检查点即可服务多档需求。</p>
+<p><strong>方法：</strong>NestMSQ 的 INT8 检查点同时提供 4-bit（速度）与 8-bit（精度）权重，分别配低比特激活（W4A4/W8A8，面向长 prefill）或 16-bit 激活（W4A16/W8A16，面向低批量解码）；按请求和阶段切换精度无需换模型。补偿式 PTQ 使各模式在自己输入上校准、保留各自偏好的调整，同时联合选择每个 INT8 权重。</p>
+<p><strong>关键数字：</strong>相比共享输入与调整，W4A4 困惑度差距关闭 73%；两个 8B 模型上嵌套检查点在每种模式与单独量化模型差距 ≤1.3 平均精度点；W8A8 prefill + W4A16 解码在三任务上距 BF16 ≤2.6 点、吞吐为 1.96-2.61x。</p>
+<p><strong>为什么值得看：</strong>一个检查点覆盖 prefill/解码、速度/精度全部组合，连续批处理下精度可随并行请求数自适应。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.39201">NestMSQ: Nested Multi-State Quantization for Fast and Accurate LLM Prefill and Decoding</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39201">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Average-Case Lower Bounds For Sparse-Attention LLMs (Or: Why Open-Source LLMs Are Falling Behind?)</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Average-Case Lower Bounds For Sparse-Attention LLMs (Or: Why Open-Source LLMs Are Falling Behind?)</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-28 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>自 DeepSeek 稀疏注意力（DSA）以来动态 Top-k 稀疏注意力席卷开源 LLM 生态，但 2026 年中起开源前沿进展停滞、与闭源差距扩大，本文试图给出理论解释。</p>
+<p><strong>方法：</strong>形式化多层动态 Top-k 稀疏注意力通用模型（Sparse Transformer，涵盖 DSA、分块索引、滑窗混合、softmax 注意力等），结合 Andreev 随机限制压缩框架、推广 Håstad 的 Top-k Switching Lemma 及末层常数键剪枝，证明平均情况计算下界。</p>
+<p><strong>关键数字：</strong>对 n 个均匀随机位上的 Andreev 函数，任意常数深度 L≥2、隐状态位容量 polylog 时，即使稀疏度 k=n^α（任意 α&lt;1/(L-1)）精度也不超过 1/2+n^(-Ω(1))；而 2 层全注意力 Transformer 维数 O(log n) 即可 100% 精确计算。</p>
+<p><strong>为什么值得看：</strong>为『开源稀疏注意力模型为何落后』给出第一个严格理论解释，直接关系稀疏注意力路线的取舍判断。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.39147">Average-Case Lower Bounds For Sparse-Attention LLMs (Or: Why Open-Source LLMs Are Falling Behind?)</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39147">阅读原文 ↗</a></p>
+</body>
+</html>

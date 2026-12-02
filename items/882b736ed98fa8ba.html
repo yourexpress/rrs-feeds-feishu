@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glimpse: Exploiting Draft Attention for Bandwidth-Efficient Verification in Mobile Edge Speculative Decoding</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Glimpse: Exploiting Draft Attention for Bandwidth-Efficient Verification in Mobile Edge Speculative Decoding</h1>
+<p class="meta-line">arXiv (cs.AR) · 2026-11-29 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>边缘设备 LLM 自回归解码受显存带宽瓶颈限制，树状投机解码把瓶颈转移到验证阶段——每步必须重载完整前缀 KV 缓存。</p>
+<p><strong>方法：</strong>观察到多数前缀 token 对验证贡献可忽略却同样耗费加载带宽，而草稿模型的注意力分数是免费的 KV 重要性代理。Glimpse 算法-硬件协同：有损遍只按累积草稿分数加载排名靠前的前缀块，周期无损遍把有损接受的链与缩减草稿树合并做全注意力重验证，恢复目标模型贪心输出；硬件上给边缘 NPU 加轻量重要性选择单元做片上分数累积与 top-K 块选择。</p>
+<p><strong>关键数字：</strong>6 个目标 LLM、3 个基准上对比 SOTA 的 EAGLE-3：2K-64K 上下文提速 1.33-1.74x、能效提升 1.40-1.76x，边缘 NPU 面积开销仅 2.7%。</p>
+<p><strong>为什么值得看：</strong>把草稿注意力变成验证带宽节省的巧妙协同设计，移动边缘投机解码的访存瓶颈有了直接答案。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.39994">Glimpse: Exploiting Draft Attention for Bandwidth-Efficient Verification in Mobile Edge Speculative Decoding</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39994">阅读原文 ↗</a></p>
+</body>
+</html>

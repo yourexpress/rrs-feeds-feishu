@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fork Preference Distillation</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Fork Preference Distillation</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-29 · 论文PDF</p>
+
+<p>In sampled-token on-policy distillation (OPD), the teacher scores only the token the student chose on its own rollout</p>
+<blockquote><p>In sampled-token on-policy distillation (OPD), the teacher scores only the token the student chose on its own rollout. Discouraging an unfavorable choice leaves open what should replace it, giving little direct feedback when the student rarely tries the teacher's preferred alternative. Fork Preference Distillation (FPD) addresses this limitation at decision forks, prefixes where a strong teacher and a frozen foil policy rank different next tokens first. At each fork, FPD augments standard OPD with a soft-label Bradley-Terry loss matching the strong teacher's conditional odds over the two candidates, even when the student samples neither. In three-domain multi-teacher distillation across math, code, and instruction following, FPD reuses a specialist from another domain as the cross-domain foil. In a two-token model, FPD preserves the strong teacher's distribution as the stationary target; for fixed teacher odds and step size, raising the preferred token's probability from $\epsilon$ to at least $1/2$ takes $\Theta(1/(\epsilon\log(1/\epsilon)))$ gradient steps under vanilla OPD versus $O(\log(1/\epsilon)/\lambda)$ under FPD ($\lambda &gt; 0$, $\epsilon \to 0$). With Qwen3-1.7B students …</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39843">阅读原文 ↗</a></p>
+</body>
+</html>

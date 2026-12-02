@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Sequential to Dataflow: Formally-verified Compilation for Concurrent and Distributed Architectures</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>From Sequential to Dataflow: Formally-verified Compilation for Concurrent and Distributed Architectures</h1>
+<p class="meta-line">arXiv (cs.PL) · 2026-11-30 · 论文PDF</p>
+
+<p>On serverless cloud platforms, an application consists of many functions that communicate through the network, which makes it hard to deb...</p>
+<blockquote><p>On serverless cloud platforms, an application consists of many functions that communicate through the network, which makes it hard to debug, monitor and verify. A growing line of work therefore lets developers write a sequential, imperative program and compiles it into a distributed application. The correctness of these compilers, however, rests on informal arguments, and a mechanized guarantee is hard to obtain: the compiled program runs concurrently but must keep the order of the updates to each state, it must not deadlock, and it may be run by many different executors. We implement a compiler from a sequential, imperative language with state, loops and tail recursion to a dataflow language, and verify it in Rocq. The compiler translates a program directly into a graph of nodes connected by channels: each state becomes a chain of channels that orders its updates, and each tail recursion becomes a loop in the graph that feeds the result of one round back as the argument of the next. To verify the compiler, we give both languages a semantics with interaction trees, derive weakest precondition calculi from these semantics, and show that every weakest precondition proved for the sequ…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.40888">阅读原文 ↗</a></p>
+</body>
+</html>

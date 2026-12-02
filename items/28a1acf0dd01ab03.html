@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SelfQuant: How Language Models Quantize Themselves Under a Fixed Memory Budget</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>SelfQuant: How Language Models Quantize Themselves Under a Fixed Memory Budget</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-30 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>现有 LLM 量化系统设计依赖外部帮助（如前沿编码 agent）；模型能否在无更强模型、API、教师或金标的情况下自行压缩，即固定预算自量化问题。</p>
+<p><strong>方法：</strong>SelfQuant 中冻结的 BF16 模型是唯一智能：从自身 BF16 权重出发，每代 8 个独立会话测量权重并编写程序，返回 2/3/4/8/16 位混合精度配置（总存储不超过均匀 4-bit）；每个候选导出为真实低比特检查点，按模型自身 256 条推理轨迹的 KL 散度评分，接受低于在任者的最低分。</p>
+<p><strong>关键数字：</strong>Qwen3.8-27B 上 5 代把 KL 从 0.003956 降至 0.002908（降 26.5%），比均匀 4-bit GPTQ 低 10.9%；平均 3.88 bits/线性权重时 AIME24/25 avg@16 达 80.11%，为 BF16（82.19%）的 97.5%，高于均匀 4-bit GPTQ（79.27%）。</p>
+<p><strong>为什么值得看：</strong>无需外部智能体的模型自量化新范式，把量化设计本身变成模型内省能力。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.40586">SelfQuant: How Language Models Quantize Themselves Under a Fixed Memory Budget</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.40586">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intelligence per Iteration: Auditing the Cost of Looped Models on Edge Devices</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Intelligence per Iteration: Auditing the Cost of Looped Models on Edge Devices</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-29 · 论文PDF</p>
+
+<p>On devices with limited memory, models increasingly gain capability by iterating rather than by growing</p>
+<blockquote><p>On devices with limited memory, models increasingly gain capability by iterating rather than by growing. Looped models do so most directly, applying one block of weights repeatedly to their hidden state. However, existing measures cannot tell how such a model performs in practice: parameter count ignores how many iterations it runs, FLOPs ignore the device, and a compiled model that runs is assumed to be correct. In this work, we study seven looped models on 47 devices, from microcontroller NPUs to datacenter GPUs. We find that a model's intelligence per joule on a device rests on the energy, count and correctness of its iterations, and that a few iterations on the device reveal all three. Given the model's intelligence per iteration, which a host measures once, we use the energy of a single iteration to predict the cost of every run and its duration to predict the model's accuracy within any latency budget, whereas FLOP estimates miss the cost by up to 97x. Correctness, by contrast, cannot be assumed: 94 of our 280 builds run without error yet compute wrong answers. To check it, we compare the hidden state with the host's after two iterations, and catch every held-out broken build…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39471">阅读原文 ↗</a></p>
+</body>
+</html>

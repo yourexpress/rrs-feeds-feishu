@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitVerify: CPU-GPU Speculative Verification for Exact Long-Context Decoding</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>SplitVerify: CPU-GPU Speculative Verification for Exact Long-Context Decoding</h1>
+<p class="meta-line">arXiv (cs.AR) · 2026-11-29 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>长上下文 KV 缓存超过 GPU 显存时必须卸载到主机内存并经 PCIe 传输，PCIe 常成为性能瓶颈。</p>
+<p><strong>方法：</strong>观察到验证阶段每次处理 γ+1 个 token，CPU 可让每个 KV 块被多个查询复用，从而高效做注意力。SplitVerify 把每层验证注意力在主机 CPU 与 GPU 间划分，CPU 就地处理部分卸载 KV；用简单代价模型判断划分是否有利及如何最优分割。只改验证阶段，兼容任意 drafter，对全 KV 缓存做全注意力保证精确性。</p>
+<p><strong>关键数字：</strong>A100/H100 上 128K token 上下文，解码吞吐比 SpecStream 再实现高至 2.5x、比 TriForce 高至 4.3x（用 TriForce 自评模型）。</p>
+<p><strong>为什么值得看：</strong>利用 CPU 读 KV 比 PCIe 快 6-12 倍的特性做精确投机验证，是卸载场景下少见的『CPU 参与反而更快』方案。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.39543">SplitVerify: CPU-GPU Speculative Verification for Exact Long-Context Decoding</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39543">阅读原文 ↗</a></p>
+</body>
+</html>

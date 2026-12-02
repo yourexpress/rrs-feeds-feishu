@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing the Loop with Fixed-Point Self-Attention</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Closing the Loop with Fixed-Point Self-Attention</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-30 · 论文PDF</p>
+
+<p>In a standard transformer, each layer computes attention once: queries examine keys, select values, and move on</p>
+<blockquote><p>In a standard transformer, each layer computes attention once: queries examine keys, select values, and move on. Fixed-Point Self-Attention (FPSA) revisits that computation by iterating the attention state within a layer until it approximately stabilizes. Values $V$ are derived from the layer input and held fixed, while queries and keys are recomputed from an evolving state $Z_t$ until the representation approaches an equilibrium, $Z^* = f(Z^*)$. FPSA preserves the parameter count of the underlying attention block and can be inserted into existing architectures with only local changes to the attention module. Easy inputs often stabilize in $2$-$3$ iterations, while harder ones may require substantially more. Compared with repeating full transformer blocks, FPSA iterates only the attention step, keeping overhead moderate: a median of $3$-$6$ steps per layer corresponds to roughly $1.6\times$ GFLOPs and $1.3$-$1.4\times$ wall-clock time over a size-matched BERT-Base baseline. FPSA improves reproduced encoder baselines on GLUE ($+10.1$ avg.) and SQuAD ($+15.1$ F1), yields consistent gains on vision and vision-language tasks, and transfers to 7B decoder-only models under matched LoRA f…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.40535">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clock-Variable Discrete Simulated Bifurcation: A GPU Algorithm for Large-Scale Discrete-Phase Optimization</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Clock-Variable Discrete Simulated Bifurcation: A GPU Algorithm for Large-Scale Discrete-Phase Optimization</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-11-30 · 论文PDF</p>
+
+<p>We introduce clock-variable discrete simulated bifurcation (dSB), which represents each $M$-phase variable by a planar oscillator and eva...</p>
+<blockquote><p>We introduce clock-variable discrete simulated bifurcation (dSB), which represents each $M$-phase variable by a planar oscillator and evaluates the coupling at its nearest constellation point. For $M=2$, real couplings and real initial states, the update reduces exactly to dSB. We derive the local-field torque and conditions for improving cyclic-neighbor phase moves. Each step uses one real tensor-core matrix product and a fused update kernel, with CUDA Graph capture and multi-GPU row sharding. We evaluate the method on dense planted $\mathbb{Z}_M$ synchronization instances, including the pure clock spin glass, with $N=20{,}000$-$500{,}000$ and $M=4$-$64$. GPU methods share one engine, proxy-instance tuning and fp64 scoring on the same fp32-defined matrix. On the tested dense synchronization instances with $M\ge16$, clock-variable dSB achieves a higher objective than Gray-coded binary dSB on nearly every instance. At $N=20{,}000$, it also achieves a higher objective than the free-energy machine in 70 of 72 equal-wall-time comparisons. At $N=20{,}000$, $\lambda=1.1$ and $M=16,64$, at the tested budgets binary dSB requires about 3.5 times as long to match the 8.6 s clock-variable dSB…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.40314">阅读原文 ↗</a></p>
+</body>
+</html>

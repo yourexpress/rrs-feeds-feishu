@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omokage: Understanding How Agents Develop and Optimize HPC Kernels on GPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Omokage: Understanding How Agents Develop and Optimize HPC Kernels on GPUs</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-11-29 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>编码 agent 正进入性能工程领域，但既有评测只在固定预算下报端到端加速，不考察 agent 究竟如何优化代码。</p>
+<p><strong>方法：</strong>构建 Omokage 沙箱检查框架：隔离执行、隐藏真值、确定性验证配合 LLM 辅助 bug 复现，并分析 agent 留下的代码与执行轨迹。28 个模型（Claude Code、Antigravity、Codex、OpenCode）无预算限制地把 30 个 PolyBench 内核从串行 C 移植到 CUDA，按研究者验证的 roofline 界与高精度参考衡量。</p>
+<p><strong>关键数字：</strong>Gemini 4 Neon 达 roofline 界几何平均 2.0x、Opus 5.5 达 1.6x，最佳开源 Kimi K3 仅 0.32x；三个旗舰模型各在至多 5 个内核上更换算法；多数模型很少使用 profiler，且使用 profiler 使内核变快与变慢的频率相当。</p>
+<p><strong>为什么值得看：</strong>首个系统剖析 agent 内核优化行为的实证研究，量化前沿-开源差距并揭示工具使用模式，对模型开发与性能工程都有参考价值。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.39217">Omokage: Understanding How Agents Develop and Optimize HPC Kernels on GPUs</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39217">阅读原文 ↗</a></p>
+</body>
+</html>

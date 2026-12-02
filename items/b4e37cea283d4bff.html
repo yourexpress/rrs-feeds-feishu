@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMPQ: Compensatory Quantization via Input-Aware Hessian Damping</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>CMPQ: Compensatory Quantization via Input-Aware Hessian Damping</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-29 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>GPTQ 等后训练量化求解器用被污染信号校准：深层观测到的校准输入是累积量化链的输出，而非干净全精度参考。</p>
+<p><strong>方法：</strong>CMPQ 把污染本身当作证据，判断哪些输入方向已不可靠，并让求解器停止在其上花费补偿预算：度量量化与全精度输入的散度，重塑 GPTQ 已依赖的曲率，把补偿重定向到干净输入子空间，切断上游噪声传播路径。</p>
+<p><strong>关键数字：</strong>Qwen3 家族（4B/8B/14B）3-bit 上超越 GPTQ、与 GPTAQ 竞争；2-bit 时 GPTQ 与 AWQ 坍缩到近随机精度，CMPQ 优于所有基线。</p>
+<p><strong>为什么值得看：</strong>对校准信号污染问题的直接解法，在极低比特（2-bit）区间明显拉开差距。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.39190">CMPQ: Compensatory Quantization via Input-Aware Hessian Damping</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39190">阅读原文 ↗</a></p>
+</body>
+</html>

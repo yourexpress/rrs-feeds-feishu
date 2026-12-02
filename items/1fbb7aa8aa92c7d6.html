@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline Cross-Tokenizer Distillation on a UTF-8 Byte Clock at Zero Teacher VRAM</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Offline Cross-Tokenizer Distillation on a UTF-8 Byte Clock at Zero Teacher VRAM</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-11-29 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong>跨分词器知识蒸馏（CTKD）需在不相容词表间迁移知识，logit 类方法要求在线教师显存或大缓存 logit 表。</p>
+<p><strong>方法：</strong>研究 UTF-8 字节时钟上的离线隐藏状态蒸馏：0.00 GiB 教师显存、零推理开销；对比离散边界对齐（StepAlign）与因果 Laplace-Fourier 波平滑（WaveDistill），用居中 top-64 PCA 模式 + group-32 INT4（110 B/tok）压缩隐藏状态。</p>
+<p><strong>关键数字：</strong>98 次受控运行 + 32 字节零重叠测试：3 个量化教师（Llama-3.2-3B、Gemma-4-E4B、DeepSeek-R1-Qwen-14B）蒸馏到 86.7M GPT-2 与 54.7M 字节级学生；3-seed GPT-2 困惑度从 150.06 降到 134.76；PCA 截断 256→64 贡献 -3.09 PPL（精度主因），INT4 无损。</p>
+<p><strong>为什么值得看：</strong>零教师显存的离线蒸馏全管线，用因子化分析定位精度关键在 PCA 截断而非量化，可复现性强。</p>
+<p>原文：<a href="https://arxiv.org/abs/2611.39489">Offline Cross-Tokenizer Distillation on a UTF-8 Byte Clock at Zero Teacher VRAM</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2611.39489">阅读原文 ↗</a></p>
+</body>
+</html>
