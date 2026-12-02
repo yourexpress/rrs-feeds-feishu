@@ -22,9 +22,11 @@
 <h1>UAVCAN-Graph: Temporal Graph Construction and Residual GNN for Multi-Class Attack Detection in UAV Systems</h1>
 <p class="meta-line">arXiv (cs.LG) · 2026-09-07 · 论文PDF</p>
 
-<p>Unmanned Aerial Vehicles (UAVs) rely on Controller Area Network (CAN) bus communication governed by the UAVCAN protocol for real-time dat...</p>
-<blockquote><p>Unmanned Aerial Vehicles (UAVs) rely on Controller Area Network (CAN) bus communication governed by the UAVCAN protocol for real-time data exchange between onboard components. This commu nication channel remains vulnerable to cyber attacks including flood ing, fuzzy injection and replay attacks. Existing intrusion detection ap proaches predominantly employ binary classification that fails to distin guish among specific attack types. In this paper we propose UAVCAN GRAPH, a graph-based intrusion detection framework that transforms temporal CAN bus traffic into communication graphs using a sliding win dow approach. Each graph encodes node-level features derived from inter arrival time statistics, payload entropy, UAVCAN transfer ID continuity and PageRank centrality. A Residual GraphSAGE architecture with skip connections processes these graphs through four message-passing layers followed by dual pooling for graph-level classification into four classes: Normal, Flooding, Fuzzy and Replay. We employ Focal Loss to handle class imbalance and augment underrepresented attack categories through dense temporal windowing. Evaluation on the HCRL UAVCAN Attack Dataset comprising 10 attack scen…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> UAV 依赖 UAVCAN 协议的总线通信易受洪泛、模糊注入与重放攻击，而现有入侵检测多为二分类，无法区分具体攻击类型。</p>
+<p><strong>方法</strong> 提出 UAVCAN-Graph：用滑动窗口把时序 CAN 总线流量转为通信图，节点特征来自到达间隔统计、载荷熵、UAVCAN transfer ID 连续性与 PageRank 中心性；Residual GraphSAGE 经 4 层消息传递 + 双池化做四分类（Normal/Flooding/Fuzzy/Replay），用 Focal Loss 处理类别不平衡。</p>
+<p><strong>关键数字</strong> 在 HCRL UAVCAN Attack Dataset（10 个攻击场景）上 macro 平均 ROC-AUC 达 0.9954，四类攻击分离清晰（t-SNE 验证）。</p>
+<p><strong>为什么值得看</strong> 图神经网络做无人机总线攻击多分类的完整方案，指标很高，UAV 安全方向值得参考。</p>
+<p><a href="https://arxiv.org/abs/2611.37963">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2611.37963">阅读原文 ↗</a></p>
 </body>
 </html>

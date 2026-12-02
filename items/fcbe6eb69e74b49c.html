@@ -22,9 +22,11 @@
 <h1>Empirical Reset Pose Curriculum for Multi-Step Manipulation Task</h1>
 <p class="meta-line">arXiv (cs.LG) · 2026-09-07 · 论文PDF</p>
 
-<p>In reinforcement learning for robotics, particularly for long-horizon manipulation tasks, a fixed reset distribution forces the agent to ...</p>
-<blockquote><p>In reinforcement learning for robotics, particularly for long-horizon manipulation tasks, a fixed reset distribution forces the agent to keep re-traversing already mastered stages before ever reaching the point where it is currently struggling, an inefficient experience that compounds training's usual instability. We introduce a curriculum that instead adapts an environment's reset pose to the agent's own empirical sub-task performance, concentrating experience at its current bottleneck rather than repeatedly performing solved stages. It is a seamless addition, requiring no change to the environment, reward, or learning algorithm. Using IsaacLab, we evaluate this curriculum across up to 16 seeds per environment on three multi-step manipulation tasks, reporting full results for Franka Cabinet, Franka Factory, and Franka Lift, and 11 ablation tests on the curriculum. Respectively, Cabinet, Factory, and Lift achieve Interquartile Mean (IQM) success rate absolute increases of 9.3 (70.7 $\rightarrow$ 80.0), 2.2 (91.0 $\rightarrow$ 93.2), and 62.7 (36.3 $\rightarrow$ 99.0) points from their baselines. Factory's baseline is already tightly saturated near the ceiling, so this remaining gai…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 多步操作类机器人强化学习中，固定 reset 分布迫使 agent 反复穿越已掌握的阶段才到达当前瓶颈，浪费经验并加剧训练不稳定。</p>
+<p><strong>方法</strong> 提出经验性 reset 位姿课程：让环境的 reset 位姿随 agent 各子任务实际表现自适应调整，把经验集中在当前瓶颈而非重复已完成阶段。无需改动环境、奖励或学习算法，是即插即用式补充。基于 IsaacLab 在三个多步操作任务上评测，最多 16 seeds/环境。</p>
+<p><strong>关键数字</strong> Franka Cabinet / Factory / Lift 的 IQM 成功率绝对提升分别 9.3（70.7→80.0）、2.2（91.0→93.2）、62.7（36.3→99.0）个百分点，另做 11 项消融；Lift 上 16 seeds 中收敛 14 个（基线仅 7 个）。</p>
+<p><strong>为什么值得看</strong> 不碰算法只调 reset 分布就带来大幅提升，思路简单、可移植性强，做长程机器人操作的值得一看。</p>
+<p><a href="https://arxiv.org/abs/2611.37967">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2611.37967">阅读原文 ↗</a></p>
 </body>
 </html>

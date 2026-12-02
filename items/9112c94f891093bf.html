@@ -22,9 +22,11 @@
 <h1>One Task, Many Interfaces: Simple Cross-Interface Consistency Training Improves LLM Agent Robustness</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Post-training binds the competence of an LLM agent to the interface it was trained on.</p>
-<blockquote><p>Post-training binds the competence of an LLM agent to the interface it was trained on. Semantics-preserving perturbations of that interface, such as renaming an action or changing the notation, leave the underlying task unchanged yet make the agent worse at it. Scoring each sample independently means interface randomization only broadens this dependence from a single interface to the training interface distribution, so out-of-distribution perturbations still degrade the agent. We propose Cross-Interface Policy Regularization (CIPR), a self-supervised objective that replaces action names with uninformative identifiers and presents each training sample under two interfaces in which equivalent actions are identified by construction. CIPR penalizes the KL divergence between the action distributions induced under the two interfaces, so the policy behaves consistently across them. We evaluate CIPR in both supervised and reinforcement-learning post-training, where it improves robustness. On agentic function calling, held-out interface perturbations reduce the accuracy of a post-trained agent by nearly 25%, and CIPR recovers 10.5% while leaving accuracy on the unchanged interface intact.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 后训练把 LLM agent 的能力绑定在训练时使用的接口上：语义保持的接口扰动（如重命名动作、改符号）会让 agent 表现变差。</p>
+<p><strong>方法</strong> 提出跨接口策略正则化（CIPR）：把动作名替换为无信息标识符，让每条训练样本在两个接口下呈现（等价动作按构造对齐），惩罚两个接口下动作分布的 KL 散度，使策略跨接口保持一致；在监督与强化学习后训练两种设定下评测。</p>
+<p><strong>关键数字</strong> agentic function calling 上，保持接口外扰动使后训练 agent 准确率下降近 25%，CIPR 恢复其中 10.5%，且原接口准确率不受损。</p>
+<p><strong>为什么值得看</strong> 接口鲁棒性是 agent 泛化的隐形成本，方法轻量（自监督目标）即可显著回补，实用性强。</p>
+<p><a href="https://arxiv.org/abs/2610.20576">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20576">阅读原文 ↗</a></p>
 </body>
 </html>

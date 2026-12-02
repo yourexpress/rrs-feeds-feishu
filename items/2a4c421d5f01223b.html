@@ -22,9 +22,11 @@
 <h1>Personalized Projected Ascent for Federated Stackelberg Optimization</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Federated minimax problems, such as distributionally robust optimization and adversarial training, include an inner maximization variable built from each client's local data.</p>
-<blockquote><p>Federated minimax problems, such as distributionally robust optimization and adversarial training, include an inner maximization variable built from each client's local data. These variables differ in meaning and dimension from one client to the next, so averaging them across clients, as standard federated minimax methods do, is ill-posed. We therefore study a federated minimax problem where the minimization variable $\mathbf{x}$ is shared and aggregated, while each client retains the maximization variable $\mathbf{y}_i$ (personalized). Because these applications constrain $\mathbf{y}_i$ to a compact convex set, we analyze projected ascent directly. We show that, in the nonconvex-concave regime, this projected personalized scheme attains the standard sublinear rate. In the nonconvex-PL regime, however, it hits a stepsize-invariant noise floor due to stochastic $\mathbf{y}_i$ updates. To mitigate this, we propose VR-SGDA, incorporating a variance-reduced ascent step where each client maintains a private variable snapshot. By evaluating current and snapshot gradients on the same sample, the constant variance is replaced by a vanishing drift under a two-timescale regime. VR-SGDA elimi…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 联邦 minimax 问题（分布鲁棒优化、对抗训练）的内层最大化变量基于各客户端本地数据，含义与维度各不相同，跨客户端平均（标准做法）不适定。</p>
+<p><strong>方法</strong> 研究最小化变量 x 共享聚合、各客户端保留个性化最大化变量 y_i 的联邦 minimax 问题；因 y_i 约束在紧凸集上，直接分析投影上升（projected ascent）。提出 VR-SGDA：方差缩减上升步，每客户端维护私有变量快照，在同一样本上评估当前与快照梯度，把常数方差替换为双时间尺度下的消失漂移。</p>
+<p><strong>关键数字</strong> 非凸-凹情形达到标准次线性率；非凸-PL 情形朴素方案因随机 y_i 更新遭遇与步长无关的噪声地板，VR-SGDA 消除该地板、保持个性化与投影的同时达到次线性主导率；子群体鲁棒性与 NLP 对抗训练实验验证最差组鲁棒性收益与双时间尺度跟踪机制。</p>
+<p><strong>为什么值得看</strong> 联邦 minimax 的个性化方案 + 方差缩减去噪，对分布鲁棒/对抗训练联邦化有直接参考。</p>
+<p><a href="https://arxiv.org/abs/2610.21295">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21295">阅读原文 ↗</a></p>
 </body>
 </html>

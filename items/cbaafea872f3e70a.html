@@ -22,9 +22,11 @@
 <h1>PairIT: Autoregressive Transformers for Low-Data Molecule Optimization</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Generating novel molecules with desired properties is a central challenge in drug discovery.</p>
-<blockquote><p>Generating novel molecules with desired properties is a central challenge in drug discovery. Although foundational work focused on de novo generation, practical use cases require a more complex setting: conditioning on an initial seed molecule, optimizing multiple properties, and operating in data-sparse regimes. We introduce PairIT, a flexible training framework for autoregressive transformers over SMILES sequences that enables seeded generation by learning from pairs of structurally similar molecules. By leveraging matched pairs, the model learns to generate local, chemically meaningful edits that improve a property of the seed molecule. Prompt tokens extend this framework by specifying the target property, desired direction, and approximate magnitude of change. Multiple prompt tokens can be concatenated to enable multi-property optimization at inference time. For properties where pair supervision alone is insufficient, reinforcement learning post-training can further improve optimization, providing a tunable trade-off between proximity to the seed and the optimization objective. PairIT naturally supports pretraining on a large dataset and fine-tuning on a smaller dataset, which …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 实际药物发现需要"以种子分子为条件、多属性优化、数据稀疏"的分子生成，而早期工作多聚焦从头生成（de novo）。</p>
+<p><strong>方法</strong> 提出 PairIT：基于 SMILES 的自回归 Transformer 训练框架，从结构相似分子对学习局部、化学上有意义的编辑来改进种子分子属性；prompt token 指定目标属性、期望方向与近似变化幅度，可拼接实现推理时多属性优化；属性监督不足时可用 RL 后训练进一步优化；天然支持大数据预训练+小数据微调。</p>
+<p><strong>关键数字</strong> 在 MoleculeNet 与 Therapeutics Data Commons 上，仅 68M 参数的 Transformer 在低数据场景实现稳健的种子分子优化；预训练数据规模出现收益递减（摘要未给具体分数）。</p>
+<p><strong>为什么值得看</strong> 低数据分子优化的轻量方案，预训练规模递减这一反直觉发现值得注意。</p>
+<p><a href="https://arxiv.org/abs/2610.19123">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19123">阅读原文 ↗</a></p>
 </body>
 </html>

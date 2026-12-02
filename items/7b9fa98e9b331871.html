@@ -22,9 +22,11 @@
 <h1>Pairwise AUC Optimization Needs Corrective Power: A Unified View</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Direct pairwise AUC-surrogate training is attractive because it trains toward the ranking metric used at test time, especially under class imbalance.</p>
-<blockquote><p>Direct pairwise AUC-surrogate training is attractive because it trains toward the ranking metric used at test time, especially under class imbalance. This creates a direct alignment between the training objective and the evaluation metric, but such metric alignment alone does not guarantee that stochastic training remains corrective. We study this gap through Corrective Power: whether pairwise mini-batch updates produce stronger and more reliable improvements for more severe positive-negative ranking errors. Our main observation is that direct pairwise training can enter regions where severe errors remain common but no longer produce useful corrective motion. In such regions, even the mini-batch noise that would normally help SGD move along the steepest severe-error correction direction can become much weaker. In this paper, we seek a theoretical explanation for this by exploring the degenerate property of the U-statistics formed from the pairwise gradients therein. Our results provide a mechanistic explanation for several empirical patterns: (a) squared-hinge loss is often an effective AUC surrogate; (b) cross-entropy warm-up can help models that enter the AUC phase from a poor st…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 直接成对 AUC 代理训练与测试时排序指标对齐，但这种对齐本身不保证随机训练保持"纠错性"（对更严重的正负排序错误产生更强更可靠的改进）。</p>
+<p><strong>方法</strong> 从成对梯度形成的 U-统计量的退化性质给出理论解释：直接成对训练会进入严重错误仍普遍、却不再产生有效纠错运动的区域，小批量噪声对最陡纠错方向的推动也会变弱。8 个 CV + 8 个 NLP 任务上，用 ResNet50、DenseNet121、DistilBERT-base、Qwen2.5-1.5B-Instruct 验证。</p>
+<p><strong>关键数字</strong> 解释三个经验规律：平方 hinge 损失常是有效 AUC 代理；交叉熵 warm-up 帮助从差起点进入 AUC 阶段的模型；参数高效微调从预训练模型起步可减少该需求（摘要未给具体数值）。</p>
+<p><strong>为什么值得看</strong> 为 AUC 代理训练的失效模式给出统一理论机制，对类别不平衡下的排序优化有指导意义。</p>
+<p><a href="https://arxiv.org/abs/2610.21743">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21743">阅读原文 ↗</a></p>
 </body>
 </html>
