@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>PickPack: Scaling Context Extension To Millions Of Tokens With Sparse Attention</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> agent 工作负载需要百万级 token 上下文，但多数模型只训练 32K~256K 窗口；免训练上下文扩展面临两大挑战：未见上下文长度使注意力分布偏移（OOD 嵌入），以及注意力二次复杂度使百万 token 处理昂贵。</p>
+<p><strong>方法</strong> PickPack 在单次 FlashAttention pass 内用两个可组合算子应对：Pack 把每个 query-key 对映射到训练窗口内的相对位置；Pick 用 pre-softmax logits 动态决定跳过哪些 key 块。</p>
+<p><strong>关键数字</strong> 50% 稀疏度下，PickPack 在 8 个 Qwen3 模型尺寸/上下文组合中的 7 个上比单独 Pack 更准，且最快快 1.2x；相对 Qwen2.5/Qwen3.5/Qwen3.8 发布配方，128K~1M token 下准 1.0~11.0 分、快至 1.2x，4M token 下准 11.6 分（为 Qwen3.5-9B 训练窗口的 16 倍）。</p>
+<p><strong>为什么值得看</strong> 面向百万 token 免训练扩展的稀疏注意力方案，针对 agent 长上下文场景，收益数据具体。</p>
+<p><a href="https://arxiv.org/abs/2612.01902">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01902">阅读原文 ↗</a></p>
+</body>
+</html>

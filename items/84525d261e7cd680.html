@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Should a Delegated Wallet Send Its Second Payment? Measuring EIP-7702 In-Flight Limits Across Ethereum Clients</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>When Should a Delegated Wallet Send Its Second Payment? Measuring EIP-7702 In-Flight Limits Across Ethereum Clients</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-12-01 · 论文PDF</p>
+
+<p>EIP-7702 lets an externally owned account (EOA) delegate its code to a smart contract and…</p>
+<blockquote><p>EIP-7702 lets an externally owned account (EOA) delegate its code to a smart contract and recommends at most one pending transaction per delegated account, leaving a wallet's second-payment delay and response unclear. To fill this gap, we combine source analysis, 488 controlled runs across all five major Ethereum execution clients, and passive mainnet data. On Geth's default path, the pool rejects a delegated sender's second payment yet the remote procedure call (RPC) returns its hash; waiting for the local tracker's one-minute recheck yields median delays of 8.5 s to 53 s by phase (~1 s for ordinary senders), persisting across HTTP, peer-to-peer relay and load-balanced RPC nodes. Holding the second payment until the first receipt saves delegated wallets 16.1 s on average at 12 s blocks while costing ordinary wallets 11.7 s; both effects vanish once intents are one block apart. Among current releases, only Geth's default path defers silently: Reth, Nethermind, Erigon, Besu 26.11.2 and Geth without local tracking return explicit errors (succeeding in ~3 s on post-receipt retry), whereas Besu 25.10.0 accepted all 96/96 (88 same-block pairs). Mainnet has delegated same-block pairs, ye…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.00641">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock-Free Parallel Regions for Projected Workflows</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Deadlock-Free Parallel Regions for Projected Workflows</h1>
+<p class="meta-line">arXiv (cs.PL) · 2026-12-01 · 论文PDF</p>
+
+<p>Projected workflow languages describe a distributed protocol once and compile it to one…</p>
+<blockquote><p>Projected workflow languages describe a distributed protocol once and compile it to one local program per participant. Many agent workflows are not purely sequential: independent streams of tasks may proceed at the same time while sharing some participants, such as a user or a calendar service. The ZipperGen workflow language gives deadlock-freedom guarantees for sequential coordination, in particular for LLM-agent workflows, but its core language has no parallel construct. We add such a construct: a structured parallel-region operator whose branches are full workflows and may share lifelines. Projection assigns separate branch-local channel names to messages in different branches, although no channel annotations are written in the source program. A shared lifeline is projected to one local program with a local interleaving operator over the corresponding branch projections. We define the semantics using message sequence charts (MSCs), which record local event orders and message matching. A parallel region admits those interleavings of branch executions in which all messages are matched in FIFO order and the induced causal relation is acyclic. This check includes the broadcasts gen…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01334">阅读原文 ↗</a></p>
+</body>
+</html>

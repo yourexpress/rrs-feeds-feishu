@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UltraSim: Simulating Large-Scale AI Clusters at Packet Level on GPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>UltraSim: Simulating Large-Scale AI Clusters at Packet Level on GPUs</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-11-30 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 大规模集群上部署 LLM 需探索大量并行化、放置、通信配置，但在生产集群上做不现实；CPU 包级模拟器数千 GPU 一步训练要数小时，设计扫描耗时数周，而现有 GPU 模拟器以牺牲因果性或无损传输换速度。</p>
+<p><strong>方法</strong> 关键观察：LLM 工作负载的流及其顺序在模拟前已知，只有时序依赖网络。UltraSim 据此把包级模拟做成单个 GPU 常驻 kernel，并行处理数千条流的同时保持因果性与无损传输。</p>
+<p><strong>关键数字</strong> 单张物理 GPU 上模拟 2048-GPU 的 DeepSeek V4-Pro 训练步只需 3 小时（SimAI 两天未完成）；训练/推理分别比 SimAI 快至 109x/138x；8-GPU 同步强化学习步与真实部署偏差 4.7%。</p>
+<p><strong>为什么值得看</strong> 把 AI 集群包级仿真成本降两个数量级，是大规模训练通信与集群设计验证的实用工具型工作。</p>
+<p><a href="https://arxiv.org/abs/2612.00096">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.00096">阅读原文 ↗</a></p>
+</body>
+</html>

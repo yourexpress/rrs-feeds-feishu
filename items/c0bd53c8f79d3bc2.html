@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARVE: Efficient Cache-Fused RAG with Task-Aware Recomputation and KV-Scaling</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>CARVE: Efficient Cache-Fused RAG with Task-Aware Recomputation and KV-Scaling</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> RAG 靠把检索上下文拼进 prompt 提升生成质量，但全提示 prefill 随检索内容增长越来越贵、TTFT 上升；独立预填检索块再在请求时拼接缓存 KV 的做法遗漏跨块交互，位置级选择性重算又可能漏掉任务相关的跨块交互、割裂连贯上下文。</p>
+<p><strong>方法</strong> CARVE 在块对（chunk-pair）粒度做任务感知的跨块修复：Entity-Linked Planner（离线实体-块图 + 在线查询条件规划器）识别并重算任务相关的修复对，Position-Aware KV Scaling 缩放被复用的 KV，兼顾重算收益与上下文连贯性。</p>
+<p><strong>关键数字</strong> 摘要未给出具体量化提升数字。</p>
+<p><strong>为什么值得看</strong> 针对长上下文 RAG 的"跨块交互缺失"痛点，任务感知的块粒度修复比位置级选择更精准。</p>
+<p><a href="https://arxiv.org/abs/2612.01288">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01288">阅读原文 ↗</a></p>
+</body>
+</html>

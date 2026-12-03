@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 可训练稀疏注意力用多头 indexer 为每查询选 k 个 key 来降低长上下文推理成本，但 indexer 仍以统一头数给所有前置 key 打分，长 prefill 计算密集，且 score 矩阵与 KV cache 争抢显存；跨层复用或粗粒度块过滤又可能漏掉相关 key。</p>
+<p><strong>方法</strong> AttnEx 按各层"注意力覆盖率"（选中 key 捕获的注意力概率质量占比）为每层 indexer 分配头数；并把 key 打分与精确 top-k 选择融合，只写出幸存候选。</p>
+<p><strong>关键数字</strong> 每层约 15 个头（对比 DeepSeek-V3.2 的 64、GLM-5.1 的 32）时，8 个 128K-token 基准质量与原文 indexer 相当；vLLM 8×H200 上 TTFT 在原生窗口内最高提速 1.52x，1M token、默认 512MB score 预算下 1.76x。</p>
+<p><strong>为什么值得看</strong> 按层分配稀疏注意力预算 + 流式 top-k 的工程实现完整，长上下文 prefill 提速显著。</p>
+<p><a href="https://arxiv.org/abs/2612.01233">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01233">阅读原文 ↗</a></p>
+</body>
+</html>

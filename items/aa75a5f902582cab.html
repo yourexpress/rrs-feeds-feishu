@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributed MoE Pretraining with DiLoCo: Routing Stability Under Infrequent Synchronization</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Distributed MoE Pretraining with DiLoCo: Routing Stability Under Infrequent Synchronization</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> DiLoCo 这类低通信方法让各 worker 独立训练多步后再平均所学，但 MoE 模型每 token 只访问少数专家：worker 可能在使用哪些专家上漂移，平均可能破坏负载均衡与专家分工——MoE 是否适合低频同步的分布式预训练？</p>
+<p><strong>方法</strong> 在 FineWeb-Edu 上用 DiLoCo 式数据并行预训练 78M 参数（每 token 激活 17M）MoE：2/4 worker、同步间隔 16~256 步、两种负载均衡方法、以及路由/MoE 层/共享层的多种同步切分，与同激活规模稠密模型对比，共 35 次运行。</p>
+<p><strong>关键数字</strong> MoE 在 DiLoCo 下相对稠密模型的额外验证损失仅 0.02~0.03，不随同步间隔增长；训练后期 worker 选择相同专家的时间占比 94~97%。</p>
+<p><strong>为什么值得看</strong> 35 次受控实验扎实回答"MoE 能否低通信分布式预训练"，对大规模 MoE 训练系统有直接指导。</p>
+<p><a href="https://arxiv.org/abs/2612.01273">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01273">阅读原文 ↗</a></p>
+</body>
+</html>

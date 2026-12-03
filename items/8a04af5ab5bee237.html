@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Compressing Gated DeltaNet States with a Shared Value Basis and an Adaptive Residual</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> Gated DeltaNet 为每个活跃请求维护循环状态矩阵，长上下文推理的持续存储开销大；权重固定后如何压缩这一循环状态而不损质量？</p>
+<p><strong>方法</strong> 校准一个跨层、跨请求共享的 value basis，配一个生成期间自适应的低秩残差；每次写入最多引入一个新方向，模型在更新因子后读取，再通过谱截断（Spectral）或单平面旋转（Plane）缩减残差。</p>
+<p><strong>关键数字</strong> Qwen3.5-2B、batch 8 下共享式比完全自适应分解少 11.4% 持久循环存储；INT8 打包相对稠密 FP32 状态达 9.17x 压缩；Qwen3.5-4B、batch 1 时 Plane 压缩 7.21x，RULER 仅低 0.04 分；batch 64 时 INT8 Plane 达 9.49x 压缩且接近稠密质量。</p>
+<p><strong>为什么值得看</strong> 把循环状态压缩到近 10x 且质量损失极小，对线性注意力/DeltaNet 系模型的长上下文部署直接有用。</p>
+<p><a href="https://arxiv.org/abs/2612.02307">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.02307">阅读原文 ↗</a></p>
+</body>
+</html>

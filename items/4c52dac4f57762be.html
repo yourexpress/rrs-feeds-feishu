@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual-Band Attention: Efficient LLM Inference With Lightweight Block Sparsity Estimation</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Dual-Band Attention: Efficient LLM Inference With Lightweight Block Sparsity Estimation</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 大模型扩展到更长上下文时，自注意力的二次复杂度造成 prefill 阶段严重延迟瓶颈；现有稀疏注意力方法往往在计算效率与推理精度之间难以两全。</p>
+<p><strong>方法</strong> Dual-Band Attention (DBA)——免训练的动态稀疏注意力：用双带采样 + 张量折叠的轻量估计器高效识别高重要性注意力块；Compact Block Mask 压缩块掩码存储，并指导硬件对齐的块稀疏 kernel 跳过未选中块的运算与访存。</p>
+<p><strong>关键数字</strong> Llama-3.1-8B-Instruct、128K 上下文：A100 上相对 FlashAttention 2 整模型 prefill 提速 2.07x，H20 上相对 FlashAttention 3 提速 1.82x；相对稠密注意力 RULER 平均仅低 0.5 分、LongBench 反高 0.23 分。</p>
+<p><strong>为什么值得看</strong> 免训练、硬件对齐的块稀疏注意力，prefill 翻倍提速且精度基本无损，工程可直接落地。</p>
+<p><a href="https://arxiv.org/abs/2612.01823">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01823">阅读原文 ↗</a></p>
+</body>
+</html>

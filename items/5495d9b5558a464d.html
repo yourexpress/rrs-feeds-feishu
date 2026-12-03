@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laying Off Experts: Domain-Conditioned Pruning of Mixture-of-Experts Models</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Laying Off Experts: Domain-Conditioned Pruning of Mixture-of-Experts Models</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 稀疏 MoE 语言模型的专家是否按领域专化？能否按领域裁剪专家？</p>
+<p><strong>方法</strong> 在 OLMoE-1B-7B 上用不相交的生物医学、法律与通用文本语料，采用两个显著性分数（激活率与 REAP）：检验逐层路由发散是否超过重采样噪声底；按领域以 2%~50% 比例裁剪专家；并对路由定义的专家组做匹配对照消融。</p>
+<p><strong>关键数字</strong> 生物医学与法律路由在每一层都与通用文本及彼此发散；均匀分配下按领域自身排序裁掉 25% 专家，域内困惑度仅升 7%~15%，随机裁剪约升 52%；25% 裁剪时准确率低 7~13 点；物理裁剪内存近乎随专家数比例下降。</p>
+<p><strong>为什么值得看</strong> 实证回答专家专化之争，并给出"困惑度微升≠准确率无损"的重要警示，对 MoE 裁剪实践很有价值。</p>
+<p><a href="https://arxiv.org/abs/2612.01722">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01722">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForkTide: Lineage-Aware Placement for Branching Code-Agent Sandboxes</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>ForkTide: Lineage-Aware Placement for Branching Code-Agent Sandboxes</h1>
+<p class="meta-line">arXiv (cs.DC) · 2026-12-01 · 论文PDF</p>
+
+<p>Parallel code-agent exploration spawns sibling sandboxes that share workspace ancestry…</p>
+<blockquote><p>Parallel code-agent exploration spawns sibling sandboxes that share workspace ancestry and frequently issue expensive build, test, or patch operations together. Co-locating siblings preserves parent state and avoids remote copies, yet funnels concurrent compilation, linking, and restores onto a single host's execution slots and storage queue; distributing siblings relieves that contention at the risk of redundant parent transfers. ForkTide resolves this tension by pairing an application-boundary incremental restore runtime with a contention-aware multi-stage placement planner. A persistent per-host fork broker reconstructs immutable ancestor mappings so evicted and restored branches retain physical page sharing across sibling lifetimes. Building on that sharing model, the planner prices lineage residency, empirically calibrated tool-width interference, and one-time remote parent transfers across consecutive stages, while an optional receiving-side reservation protects reactive cross-host moves when local demand races a transfer. In native Linux calibration across 4,320 restores, eight restored siblings map 128 MiB of tracked state over just 44 MiB of distinct physical pages, achiev…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01191">阅读原文 ↗</a></p>
+</body>
+</html>

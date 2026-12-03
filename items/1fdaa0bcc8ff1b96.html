@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitState: Language Modeling with Binary Parameters and Discrete States</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>BitState: Language Modeling with Binary Parameters and Discrete States</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 语言模型能简化到什么程度？低比特模型仍保留浮点缩放或对连续非线性的近似，BitState 追问：能否把所有学习参数都做成严格 1-bit 的离散有限状态。</p>
+<p><strong>方法</strong> 引入自回归有限状态语言模型：二进制 token codebook、二进制转移矩阵、有限离散记忆；整个前向（从 token 查表到词汇打分）只用位逻辑与整数运算，无浮点操作、无激活函数。虽不可微，但通过直通估计（STE）在自回归目标上端到端训练。</p>
+<p><strong>关键数字</strong> 全部学习参数严格 1-bit；序列处理为线性时间；在匹配存储预算与数据集下同时取得最低验证损失与最低估计算术能耗，建立预测质量-计算成本的帕累托前沿。</p>
+<p><strong>为什么值得看</strong> 把 LLM 推向"纯位逻辑"的极端简化形态，直接探索能效极限，对极致低比特方向有参考意义。</p>
+<p><a href="https://arxiv.org/abs/2612.01664">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01664">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Speculative Loop: An Empirical Analysis of Draft Depth for Loop Transformers</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> Loop Transformer 复用共享块增加每 token 计算量，但每次迭代都会拉长自回归解码；在原生自投机（native self-speculation）中，draft 深度如何影响成本与吞吐？</p>
+<p><strong>方法</strong> Speculative Loop：更少的循环迭代产生 proposal，标准全深度验证保持目标输出分布；在 Huginn 上联合考察 loop 深度与 draft 窗口；用三个已发布 checkpoint、四个公开基准在 vLLM 上做全重算验证，另评估 PyTorch 实现并给出复用 draft 状态的充分条件。</p>
+<p><strong>关键数字</strong> 平均 vLLM 加速：Huginn 1.85x、Parcae 1.93x、Ouro 1.83x，目标深度 4~32；Huginn 的 HumanEval/MT-Bench 上，训练过的 EAGLE-1 drafter 在深度 8 快于原生 drafting。</p>
+<p><strong>为什么值得看</strong> 系统刻画 loop transformer 投机解码中 draft 深度-吞吐的权衡，结论对部署此类模型有直接参考。</p>
+<p><a href="https://arxiv.org/abs/2612.00989">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.00989">阅读原文 ↗</a></p>
+</body>
+</html>

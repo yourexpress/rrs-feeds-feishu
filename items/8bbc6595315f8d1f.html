@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ternary Bonsai 2.5 27B（白皮书）</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Ternary Bonsai 2.5 27B（白皮书）</h1>
+<p class="meta-line">PrismML · 2026-12-03 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://hyper.ai/en/papers/bonsai-2-5-27b-whitepaper/opengraph-image-1yde3c?947f37cfac828a96" alt="" referrerpolicy="no-referrer">
+<p><strong>核心话题</strong> 1.76-bit 三元 27B agent 模型白皮书：把 agentic 模型压到 &lt;10GB，是否还能保住 FP16 级的工具调用与编码能力。</p>
+<p><strong>要点</strong> 基于 Qwen3.8-27B 混合注意力架构，权重 1.76 bit/参数、共 5.93GB（约 FP16 的 1/9）；增加多 token 预测 draft head 加速解码；在工具调用、agentic 编码、通用能力三组基准上对比 FP16 与常规低比特 GGUF 构建。</p>
+<p><strong>关键数字</strong> 五个工具调用基准平均 77.2 vs FP16 的 77.7；agentic 编码保持 FP16 的 90%（DeepSWE 0→27.0，SWE-bench Verified 60.8→75.6，Terminal-Bench 2.1 52.8→60.1）；解码提速 1.5~1.8x；14 个通用基准平均 82.3 vs 84.4。</p>
+<p><strong>为什么值得看</strong> "&lt;10GB 最强 agentic 模型"的实证定位，工具调用与 FP16 打平，对端侧/小显存部署 agent 模型有直接参考价值。</p>
+<p><a href="https://hyper.ai/en/papers/bonsai-2-5-27b-whitepaper">阅读原文</a></p>
+<p><a class="origin" href="https://hyper.ai/en/papers/bonsai-2-5-27b-whitepaper">阅读原文 ↗</a></p>
+</body>
+</html>

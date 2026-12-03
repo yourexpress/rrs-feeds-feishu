@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Less Random, More Incoherent: Greedy Hadamard Alignment for LLM Quantization</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Less Random, More Incoherent: Greedy Hadamard Alignment for LLM Quantization</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> LLM 量化常用 Hadamard 预处理降低激活相干性、抑制峰值，但现有方法在 Hadamard 变换前用随机符号翻转，不利用目标数据分布的任何信息。</p>
+<p><strong>方法</strong> 提出 Greedy Hadamard Alignment (GHA)——免训练的贪心对齐：从校准数据构建带符号置换的预条件器；用池化代表性激活、对平目标做贪心搜索、以及目标固定后解析最优的高效对齐步骤；并研究单个共享 GHA 预条件器能否跨 LLM 激活迁移。</p>
+<p><strong>关键数字</strong> 摘要未给出具体量化数字；GHA 在激活方向对齐且跨校准源稳定时效果最佳，KV cache 量化增益最强、隐状态增益中等，推理计算开销很小。</p>
+<p><strong>为什么值得看</strong> 用数据驱动替代随机 Hadamard，KV 量化收益明显且免训练，做低比特部署的人可直接采用。</p>
+<p><a href="https://arxiv.org/abs/2612.01389">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.01389">阅读原文 ↗</a></p>
+</body>
+</html>

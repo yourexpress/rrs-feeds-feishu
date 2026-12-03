@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 长上下文与 agent 负载使 KV cache 成为 LLM serving 的主导成本：每个解码步重读、随生成增长，同时限制解码速度与并发。压缩它须兼顾高质量、低内存与实测加速，而现有量化方法至少牺牲其一：需离线校准、低位宽掉精度，或省了内存却没有可测的提速。</p>
+<p><strong>方法</strong> SealKV 把 trellis-coded quantization 引入持续增长的 cache：量化在"密封块"中进行，块内 token 全部到达后才编码一次，从而把 trellis 编码与最新 token 解耦，并暴露相邻 token 共享、旋转无法去除的逐通道偏移；在线可用更短 trellis 以少量质量换编码成本的大幅下降。</p>
+<p><strong>关键数字</strong> 减去该逐通道偏移使三个现有量化器在 GPT-OSS-120B 检索上最高提升 32 点。</p>
+<p><strong>为什么值得看</strong> 首个同时做到高质量、低内存与实测加速的 KV 压缩方法，密封块 + trellis 编码思路新颖。</p>
+<p><a href="https://arxiv.org/abs/2612.02036">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.02036">阅读原文 ↗</a></p>
+</body>
+</html>

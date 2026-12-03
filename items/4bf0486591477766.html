@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorter Sequences, Faster Models: Sequence Length Compression as a Stackable Primitive for LLM Training and Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Shorter Sequences, Faster Models: Sequence Length Compression as a Stackable Primitive for LLM Training and Inference</h1>
+<p class="meta-line">arXiv (cs.LG) · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> decoder-only LLM 的提效几乎都围绕"让注意力更便宜"（减 KV cache、限感受野、换注意力算子），token 数不变，FFN 与逐 token 投影仍随完整序列长度扩展；既有真正缩短序列的方法都要付出重构生成、分离解码或事后压缩冻结模型的代价。</p>
+<p><strong>方法</strong> 证明两者都不必要：在 embedding 层与不变 transformer 主干之间加一个归一化-投影模块，即可预训练原生在压缩序列上运行（含其生成的 token）的 decoder-only LLM；训练构造精确覆盖每个自回归解码状态一次，消除训练-推理不匹配，除压缩因子 X 外无需任何新超参。</p>
+<p><strong>关键数字</strong> 79M~537M 规模受控实验，吞吐量测至 7B 参数；质量随模式逐步接近未压缩基线。</p>
+<p><strong>为什么值得看</strong> 把序列长度压缩做成即插即用的基础原语，训练与推理同时受益，思路简洁且可叠加。</p>
+<p><a href="https://arxiv.org/abs/2612.02368">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.02368">阅读原文 ↗</a></p>
+</body>
+</html>

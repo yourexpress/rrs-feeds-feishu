@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Reweighting: Architectural Post-Training for Reasoning LLMs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Beyond Reweighting: Architectural Post-Training for Reasoning LLMs</h1>
+<p class="meta-line">arXiv · 2026-12-02 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 推理模型的适配被数据驱动的后训练主导：参数重加权只调已有参数的值，脚手架适配只改外围结构，都不改变模型"计算什么"；能否把架构本身作为后训练的自由变量？</p>
+<p><strong>方法</strong> 提出 Architectural Post-Training (APT)：原地重连预训练计算图、冻结主干、只训练插入的模块，保留预训练/后训练习得的世界知识与行为约定，数据与算力比从零训练新架构少数量级。验证两个本需从零训练的模型族：给长上下文推理模型接决策头，变成单步输出小动作集显式概率的即时决策模型；把 Transformer 拆成三阶段、对冻结的中间核迭代可变次数，变成 looped reasoner。</p>
+<p><strong>关键数字</strong> 数据与算力成本低"数量级"；具体数值在摘要截断处未见。</p>
+<p><strong>为什么值得看</strong> 提出"后训练改架构"这一新范式，决策模型与循环推理两个实例都颇具想象力。</p>
+<p><a href="https://arxiv.org/abs/2612.02014">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.02014">阅读原文 ↗</a></p>
+</body>
+</html>
