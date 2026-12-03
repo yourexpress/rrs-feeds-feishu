@@ -22,9 +22,11 @@
 <h1>Provable Transformer Context Compression for In-Context Reinforcement Learning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Transformers can perform in-context reinforcement learning without parameter updates.</p>
-<blockquote><p>Transformers can perform in-context reinforcement learning without parameter updates. However, existing theoretical constructions often require context sizes that grow with the number of sampled transitions, leading to increasing memory costs in large-scale problems. This raises a fundamental scalability question: how much context is intrinsically necessary to carry out such learning? We answer this question for fixed-policy TD evaluation. We show that, with a shared linear decoder, the minimum context dimension required to exactly reproduce the first $L$ TD iterates is the Krylov dimension induced by the sampled transitions. When the available context dimension $m$ falls below this threshold, exact reproduction is no longer possible. In this regime, we characterize the optimal approximation error and show that it decays as $Θ(γ^m\max\{1,1/(m(1-γ))\})$ where $γ$ is the discounting factor. Moving from representation complexity to actual memory cost, we characterize the optimal retained memory for exact continuous representations as $Θ(nk_L)$ and show experimentally that on a sampled task whose exact rank is full but whose numerical rank is small, a context accurate to $10^{-2}$ is $…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：Transformer 做上下文强化学习需要多少上下文？能否无损压缩？
+<strong>方法</strong>：理论分析固定策略 TD 评估：最小上下文维度为采样转移诱导的 Krylov 维数；低于阈值时刻画最优近似误差；并证明共享执行器可经预训练学习。
+<strong>关键数字</strong>：最优误差 Θ(γ^m·max{1,1/(m(1-γ))})；数值秩低任务上精度 10⁻² 的上下文比 TD 稀疏充分统计量小 88.7%。
+<strong>为什么值得看</strong>：给上下文压缩提供可证明边界与实证。
+<a href="https://arxiv.org/abs/2610.20004">arXiv</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20004">阅读原文 ↗</a></p>
 </body>
 </html>

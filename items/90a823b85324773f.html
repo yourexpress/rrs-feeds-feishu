@@ -22,9 +22,11 @@
 <h1>Scaling Proactive Compute: When Agents Anticipate the Task</h1>
 <p class="meta-line">arXiv · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>提出主动计算（proactive compute）范式：智能体在任务到达前预先计算，提升长任务吞吐</p>
-<blockquote><p>Agents often have access to the context of their environment, like a code repository or a company's filesystem, even before the task arrives. Yet they spend much of their time waiting for the task to arrive and for each tool call to return. Agents can use this time to anticipate the task and prepare for it, spending what we call proactive compute. We scale proactive compute at the token level using budget forcing and measure how performance, computational cost, and test-time efficiency change with it, evaluating four model families over nine benchmarks spanning software engineering, legal work, algorithmic reasoning, and mathematics. Before the task arrives (offline case), a 128k-token study lets a solver at T=64 reach accuracy that otherwise takes a 15x larger test budget on SWE-QA-Pro and 7x on StudyBench. Proactive studying reduces the test-time work the solver needs: on SWE-QA-Pro, a 16k-token study more than halves test-time reasoning and cuts tool calls tenfold at matched performance. When the context outgrows one context window, as in Harvey LAB's 112M-token legal filesystem, we design structured and multi-agent studying methods whose test-time efficiency keeps improving as …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：智能体在任务到达前与工具等待时大量空闲，能否提前"预习"任务？
+<strong>方法</strong>：token 级 budget forcing 扩展主动计算；四模型家族、九基准；分任务前（离线）与任务中（在线）两种场景评估。
+<strong>关键数字</strong>：128k-token 预习使 SWE-QA-Pro 上 T=64 达到需 15 倍测试预算的精度；16k 预习令测试期推理减半、工具调用降为 1/10；在线提前 1.6–2.0 倍达人类中位分。
+<strong>为什么值得看</strong>：提出与 test-time compute 互补的新 scaling 轴。
+<a href="https://arxiv.org/abs/2612.00191">arXiv</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.00191">阅读原文 ↗</a></p>
 </body>
 </html>

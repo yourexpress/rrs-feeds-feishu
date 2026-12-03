@@ -22,9 +22,11 @@
 <h1>Separating Base-Model and RL Contributions to Math Reasoning Gains</h1>
 <p class="meta-line">arXiv · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>分离基座模型与 RL 对数学推理提升的贡献，揭示 RL 主要在关键决策点改变选择</p>
-<blockquote><p>When reinforcement learning (RL) makes a language model better at math, does it teach the model where a solution needs a different choice, which choice to make there, or both? Earlier work observes that RL changes few tokens, mostly where the base model is unsure of the next token. To separate what comes from RL, we train small models (Qwen, Gemma and Llama) with GRPO on GSM8K and Countdown and compare GRPO with three non-RL baselines: random weight changes of GRPO's size, the base model's own best other tokens, and fine-tuning on the base model's correct answers (RFT). The base model largely sets where outputs change. Random weight changes of GRPO's size also change outputs mostly at uncertain positions, and taking GRPO's tokens only at the base model's 20% most uncertain positions recovers 67-85% of GRPO's GSM8K gain, against 25-38% at random positions, so most of the gain sits where the base model is already unsure. RL, in contrast, largely decides which token is chosen. Inserting GRPO's tokens at the first ten points where the base model and GRPO disagree fixes 85-88% of the base errors that GRPO corrects, against 34-52% for the base model's best other tokens, and RFT gains at …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：RL 提升数学能力时，教的是"哪里需要改"还是"改成什么"？
+<strong>方法</strong>：GRPO 训练小模型（Qwen/Gemma/Llama）于 GSM8K 与 Countdown，对照随机权重扰动、基础模型最优替代 token、RFT 三种非 RL 基线。
+<strong>关键数字</strong>：只在最不确定 20% 位置取 GRPO token 恢复 67–85% 增益（随机位置 25–38%）；前 10 个分歧点插入 GRPO token 修正 85–88% 错误。
+<strong>为什么值得看</strong>：把 RL 贡献拆成位置与选择，指导训练策略。
+<a href="https://arxiv.org/abs/2612.00364">arXiv</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.00364">阅读原文 ↗</a></p>
 </body>
 </html>

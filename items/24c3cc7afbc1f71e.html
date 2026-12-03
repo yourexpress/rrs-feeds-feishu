@@ -22,9 +22,11 @@
 <h1>Inference-time noise as a control axis for frozen diffusion models</h1>
 <p class="meta-line">arXiv · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>发现推理期噪声幅度是冻结扩散模型的可控轴，无需训练即可控制生成</p>
-<blockquote><p>Generative diffusion models synthesize samples by progressively removing noise, yet the amount of noise injected at each step is fixed by convention rather than chosen for the task. We show that this noise amplitude is a control variable: with the trained network frozen, changing it---and compensating the drift so that an exact model would be unaffected---reshapes the generated ensemble without retraining. An optimal-control formulation yields a solvable Gaussian model in which the optimal correction acts late in generation, is directed by the model's variance error, and vanishes when the model is exact. The resulting two-parameter controller is a two-line change to standard DDPM samplers. In the protein structure model Boltz-2, opposite noise settings shift up to 23\% of generated structures between the open and closed conformations of two-state proteins, with the direction reversing on a fold-switching protein; controls matched on which steps are modified attribute the shifts to noise injection itself. A late-noise window selected on one peptide transfers to four further fast-folding proteins and, with a reference-informed per-system gain, reduces divergence from molecular-dynami…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：扩散模型每步注入的噪声量能否作为冻结模型的控制变量？
+<strong>方法</strong>：冻结权重，仅改推理噪声并补偿漂移（两参数控制器，DDPM 只需两行改动），在蛋白模型 Boltz-2 与潜扩散模型验证。
+<strong>关键数字</strong>：噪声设置变化可使双态蛋白多达 23% 结构在开/闭构象间切换；选定噪声窗口迁移到 4 个蛋白，与 MD 参考系分歧降 10–31%。
+<strong>为什么值得看</strong>：给出推理期噪声作为可调控制轴的理论与实证。
+<a href="https://arxiv.org/abs/2612.01015">arXiv</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.01015">阅读原文 ↗</a></p>
 </body>
 </html>

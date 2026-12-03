@@ -22,9 +22,11 @@
 <h1>Zero-Data On-Policy Self-Evolution of Large Language Models</h1>
 <p class="meta-line">arXiv · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>零数据在线策略自我进化：无需新数据即可让 LLM 通过自我蒸馏持续改进</p>
-<blockquote><p>On-policy self-distillation (OPSD) pairs training problems with privileged information to supervise a model's own rollouts. The learning value of each pair depends on the current model, making effective pairs difficult to curate. We introduce On-Policy Self-Evolution (OPSE), a zero-data method in which the model acts as a synthesizer, writing problems around strategies it might overlook as a solver. It expresses each strategy in a hint that only the teacher sees. The synthesizer's GRPO reward scales with hint-induced teacher-student divergence only when the hint preserves the model's majority answer (the most frequent sampled answer) and increases its share of completed responses. Each training round distills the student on generated problem-hint pairs with the lowest divergence early in student responses. The updated student initializes the next round. Across three model families and four competition math benchmarks, one round improves average accuracy by 1.5-3.3 points, versus at most 0.7 for zero-data baselines and 0.3 for OPSD and GRPO on curated data. Qwen3-4B rises from 55.7% before training to 59.0% after one round and 62.6% after three. Code is available at https://github.c…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：on-policy 自蒸馏依赖精心挑选的样本对，能否零数据自进化？
+<strong>方法</strong>：OPSE 让模型当出题人，围绕自己易忽视的策略写题并生成教师可见的 hint；GRPO 奖励仅当 hint 保持多数答案并提高完成响应占比时放大；逐轮蒸馏低分歧对。
+<strong>关键数字</strong>：四竞赛数学基准一轮平均提升 1.5–3.3 分（零数据基线 ≤0.7）；Qwen3-4B 55.7%→59.0%（一轮）→62.6%（三轮）。
+<strong>为什么值得看</strong>：零数据自进化全面超越需精选数据的基线。
+<a href="https://arxiv.org/abs/2612.00577">arXiv</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.00577">阅读原文 ↗</a></p>
 </body>
 </html>

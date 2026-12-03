@@ -22,9 +22,11 @@
 <h1>Honey, I Shrunk the Video Model: Ultra-Low-Memory Perception with Tapped Feature Delays</h1>
 <p class="meta-line">arXiv · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>用 tapped feature delays 将视频模型内存需求降至超低，支持 AI 眼镜等端侧多帧感知</p>
-<blockquote><p>Embedded vision systems such as AI glasses and micro-robotics require continuous multi-frame video understanding for robust state estimation and decision making. However, deploying temporal vision models on these devices is bottlenecked by extreme memory, power, and latency constraints. To address the strict memory envelopes (&lt; 0.5MB) of such processing units, we introduce Tapped Feature Delays (TaFeDs), a novel architecture that enables single-frame input streaming models to integrate temporal context without the prohibitive activation memory overhead of standard 3D convolutions. Further, we formulate a theoretically-principled cache allocation algorithm (CAA) that distributes temporal lags and channel capacities across the TaFeDs cache under a fixed byte budget. We also provide an interpretability analysis demonstrating that the cache selectively retains task-critical spatial semantics. Operating under identical memory and compute constraints, TaFeDs outperforms our primary efficiency baseline, the Temporal Shift Module (TSM), by a median of 8.6 points across all benchmarks, while achieving the same performance as the heavier temporal convolutional modules with 9x less memory.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：AI 眼镜等嵌入式设备做连续视频理解，受 &lt;0.5MB 内存等极端约束，3D 卷积激活开销过高。
+<strong>方法</strong>：提出 Tapped Feature Delays 架构，让单帧流式模型低成本整合时间上下文；缓存分配算法 CAA 在固定字节预算下分配时延与通道。
+<strong>关键数字</strong>：相同约束下相对 TSM 中位提升 8.6 分；性能持平重时序卷积、内存少 9 倍。
+<strong>为什么值得看</strong>：面向亚 MB 内存设备的时序视觉方案，含理论化缓存分配。
+<a href="https://arxiv.org/abs/2612.00818">arXiv</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.00818">阅读原文 ↗</a></p>
 </body>
 </html>
