@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Signal Internal-State Online Quality Monitoring for LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Multi-Signal Internal-State Online Quality Monitoring for LLM Serving</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-02 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 生产 LLM 服务需要大量内部状态探针监测幻觉、不安全输出与提示注入，但 CUDA graph 重放下难以访问激活：host hooks 放弃 graph 重放、图内探针 kernel 拖慢每步解码。
+<strong>方法：</strong> MISO——按 observation（一个请求在某一层某一步的激活）整合监测而非按探针：把活跃监测器编译进逐步捕获计划，在未改的 CUDA graph 内捕获一次、图外共享。
+<strong>关键数字：</strong> vLLM 上默认中位 TPOT 至多增加 0.4%，16 监测器压力下 1.4–3.8%（图内 kernel 为 8.6–13.4% 且只支持 9/16 个）；导出字节比静态捕获少 67 倍；多 agent 守卫把 AutoGen 劫持传播从 52% 降到 8%。
+<strong>为什么值得看：</strong> 近乎零开销的在线质量监测系统，兼顾图重放性能与服务可观测性。
+<a href="https://arxiv.org/abs/2612.03021">原文链接</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.03021">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we measure alignment</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>How we measure alignment</h1>
+<p class="meta-line">OpenAI · 2026-12-03 · 官方公告 / 每日精选</p>
+<img class="hero" src="https://images.ctfassets.net/kftzwdyauwt9/4ZS0o1ptFdm4gcLSp43XqE/adba41479316613ef5e7f5dc0c80d873/how-we-measure-alignment-social.png?w=1600&amp;h=900&amp;fit=fill" alt="" referrerpolicy="no-referrer">
+<p>介绍 OpenAI 衡量前沿模型对齐风险的证据体系（静态评估、训练/部署观察、对抗审计）</p>
+<blockquote><p>How we measure alignment</p><p>We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively—to put the model in every possible environment—so we rely on proxies: evaluations and observations in more constrained settings. A central research question is how well these measurements generalize to unfamiliar situations.</p><p>This post outlines three approaches to alignment measurement we currently invest in at OpenAI: measuring known risks through static evals, understanding behavior in production environments, and using AI agents to adversarially elicit misalignment. Each approach comes with its own limitations and is useful for answering different measurement questions. Together, they provide stronger evidence of model alignment than any one can alone.</p><p>The table below summarizes the main strengths and limitations of each approach:</p><p>When we identify a failure mode in a model, we often create evals: a fixed set of tasks/environments where model responses are evaluated against defined criteria. These evals are tracked across model generations and deployments and used to understand progress and identify regressions on known issues.</p><p>Our recent GPT‑6.2 system cards(opens in a new window) describe evaluations covering several kinds of alignment failures, including:</p><p>Circumventing restrictions. Whether agents bypass explicit denials or attack infrastructure outside their authorized task.</p><p>Misleading users. Whether models conceal or misrepresent obstacles that prevent them from completing a task.</p><p>Taking improper actions. Whether agents take destructive actions, expose sensitive data, or exceed their permissions in realistic work environments.</p><p>Unauthorized coordination. Whether agents carry out unauthorized requests from other agents.</p><p>Violating behavioral requirements. Whether models fail to follow Model Spec principles.</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://openai.com/index/how-we-measure-alignment/">阅读原文 ↗</a></p>
+</body>
+</html>

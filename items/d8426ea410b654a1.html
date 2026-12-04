@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MLP Cache: A Post-Hoc Memory-Compute Trade-off for Transformer Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>MLP Cache: A Post-Hoc Memory-Compute Trade-off for Transformer Inference</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> Transformer 推理中 MLP 对每个 token 施加完整高容量变换，代价高昂，能否事后缓存复用其热区输入。
+<strong>方法：</strong> MLP Cache——为冻结的 MLP 存储紧凑的局部预测器（无需重训主干）；用共享图谱谱坐标构建粗到细层级，树形动态规划在记忆与近似误差预算下选择区域-预测器对，最大化工作负载覆盖率。
+<strong>关键数字：</strong> 冻结 Qwen3.5-9B 上，缓存层 24–28% 的 MLP 调用被替换（MME-Coarse 与 MMStar-Coarse）；缓存层在命中率×单次命中节省时间超过路由查找固定成本时才省时。
+<strong>为什么值得看：</strong> 无需重训的事后记忆-计算权衡，直接降低长上下文推理成本。
+<a href="https://arxiv.org/abs/2612.02874">原文链接</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.02874">阅读原文 ↗</a></p>
+</body>
+</html>

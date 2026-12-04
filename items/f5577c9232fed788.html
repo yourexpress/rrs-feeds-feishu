@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running Inkling-2-Mini with 500k context on a 16 GB GPU</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Running Inkling-2-Mini with 500k context on a 16 GB GPU</h1>
+<p class="meta-line">JetBrains · 2026-12-04 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/image-18.png" alt="" referrerpolicy="no-referrer">
+<p>JetBrains Junie 用 K2V1 压缩 KV 缓存与两层级 KV 卸载，在 16GB 显存上跑通 500K 上下文</p>
+<blockquote><p>Running Inkling-2-Mini with 500k context on a 16 GB GPU</p><p>Recently, Thinking Machines released a new model: Inkling-2-Mini. This is a Mixture-of-Experts model with 26.4B total parameters and 3.4B active parameters—and, surprisingly, it performs somewhere between Qwen3.6-27B and Qwen3.8-27B. We found a way to run it with a 500K-token context window on a discrete GPU with 16GB of VRAM and a system with 16 GB of RAM, without a significant quality or performance penalty. On an RTX 4090, we measured 4,067 / 106 tok/s (prefill / decode) at a 64K context length and 2,679 / 76 tok/s at a 384K context length.</p><p>Everything we describe here is already available to try in Junie Local today as an early preview. It is not yet a finished release, but we’re sharing it now so you can test it on your own hardware and send us feedback. In this blog post, we will walk you through how we achieved this and how you can try it. To put this into perspective, the following graph shows how much VRAM is required for different context lengths and modes.</p><p>How much memory do we need for a 500k context window</p><p>Let’s first enumerate everything we need to support a 500k context.</p><p>First, for model quantization, we have chosen the Unsloth UD-Q3_K_XL version. This quantization will occupy ~12.7 GiB of VRAM, and with this quantization, the model behaves very similarly to the Q8 version. With a 500k Q8 context, you need over 8 GiB of memory. Yes, you could use Q4 at the cost of quality, but even with Q4, you will still need over 4 GiB. And you cannot store both the model weights and the entire KV cache, even at Q4, on a 16 GiB card! And we haven’t even added the drafter weights, prefill buffers, drafter KV cache, etc.</p><p>Okay, we can’t fit everything into VRAM, so should we probably move something to RAM?</p><p>Optimization 1: During prefill, you actually need very little VRAM</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/">阅读原文 ↗</a></p>
+</body>
+</html>

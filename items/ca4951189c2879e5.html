@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GSQ and RCO: the non-uniform quantization now sitting in GGUF files</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>GSQ and RCO: the non-uniform quantization now sitting in GGUF files</h1>
+<p class="meta-line">DEV Community · 2026-11-11 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Feq1atzcy1w4ryzokwuhd.png" alt="" referrerpolicy="no-referrer">
+<p><strong>核心话题：</strong> 详解 GGUF 文件里新的逐张量混合精度量化方法 GSQ 与 RCO。
+<strong>要点：</strong> GSQ（Gumbel-Softmax 量化）学习量化网格而非用固定网格，联合优化每个权重的码本分配与逐组缩放，让 2–3 bit 标量量化逼近向量量化精度；RCO（黎曼约束优化）在 logit 空间的黎曼流形上优化，每一步都精确满足总大小预算，按任务损失为每个张量分配量化类型。
+<strong>关键数字：</strong> 一个 354GB 的 MoE 模型可压到 75.8GB 的 GGUF 文件，且保持标准 GGUF 格式、现有引擎可直接运行。
+<strong>为什么值得看：</strong> 打破"一个 GGUF 一种精度"的惯例，把精度分配变成可精确控制的优化问题，工程上可直接落地。
+<a href="https://dev.to/private_localai/gsq-and-rco-the-non-uniform-quantization-now-sitting-in-gguf-files-3jce">原文链接</a></p>
+<p><a class="origin" href="https://dev.to/private_localai/gsq-and-rco-the-non-uniform-quantization-now-sitting-in-gguf-files-3jce">阅读原文 ↗</a></p>
+</body>
+</html>

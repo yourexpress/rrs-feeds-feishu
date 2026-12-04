@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>MiniMesh: Breaking Interconnect, DVFS, and Routing Walls for Distributed LLM Inference on Commodity Apple Silicon Clusters</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-02 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 在 7×16GiB Apple M4 Mac mini 集群上分布式推理稠密与 MoE 模型，遭遇互连、DVFS、路由三堵墙。
+<strong>方法：</strong> MiniMesh 分布式 MLX runtime——100% 1-hop 双织物环（TP=2×PP=3）、Single-Pass Snapshot Rollback（SSR）做 K+1 投机验证、decode-only GPU keep-warm 加保守 UMA 准入控制，围绕三堵墙协同设计。
+<strong>关键数字：</strong> 27B q8 达 9.35 tok/s（2.64× 于基线，GPU 能耗/token 降 41.6%）；35B-A3B 23.63 tok/s（1.55× over PP=7）；40 个公开 prompt 上平均 11.61 / 22.31 tok/s；保持 100% 拓扑内位级一致。
+<strong>为什么值得看：</strong> 消费级硬件低成本搭建本地推理集群的完整工程范例，解决数据中心技术适配问题。
+<a href="https://arxiv.org/abs/2612.03838">原文链接</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.03838">阅读原文 ↗</a></p>
+</body>
+</html>

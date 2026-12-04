@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open-sourcing NightFalcon: Intuit's context-aware security harness</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Open-sourcing NightFalcon: Intuit's context-aware security harness</h1>
+<p class="meta-line">Intuit + OpenAI · 2026-12-03 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://www.intuit.com/blog/wp-content/uploads/2026/12/intuit-openai-logo-lockup-desktop.png?w=2880&amp;h=1200&amp;crop=1" alt="" referrerpolicy="no-referrer">
+<p>开源协调多 AI agent 的上下文感知安全审查框架 NightFalcon</p>
+<blockquote><p>As AI-assisted coding accelerates development, security teams face a growing volume of code to review. Security issues that span multiple services are particularly difficult to detect because each service can appear to work correctly in isolation. Finding these issues requires understanding how the services interact and whether security controls and business rules are enforced across the complete workflow.</p><p>Consider a reimbursement workflow: one service records requests, another approves them, and a third sends payments. Suppose a logged-in user can change another user’s request from $50 to $500 without clearing its approved status. The payment service trusts that status and sends $500.</p><p>Understanding that potential failure takes more than spotting a missing access check. Someone has to follow the request across services, establish that approval applies to the amount being paid, and determine whether the unauthorized path is reachable. That investigation takes time, especially when different teams own the services and no single team sees the whole workflow.</p><p>We built NightFalcon to help security and engineering teams do that work. Developed by the cybersecurity teams at Intuit and OpenAI, NightFalcon is an open-source security-review harness that coordinates specialized AI agents to map workflows, identify potential issues, challenge findings, and provide evidence and suggested fixes.</p><p>Teams can review code before release or examine the source version behind a deployed application. They can also supply company policies, authorization rules, and application context to guide the review. This post explains how NightFalcon works and how engineers can use its findings.</p><p>Understanding the business flow</p><p>NightFalcon starts by understanding the application’s business workflow across multiple repositories. In the reimbursement example, it connects the user’s expense, request, supporting documents, approval, and payment, along with the rules that govern each step.</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://www.intuit.com/blog/innovative-thinking/tech-innovation/nightfalcon-context-aware-security-review/">阅读原文 ↗</a></p>
+</body>
+</html>

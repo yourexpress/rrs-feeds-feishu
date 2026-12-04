@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-02 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 4-bit KV 缓存量化在部分模型上效果良好、在另一些模型上严重劣化，机理不明。
+<strong>方法：</strong> 跨 8 个模型系统研究：发现持久通道偏移消耗共享 key 范围，量化前减去旋转 key 投影偏置、量化后恢复可修复严重 4-bit 劣化；对 StableLM 需跟踪位置轨迹而非只去固定均值；通过拟合基线与居中网格、在移位坐标上替换重构输出，定位预测效应来源。
+<strong>关键数字：</strong> 两个有偏架构中旋转 key 投影偏置几乎占满实测首层 key 能量；Qwen2.5 上移位坐标输出足以恢复几乎全部 4-bit 性能；2-bit 下邻近输出变得重要。
+<strong>为什么值得看：</strong> 给出 KV 量化失效的机理解释与修复方案，指导低比特 KV 缓存设计。
+<a href="https://arxiv.org/abs/2612.03029">原文链接</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.03029">阅读原文 ↗</a></p>
+</body>
+</html>

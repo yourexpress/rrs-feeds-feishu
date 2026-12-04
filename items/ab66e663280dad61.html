@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-Tuning Large Models on Smaller GPUs: Does Streaming the Model One Layer at a Time (Layer-Streamed QLoRA) Match Standard QLoRA?</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Fine-Tuning Large Models on Smaller GPUs: Does Streaming the Model One Layer at a Time (Layer-Streamed QLoRA) Match Standard QLoRA?</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-02 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 小显存 GPU 上微调大量化模型仍受显存容量限制，逐层流式是否可行、代价多大。
+<strong>方法：</strong> Layer-Streamed QLoRA 每次只保留部分层在 GPU 内存，前向/反向按需在 CPU 与 GPU 间迁移层，以额外数据传输开销换峰值显存下降；与标准 QLoRA 在 12 个配置（Phi-3/Qwen3/Qwen3.5，0.6B–32B，Dolly-15k）上对比。
+<strong>关键数字：</strong> 12 个配置中 10 个用同一 GPU 跑两法，2 个最大的标准 QLoRA 需第二块 GPU；各配置基准分数高度接近。
+<strong>为什么值得看：</strong> 单卡小显存微调大模型的实用方案，给出与标准 QLoRA 的系统代价对比。
+<a href="https://arxiv.org/abs/2612.03585">原文链接</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.03585">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2</h1>
+<p class="meta-line">vLLM · 2026-11-30 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://vllm.ai/blog-assets/figures/2026-11-suffix-decoding/throughput-speedup.png" alt="" referrerpolicy="no-referrer">
+<p><strong>核心话题：</strong> vLLM v0.34.0 在 Model Runner V2 中实现免草稿模型的 GPU 原生后缀投机解码。
+<strong>要点：</strong> 投机解码通常需要草稿模型；suffix decoding 不需要——它查找模型刚生成文本的最早出现位置（请求自身历史或已完成响应的 token 环形缓冲），按各候选后续 token 的出现频率提出建议；Triton kernel 实现，无 host 同步、兼容异步调度，接受率与 CPU 后缀树持平。
+<strong>关键数字：</strong> 离线吞吐比旧实现提升 1.05–1.22×（至 64 并发），128–256 并发下 1.19–1.33×；高负载下仍快于不投机，旧实现在该场景反而落后。
+<strong>为什么值得看：</strong> 对 agent 循环、代码编辑、RL rollout、结构化 JSON 等高重复输出场景收益直接，且随 vLLM 开箱可用。
+<a href="https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2">原文链接</a></p>
+<p><a class="origin" href="https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2">阅读原文 ↗</a></p>
+</body>
+</html>

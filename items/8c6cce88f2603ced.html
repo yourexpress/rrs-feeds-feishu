@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rank Count, Placement and Decomposition: Strong Scaling of an Automotive RANS Case on the AMD EPYC 9655 Nodes of HoreKa 2</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Rank Count, Placement and Decomposition: Strong Scaling of an Automotive RANS Case on the AMD EPYC 9655 Nodes of HoreKa 2</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-02 · 论文PDF</p>
+
+<p>We report a strong-scaling and MPI rank-placement study of the OpenFOAM HPC Challenge occDrivAer external-a...</p>
+<blockquote><p>We report a strong-scaling and MPI rank-placement study of the OpenFOAM HPC Challenge occDrivAer external-aerodynamics case on HoreKa 2, a dual-socket AMD EPYC 9655 (Zen 5) system with 192 physical cores, 8 NUMA domains and 24 L3-cache slices per node. We benchmark OpenFOAM's simpleFoam under the OHC hardware-track rules, which leave only the execution configuration free, and treat a modified domain decomposition and the NeoFOAM solver as software-track results. Our central finding is that under hardware-track rules how many ranks run on a node and how they are placed are the dominant tunable parameters: running fewer ranks and spreading them across all L3 slices yields 2.1-2.7x more throughput than packing every core at 32 nodes, and 1.3-1.4x more than 96 ranks per node packed by NUMA domain, partly due to better partition quality. In our 10-node sweeps, the best operating point leaves five of every eight cores per L3 slice idle yet outperforms full packing by 50% per node, with the lower rank count and the placement contributing roughly equal parts. We further show that the throughput ceiling under hierarchical decomposition is largely a decomposition artefact: replacing the geom…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.03357">阅读原文 ↗</a></p>
+</body>
+</html>

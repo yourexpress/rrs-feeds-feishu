@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMART-Sharding: Scaling Per-tensor Sharding Search in LLM Training with Symbolic Dynamic Programming</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>SMART-Sharding: Scaling Per-tensor Sharding Search in LLM Training with Symbolic Dynamic Programming</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-01 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 前沿 LLM 分布式训练中，逐张量分片决策决定通信成本与训练效率，但集群规模下逐张量搜索不可行。
+<strong>方法：</strong> SMART-Sharding——把局部 roofline 公式编译成可复用的符号代价表，用记忆感知动态规划求最小时间可行分片方案，无需枚举完整方案；把网络轴从静态并行角色（FSDP/TP/EP）中解放出来。
+<strong>关键数字：</strong> 建模 32,768-chip TPU 集群上建表仅 206 秒，3D-torus 拓扑中位 92 秒搜索 2.1×10^34 个候选；五个前沿 MoE 模型预测每层比最优传统策略快 1.22–1.78×。
+<strong>为什么值得看：</strong> 把分片搜索从"每层绑定静态并行角色"中解放，通信成本优化潜力大。
+<a href="https://arxiv.org/abs/2612.02689">原文链接</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.02689">阅读原文 ↗</a></p>
+</body>
+</html>

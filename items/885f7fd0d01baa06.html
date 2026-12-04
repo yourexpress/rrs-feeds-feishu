@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence: Regulating the Speculation Externality in LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Cadence: Regulating the Speculation Externality in LLM Serving</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-02 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 投机解码有"外部性"：一个请求的草稿 token 会拖长整批的 decode 步，而只有草稿被接受的请求获益，接受率低的请求反而比自回归更慢。
+<strong>方法：</strong> Cadence 逐步控制器——限制每个请求相对 AR 解码的延迟损失；每步至少为每请求生成一个 token，故每步最多增加的延迟（超出一个 AR 步的部分）在草稿前即已知，可归约为单个允许步延迟，由最接近上限的请求决定；配以 all-or-none 流量机制。
+<strong>关键数字：</strong> 112 请求的单步中，SGLang 默认投机解码（SGL-SD）吞吐比 AR 高 13%，但 26% 的请求回退变慢；Cadence 消除该回退。
+<strong>为什么值得看：</strong> 直击投机解码在多租户服务中的公平性痛点，兼顾吞吐与最差请求体验。
+<a href="https://arxiv.org/abs/2612.04294">原文链接</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.04294">阅读原文 ↗</a></p>
+</body>
+</html>

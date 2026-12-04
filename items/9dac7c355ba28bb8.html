@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounded Policy Learning for Computer Use Agents</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Grounded Policy Learning for Computer Use Agents</h1>
+<p class="meta-line">KAIST · 2026-12-02 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 计算机使用智能体常执行"对任务合理但未基于当前屏幕"的动作——源于人类演示模仿学习：演示中几乎所有动作都有预期效果，agent 可不读屏仅凭指令与历史预测。
+<strong>方法：</strong> GPL 强化学习框架——奖励与当前屏幕匹配的动作而非仅"任务上合理"；构造反事实状态对（指令与先前动作不变，替换屏幕描述一句或截图一个界面元素）防止不读屏白拿奖励；配套新基准 CUASense 用屏幕敏感度指数量化。
+<strong>关键数字：</strong> 仅 1K AgentNet 演示下，OSWorld-Verified 成功率 Qwen3.5-9B 37.6%→48.0%、UI-Venus-2-9B 63.6%→68.3%；Qwen3.5-9B 屏幕敏感度指数 54.7→63.0。
+<strong>为什么值得看：</strong> 直击 CUA 不读屏的根本问题，附带可量化基准，效果提升显著。
+<a href="https://arxiv.org/abs/2612.04357">原文链接</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.04357">阅读原文 ↗</a></p>
+</body>
+</html>
