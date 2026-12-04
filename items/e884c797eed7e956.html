@@ -22,9 +22,11 @@
 <h1>StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL</h1>
 <p class="meta-line">Huawei · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>仅编辑 0.3% 权重、无需强化学习即可缓解模型过度思考</p>
-<blockquote><p>Long chain-of-thought reasoning models suffer from severe overthinking, which inflates latency and causes repeated self-doubt that triggers looping truncations and self-overturns. Existing decoding truncation and early-exit probes fail to reshape the underlying reasoning rhythm, while online length-penalized reinforcement learning (RL) requires costly verifiers and unstable training. We introduce StratEdit, an RL-free, answer-free static weight editing method with zero inference overhead. By extracting length-coupled Fisher directions from easy-stratified rollouts and applying a single calibrated update to under 0.3% of weights, StratEdit reshapes when the model stops thinking. Across dense (Qwen3-8B) and sparse MoE (Qwen3.5-35B-A3B) blind benchmarks, it cuts thinking length by 57%, slashes easy-problem post-answer backtracks from 14-20 to ~4, and spontaneously separates easy from hard reasoning (widening the hardest-to-easiest length ratio from ~3.0x to 4.2x-4.3x). Though extracted solely from math prompts, this edit transfers to logic and non-math tasks -- preserving accuracy on dense 8B while lifting every held-out benchmark on 35B sparse MoE (+10.1 pp on blind MATH) with virtua…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 长思维链模型严重过度思考：延迟升高、重复自我怀疑引发循环截断与自我推翻；解码截断与早退探针无法重塑推理节奏，在线长度惩罚 RL 又需昂贵验证器。</p>
+<p><strong>方法</strong> StratEdit：无 RL、无答案、零推理开销的静态权重编辑——从易分层 rollout 提取长度耦合的 Fisher 方向，对不到 0.3% 的权重做单次校准更新，重塑模型停止思考的时机。</p>
+<p><strong>关键数字</strong> 思考长度削减 57%；易题答后回溯从 14-20 次降到约 4 次；最难/最易长度比从约 3.0x 扩至 4.2-4.3x；35B 稀疏 MoE 盲测 MATH 提升 10.1pp，通用困惑度几乎不变（+0.05%）。</p>
+<p><strong>为什么值得看</strong> 极低成本的过度思考修复方案，对推理延迟敏感的生产部署有直接价值，且无需 RL。</p>
+<p><a href="https://arxiv.org/abs/2612.04220">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.04220">阅读原文 ↗</a></p>
 </body>
 </html>

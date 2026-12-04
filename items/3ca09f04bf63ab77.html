@@ -22,9 +22,11 @@
 <h1>SparsePIM+: Accelerating SpMV on HBM-based PIM via logic-die accumulators with opportunistic TSV utilization</h1>
 <p class="meta-line">arXiv cs.AR · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>SparsePIM+：HBM-PIM 上用逻辑层累加器与机会式 TSV 利用加速 SpMV</p>
-<blockquote><p>Sparse matrix-vector multiplication (SpMV) is a fundamental kernel in many applications, yet its performance is severely limited by irregular memory accesses and the accumulation of partial results on conventional architectures. While processing-in-memory (PIM) architectures mitigate data-movement overhead using high internal bandwidth, efficiently handling sparse data layouts and reducing partial results across distributed memory banks remain key challenges. This paper proposes SparsePIM+, an HBM-based PIM architecture that accelerates SpMV through software-hardware co-design. SparsePIM+ introduces a software optimization that clusters matrix columns based on row-index similarity while balancing non-zero element distribution across bank groups to improve accumulation parallelism. It also employs a DRAM row-aligned sparse format (DRAF) that aligns sparse operands with DRAM row-buffer granularity to reduce indirect memory accesses and redundant data movement. On the hardware side, SparsePIM+ integrates bank-group accumulators (BGAs) for local accumulation within each bank group, where a bank group consists of four banks, and a logic-die global accumulator (GA) that aggregates partia…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> SpMV 性能受不规则访存与分布式 bank 上部分和累积限制；HBM-PIM 虽有高内部带宽，但稀疏数据布局与跨 bank 归约仍是关键挑战。</p>
+<p><strong>方法</strong> 软硬件协同：软件按行索引相似性聚类矩阵列、平衡各 bank 组非零分布以提升累积并行度；DRAM 行对齐稀疏格式（DRAF）减少间接访存；硬件集成 bank 组累加器（BGA，4 bank 一组）与逻辑层全局累加器（GA），经轻量仲裁器聚合部分和，结果存片上缓冲供主机并发读取。</p>
+<p><strong>关键数字</strong> 平均比先前 HBM-PIM 设计快 1.38x；比 NVIDIA RTX 3080 GPU 基线快 6.16x；最高加速 15.48x。</p>
+<p><strong>为什么值得看</strong> HBM-PIM 上 SpMV 的完整软硬件协同方案，对存内计算架构与稀疏线性代数加速有参考价值。</p>
+<p><a href="https://arxiv.org/abs/2612.04170">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.04170">阅读原文 ↗</a></p>
 </body>
 </html>

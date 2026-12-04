@@ -22,9 +22,11 @@
 <h1>TSUMIKI: Local Open-Weight LLMs for Analog IC Layout Behind the Foundry Firewall</h1>
 <p class="meta-line">arXiv cs.AR · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>TSUMIKI：晶圆厂防火墙内用本地开源权重 LLM 完成模拟版图（analog IC layout）</p>
-<blockquote><p>Foundry PDKs are confidential, so LLM-driven analog layout must run on local open-weight models; yet a 27B open model scripting raw mask polygons passes 0 of 20 SKY130 circuits. In TSUMIKI, the LLM never draws polygons: it writes a short Python program of layout intent, a deterministic compiler and router emit the GDS, and an independent verifier grades only that GDS (DRC, LVS, analog constraints, post-layout simulation). Fine-tuned on 3,428 verified SKY130 layouts and repairs, a 27B model on two consumer GPUs solves 155 of 164 held-out leaf blocks within four verifier-guided runs (66-76% in one run), statistically indistinguishable from two frontier closed models (157, 154) and far ahead of non-LLM placers (54-55). On 58-110-device subsystems, where flat synthesis fails for every model (at most 4 of 16), composing verified subcircuits recovers 12 of 16 locally (closed models: 15 and 10) and 6 of 6 on unseen holdouts. Behind the foundry firewall, swapping only the compiler backend transfers a SKY130-trained checkpoint with zero retraining to confidential commercial 65-nm planar CMOS (18/32 [56%] Calibre DRC+LVS+density pass; 28/32 LVS) and 16-nm FinFET (11/32 [34%] pass with 0.35x …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 晶圆厂 PDK 保密，LLM 驱动的模拟版图必须在本地开源权重模型上完成；27B 开放模型直接绘制掩膜多边形在 20 个 SKY130 电路上全部失败。</p>
+<p><strong>方法</strong> TSUMIKI：LLM 不画多边形，只写简短 Python 布局意图程序，确定性编译器与布线器生成 GDS，独立验证器只按 GDS 评分（DRC、LVS、模拟约束、布局后仿真）；基于 3,428 个经验证的 SKY130 版图微调。</p>
+<p><strong>关键数字</strong> 27B 模型（2 张消费级 GPU）在 4 次验证引导运行内解出 164 个保留叶块中的 155 个（66-76% 一次成功）；远超非 LLM 布局器（54-55）；换编译器后端零重训迁移到商用 65nm（18/32 通过）与 16nm FinFET（11/32）。</p>
+<p><strong>为什么值得看</strong> 端到端本地模拟版图生成的完整开源方案（代码、195 任务基准、9B/27B LoRA），对防火墙内的芯片设计自动化很有参考价值。</p>
+<p><a href="https://arxiv.org/abs/2612.03056">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.03056">阅读原文 ↗</a></p>
 </body>
 </html>

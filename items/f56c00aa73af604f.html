@@ -22,9 +22,11 @@
 <h1>Retrieval, not pretraining: Zo-1 sets the state of the art in single-cell perturbation prediction</h1>
 <p class="meta-line">Zo Labs · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>以检索替代预训练，实现单细胞扰动预测 SOTA</p>
-<blockquote><p>We present a single-cell perturbation-response model that is state of the art on every task we can test: unseen perturbations, cross-context transfer and zero-shot cell lines, genetic and chemical, against every method with released code or weights. It uses no pretraining corpus: its accuracy comes from a 0.52M-parameter operator fitted in closed form in six seconds on a CPU. On unseen single-gene perturbations it leads 14 of 16 benchmark columns, by two- to fivefold on the metric that removes the predict-the-mean degeneracy. On cross-context genetic transfer it wins 86 of 92 paired comparisons against a released foundation model; on held-out Tahoe-100M drug-dose conditions, 32 of 42 against that model's few-shot arm; and on zero-shot cell lines, it beats its zero-shot arm on all five held-out lines (0.756 vs. 0.597 Pearson $Δ$). The method is retrieval and rescaling: a kernel weights measured responses to related perturbations, and a reduced-rank operator carries them into the query context. A recentred flow adds cell-level shape without moving the mean, and a decoder produces counts, changing only the kernel switches tasks. A reliability head lets the model decline queries: answe…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 单细胞扰动预测能否不依赖预训练语料，仅靠检索与重标度达到现有 SOTA？</p>
+<p><strong>方法</strong> 用 0.52M 参数的算子闭式拟合（CPU 上 6 秒完成）；核函数对相关扰动的实测响应加权，降秩算子把响应带入查询上下文；重定中心流补充细胞级形状，可靠性头允许模型拒绝低置信查询。</p>
+<p><strong>关键数字</strong> 未见过单基因扰动在 16 列基准中领先 14 列，优势 2-5 倍；跨上下文遗传迁移 92 项配对赢 86 项；零样本细胞系 5 条全胜（0.756 vs 0.597 Pearson Δ）；只回答最可靠的半数可将平均 Pearson Δ 从 0.503 提升到 0.732。</p>
+<p><strong>为什么值得看</strong> 证明检索范式可超越预训练基础模型，训练成本仅秒级 CPU，是高效计算与科学建模结合的出色案例。</p>
+<p><a href="https://arxiv.org/abs/2612.04139">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.04139">阅读原文 ↗</a></p>
 </body>
 </html>

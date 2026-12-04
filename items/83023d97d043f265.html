@@ -22,9 +22,11 @@
 <h1>Preserving Regularity in Finite-Precision Transformer Approximation</h1>
 <p class="meta-line">arXiv cs.LG · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>有限精度 Transformer 近似中保持正则性：量化表示的理论与实现</p>
-<blockquote><p>Quantitative Transformer approximation theory predominantly treats weights as unconstrained real numbers, leaving a gap between theoretical guarantees and the finite-precision representations used in low-bit deployment. Quantization can also increase a model's sensitivity to small input perturbations even when the approximation error remains small. We study whether finite-precision Transformers can simultaneously achieve accurate approximation, controlled storage complexity, and preservation of a prescribed regularity bound. For $0&lt;λ\le 1$, we construct a finite-precision Transformer for matrix-valued targets on $[0,1]^{d\times n}$ whose components satisfy $\|f_{pq}\|_{C^{0,λ}}\le L$, while preserving the prescribed componentwise $\ell^1$-Hölder bound $L$. The hidden weights of its underlying feature network take values in $\{0,\pm1,\pm1/2\}$ and are target-independent, while target dependence is confined to the output coefficients. For $D=dn$, the resulting Transformer achieves uniform error $\varepsilon$ with $O(\varepsilon^{-D/λ})$ nonzero parameters and a common $O(\log(1/\varepsilon))$-bit fixed-point format for all parameters. For fixed $d$, $n$, $L$, and $λ$, the worst-case …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 定量 Transformer 逼近理论把权重当作无约束实数，与低比特部署的有限精度表示存在差距；量化还可能在小逼近误差下放大模型对输入扰动的敏感性。</p>
+<p><strong>方法</strong> 研究有限精度 Transformer 能否同时实现精确逼近、受控存储复杂度与正则性保持。构造特征网络隐层权重仅取 {0,±1,±1/2} 且与目标无关、目标依赖限定在输出系数的 Transformer，并分析其经验风险最小化风险。</p>
+<p><strong>关键数字</strong> 对 D=dn 的目标类，实现均匀误差 ε 需 O(ε^{-D/λ}) 个非零参数与统一 O(log(1/ε)) 位定点格式；最坏情形总存储上界在 ε 上最优（至多差 log 因子）；期望平方预测风险 O((log(em)/m)^{2λ/(2λ+D)})，匹配经典 Hölder minimax 指数。</p>
+<p><strong>为什么值得看</strong> 为有限精度 Transformer 逼近提供严格理论保证并刻画存储最优性，对低比特量化的理论理解有分量。</p>
+<p><a href="https://arxiv.org/abs/2612.04218">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.04218">阅读原文 ↗</a></p>
 </body>
 </html>

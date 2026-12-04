@@ -22,9 +22,11 @@
 <h1>Where Compression Hurts: Function-Space Sensitivity for Mixed-Precision Neural Network Quantization</h1>
 <p class="meta-line">arXiv cs.LG · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>用函数空间敏感性指导混合精度量化的逐层精度选择，识别压缩伤害最大的层</p>
-<blockquote><p>Selecting layer-wise precision in mixed-precision post-training quantization requires a surrogate for the damage induced by each candidate compression action. We study this problem in the function space of the pretrained network by propagating the \emph{actual} quantization direction $ΔW_{l,a}$ through the logit Jacobian and measuring the first-order response $J_lΔW_{l,a}$ under Euclidean output geometry. This compression-direction sensitivity is label-independent once calibration inputs are fixed, and the retained tangent vectors support both additive scoring and explicit first-order interference analysis. Across three CNNs and a DeiT-Tiny transformer, the scores strongly rank realized compression damage, while the value of tangent interference is architecture-dependent. Exact isolated output-difference vectors show that preserving response direction is useful independently of JVPs, and controlled INT4/INT3/INT2 experiments expose a clear validity boundary: first-order fidelity is high at INT4, remains strong for viable INT3 substitutions, and deteriorates toward INT2. Exact-budget full-validation allocations further show that higher global rank correlation does not imply uniforml…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 混合精度 PTQ 的逐层精度选择需要一个代理指标，衡量每个候选压缩动作造成的损害。</p>
+<p><strong>方法</strong> 在预训练网络的函数空间内，把实际量化方向 ΔW 经 logit Jacobian 传播，测量欧氏输出几何下的一阶响应 J_lΔW_{l,a}；该压缩方向敏感性在标定输入固定后与标签无关，保留的切向量支持加性打分与一阶干扰分析。</p>
+<p><strong>关键数字</strong> 跨 3 个 CNN 与 DeiT-Tiny 上打分强排序真实压缩损伤；INT4 一阶保真度高、INT3 仍强、INT2 明显恶化——清晰划出有效区间边界。</p>
+<p><strong>为什么值得看</strong> 为混合精度量化提供可复用的函数空间诊断与分配信号，并实证刻画其有效区间，而非笼统宣称普适。</p>
+<p><a href="https://arxiv.org/abs/2612.03270">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.03270">阅读原文 ↗</a></p>
 </body>
 </html>

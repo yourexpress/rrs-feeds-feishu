@@ -22,9 +22,11 @@
 <h1>TensorRace: Verifying Data-Race Freedom of Modern GPU Kernels</h1>
 <p class="meta-line">arXiv cs.PL · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>TensorRace：形式化验证现代 GPU kernel 的数据竞争自由</p>
-<blockquote><p>GPU kernels are the computational core of modern AI, yet a single data race can silently violate the integrity of training and inference. Formal verification promises data-race freedom, but no existing automated verifier handles asynchronous operations across general kernel inputs. We present TensorRace, the first automated framework to verify data-race freedom of modern GPU kernels. TensorRace builds a happens-before graph of the kernel to capture both synchronous and asynchronous operations as nodes and their orderings as edges. To build the graph soundly and efficiently, TensorRace proposes five well-formedness conditions for kernels. When a kernel satisfies them, TensorRace can soundly order asynchronous operations by comparing their static occurrence counts, without directly reasoning about runtime barrier phases and thread interleavings. TensorRace then proves a kernel race-free by checking with SMT solvers that the happens-before graph orders every pair of conflicting memory operations. We also introduce a series of optimizations for SMT solving precision and efficiency. We mechanize soundness proofs in Rocq and evaluate TensorRace on 345 real-world GPU kernels from four lib…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> GPU kernel 的一次数据竞争会静默破坏训练/推理完整性，但现有自动验证器无法处理跨一般 kernel 输入的异步操作。</p>
+<p><strong>方法</strong> TensorRace：首个自动验证现代 GPU kernel 数据竞争自由的框架——构建 happens-before 图（同步与异步操作作节点、顺序作边）；提出五条良构条件，满足时按静态出现次数可靠排序异步操作，再用 SMT 求解器检查所有冲突内存操作对；在 Rocq 中机械化证明。</p>
+<p><strong>关键数字</strong> 在 4 个库的 345 个真实 GPU kernel 上验证（含 DeepSeek V4、Kimi Linear 等前沿模型组件）；覆盖 NVIDIA Hopper 与 Blackwell；发现 12 个新的有害竞争，全部经开发者确认并修复。</p>
+<p><strong>为什么值得看</strong> 首次把 GPU kernel 数据竞争自由验证自动化并覆盖前沿模型内核、找到真实 bug，是可靠性工具链的里程碑工作。</p>
+<p><a href="https://arxiv.org/abs/2612.03145">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.03145">阅读原文 ↗</a></p>
 </body>
 </html>

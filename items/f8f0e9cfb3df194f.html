@@ -22,9 +22,11 @@
 <h1>Strassen-Winograd Matrix Multiplies and Apple Silicon: Two Fast Things That Go Fast Together</h1>
 <p class="meta-line">arXiv cs.DC · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>在 Apple Silicon 统一内存上用 Strassen-Winograd 矩阵乘加速 LLM prefill，显著提升本地推理</p>
-<blockquote><p>Matrix multiplication accounts for 84--94% of prompt-processing (prefill) runtime in local large language model (LLM) serving on Apple Silicon. Unified-memory Apple M1--M4 systems are designed with a relatively balanced compute/memory bandwidth ratio that makes using Strassen-Winograd-style sub-cubic matrix multiplication algorithms worthwhile: These algorithms reduce total computation at the expense of extra memory traffic. DropKS is a lightweight wrapper around system GEMM libraries that speeds large (roughly 2,048 x 2,048 and larger) matrix multiplies. It combines an optimized Strassen-Winograd implementation with LLM-specific folding of dequantization into adjacent operators, and corrects an important source of numerical error to which SW algorithms are vulnerable at low precision by selectively peeling rows with large values (&lt;bos&gt; peeling). End to end in mlx-lm, DropKS reduces time-to-first token, or TTFT, in Llama-3 by 5.5--12.3%. On 4-bit and 8-bit quantized 8B (Llama-3) and 27B (Qwen 3.8) models, the combination of techniques it provides reduces TTFT by 8.5--20% while preserving corpus perplexity and token agreement.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> Apple Silicon 本地 LLM 服务中矩阵乘占 prefill 运行时的主要部分，统一内存架构的均衡算力/带宽比使 Strassen-Winograd 亚立方矩阵乘值得采用。</p>
+<p><strong>方法</strong> DropKS：系统 GEMM 库的轻量包装，组合优化 Strassen-Winograd 实现、把反量化折叠进相邻算子、并通过选择性剥离大值行修正低精度下 SW 算法的数值误差；端到端集成进 mlx-lm。</p>
+<p><strong>关键数字</strong> 矩阵乘占 prefill 运行时的 84-94%；Llama-3 的 TTFT 降低 5.5-12.3%；4/8 位量化的 8B（Llama-3）与 27B（Qwen 3.8）模型 TTFT 再降 8.5-20%，困惑度与 token 一致性保持。</p>
+<p><strong>为什么值得看</strong> 在不损失质量的前提下显著加速本地 LLM prefill，对端侧与个人设备推理部署直接可用。</p>
+<p><a href="https://arxiv.org/abs/2612.03052">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.03052">阅读原文 ↗</a></p>
 </body>
 </html>

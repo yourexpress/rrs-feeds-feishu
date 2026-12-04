@@ -22,9 +22,11 @@
 <h1>PACER: Accelerating Mixture-of-Experts LLM Inference on High Bandwidth Flash Memory via Resource-Aware Expert Prefetching and Caching</h1>
 <p class="meta-line">arXiv cs.AR · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>面向高带宽闪存的 MoE 推理加速：资源感知专家预取与缓存，降低权重换入开销</p>
-<blockquote><p>The weights of frontier mixture-of-experts (MoE) large language models (LLMs) exceed the on-package memory capacity of modern accelerators. High bandwidth flash (HBF) addresses this capacity gap by stacking NAND flash dies in the form factor of high bandwidth memory (HBM). However, the sparse and dynamic expert selection of MoE models limits the performance of a demand-driven HBF controller. One possible solution is to prefetch experts ahead of time, as MoE offloading systems do. Our goal is to increase the decode throughput of MoE LLM inference on an HBF-equipped inference accelerator by efficiently prefetching experts from HBF into HBM. To this end, we propose PACER (Prefetching And Caching of Experts under Read disturb). The key idea of PACER is to make expert prefetching resource-aware, so that a prefetch uses only the HBM bandwidth that the inference accelerator leaves idle, the HBM capacity that the KV cache does not occupy, and the flash reads that storing experts in HBM saves. PACER leverages this key idea in software and in hardware. In software, the PACER runtime manages an HBM expert cache with a hint-protected replacement policy, which protects prefetched experts from e…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 前沿 MoE LLM 权重超出加速器片上内存，高带宽闪存（HBF）以 HBM 外形堆叠 NAND 弥补容量缺口，但 MoE 稀疏动态的专家选择限制了按需 HBF 控制器的性能。</p>
+<p><strong>方法</strong> 提出 PACER，让专家预取资源感知：只使用推理加速器空闲的 HBM 带宽、KV 缓存未占用的 HBM 容量、以及把专家存于 HBM 所省下的闪存读。软件端用带提示保护的替换策略管理专家缓存；硬件端含保复制读单元、HBM 写节流引擎与寿命控制引擎。</p>
+<p><strong>关键数字</strong> 摘要未给出端到端加速比等量化结果；核心主张是利用空闲资源预取专家、把闪存读开销限制在省下的范围内。</p>
+<p><strong>为什么值得看</strong> 面向 HBF 存储的 MoE 推理加速方案，对超大模型权重换入与内存层次设计有直接参考价值。</p>
+<p><a href="https://arxiv.org/abs/2612.02987">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.02987">阅读原文 ↗</a></p>
 </body>
 </html>

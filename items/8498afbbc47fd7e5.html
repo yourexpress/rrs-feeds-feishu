@@ -22,9 +22,11 @@
 <h1>NIR2FPGA: Compiling Dataflow Accelerators from the Neuromorphic Intermediate Representation</h1>
 <p class="meta-line">arXiv cs.AR · 2026-12-02 · 论文PDF / 每日精选</p>
 
-<p>NIR2FPGA：从神经形态中间表示编译数据流加速器到 FPGA</p>
-<blockquote><p>Neuromorphic computing algorithms and hardware exploit temporal sparsity of neural computation to reduce energy and latency relative to conventional neural networks. The co-design gap between neuromorphic hardware and software platforms remains a significant barrier to progress in the field. The Neuromorphic Intermediate Representation (NIR) addresses this by formalising computations as platform-independent graphs of dynamical systems, representing neuromorphic computations as a composition of ``primitives'' which build up complex models or spiking neural networks (SNNs). NIR has been used as a comparability layer across platforms, but its effectiveness in communicating semantics is untested. In this paper, we test this assumption by constructing a compiler that lowers a NIR graph into a digital circuit, executable by an FPGA. We (1) establish a theoretical framework to carry NIR primitives across various computational environments, (2) implement a toolchain, \NAME, to compile an input NIR graph into a streaming dataflow accelerator optimised for throughput, and (3) evaluate our claimed advantages using the output accelerator targeting a PYNQ-Z2 FPGA. To evaluate the effectiveness …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 神经形态计算硬件与软件平台之间的协同设计鸿沟仍是领域进展的主要障碍；NIR 中间表示作为跨平台可比层，其语义可移植性未经检验。</p>
+<p><strong>方法</strong> 构建把 NIR 图编译为 FPGA 可执行数字电路的编译器：建立 NIR 原语跨计算环境迁移的理论框架；实现工具链将输入 NIR 图编译为面向吞吐量的流式数据流加速器；用 PYNQ-Z2 FPGA 评估并展示原语级验证的离散化/量化效应。</p>
+<p><strong>关键数字</strong> MIT-BIH 数据集上的尖峰小波编码器达 2,848 samples/s；MNIST 稠密网络比 Spiker+ 多处理 2.8 倍图像。</p>
+<p><strong>为什么值得看</strong> 首次用 NIR 作为输入表示实现 FPGA 数据流编译，验证了神经形态中间表示的语义可携带性，为 SNN 加速器设计提供新路径。</p>
+<p><a href="https://arxiv.org/abs/2612.04296">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.04296">阅读原文 ↗</a></p>
 </body>
 </html>
