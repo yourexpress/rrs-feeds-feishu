@@ -22,9 +22,11 @@
 <h1>RA$^2$: Retain-Anchored Attraction Preserves Forget-Adjacent Utility in LLM Unlearning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Large Language Model (LLM) unlearning is often evaluated primarily by target suppression and clean retain utility.</p>
-<blockquote><p>Large Language Model (LLM) unlearning is often evaluated primarily by target suppression and clean retain utility. These metrics can miss a local failure mode: a model may perform well on standard retain prompts, yet degrade on benign reasoning when prompts lie near the forgotten domain. This phenomenon is termed forget-adjacent utility loss. A fundamental question is: where should forget representations go after they leave the removed behavior? Successful unlearning depends not only on whether forget-conditioned representations depart from the harmful computation, but also on the direction in which they are redirected afterward. We propose RA$^2$ (Retain-Anchored Attraction), a latent-space unlearning method that redirects forget-token states toward nearby retain-supported representations while preserving higher-layer behavior on retain data. On WMDP and MUSE, RA$^2$ yields higher forget-adjacent utility than strong unlearning baselines at similar broad-utility levels. These results show that the migration direction of forget representations materially affects benign behavior near the forget boundary. Our code is available at https://github.com/ZacLing/retain_anchored_attraction.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM unlearning 常只评估目标抑制与干净保留效用，会漏掉"遗忘邻接效用损失"——模型在接近遗忘域的良性提示上推理退化；遗忘表征离开被移除行为后应被重定向到哪里？</p>
+<p><strong>方法</strong> RA²（Retain-Anchored Attraction）潜在空间 unlearning：把 forget-token 状态重定向到邻近的 retain 支持表征，同时保持 retain 数据上的高层行为；在 WMDP 与 MUSE 上评估。</p>
+<p><strong>关键数字</strong> 与强 unlearning 基线在相近 broad-utility 水平下，RA² 取得更高的 forget-adjacent utility（摘要未给出具体数值）。</p>
+<p><strong>为什么值得看</strong> 提出遗忘表征"迁移方向"这一此前被忽视的维度，对安全 unlearning 与对齐研究有概念贡献；代码已开源。</p>
+<p><a href="https://arxiv.org/abs/2610.19385">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19385">阅读原文 ↗</a></p>
 </body>
 </html>

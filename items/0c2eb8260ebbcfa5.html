@@ -22,9 +22,11 @@
 <h1>Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations</h1>
 <p class="meta-line">Microsoft CoreAI · 2026-12-04 · 论文PDF / 每日精选</p>
 
-<p>Microsoft 提出 Compose 框架编排编码智能体完成大规模多仓库代码迁移</p>
-<blockquote><p>Code migrations recur as platforms, dependencies, and architectural requirements change, and they are costly in legacy code. When each owning team migrates its own code, teams repeat the same reasoning, implementation, and validation, and the migration is complete only when every team finds time for it among its other work. Coding agents can adapt edits to each codebase, but the user directing a migration must still coordinate their work and review the resulting changes across repositories. We present Compose, an agentic system for centralized coordination of code migrations. A contract derived from the user's instructions records the migration goal and constraints, while coding agents make context-specific edits in each repository. Compose captures each repository's changes and validation evidence, groups recurring edits and clusters related groups for review across repositories, and carries review feedback into later, user-authorized iterations. We evaluated Compose on ten historical open-source migrations and a parser SDK migration across 350 repositories at Microsoft. Six open-source migrations met all core requirements in the first iteration, and review feedback led to complet…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 代码迁移在平台、依赖、架构变化时反复发生且成本高昂；各团队各自迁移会重复劳动，coding agent 能改代码，但用户仍需跨仓库协调并审查所有改动。</p>
+<p><strong>方法</strong> Compose 系统：从用户指令派生出 contract 记录迁移目标与约束，coding agent 在各仓库做上下文相关修改；系统汇总各仓库改动与验证证据、对重复编辑分组，并把审查反馈带入用户授权的后续迭代。</p>
+<p><strong>关键数字</strong> 在 10 个历史开源迁移和微软 350 仓库的 parser SDK 迁移上评估；6 个开源迁移首轮即满足全部核心要求，其余 4 个经审查反馈完成；SDK 迁移首轮 285 个仓库通过构建与语料回归检查；4,036 处编辑聚成 11 个编辑组。</p>
+<p><strong>为什么值得看</strong> 多仓库大规模迁移的集中式编排方案，附微软真实场景数据，对工程效率与 agent 编排研究有直接参考价值。</p>
+<p><a href="https://arxiv.org/abs/2612.06202">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.06202">阅读原文 ↗</a></p>
 </body>
 </html>

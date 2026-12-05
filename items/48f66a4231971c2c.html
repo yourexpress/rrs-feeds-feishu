@@ -22,9 +22,11 @@
 <h1>Refined Topology-Pass Scheduling: Damped Trust-Region Compensation for Dynamic k-NN Graphs in SE(3)-Equivariant Structure Prediction</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Equivariant structure-prediction pipelines alternate coordinate updates with the construction of a k-nearest-neighbour (kNN) graph whose membership is a discrete, piecewise-constant function of the coordinates.</p>
-<blockquote><p>Equivariant structure-prediction pipelines alternate coordinate updates with the construction of a k-nearest-neighbour (kNN) graph whose membership is a discrete, piecewise-constant function of the coordinates. Rebuilding that graph at every block boundary (PB) is the expensive part of an epoch, whereas reusing one frozen graph (F) is fast but leaves a topology gap. We study a two-pass design in which the cheap pass records a small amount of state (margins, kNN radii, measured per-boundary displacements) and a second pass compensates conservatively. We formulate the choice of the graph-construction basis as a damped fixed-point iteration whose unique fixed point is exactly PB, and derive (i) exact non-flip certificates with the two-sided constant $m_i/4$ and one-sided constant $m_i/2$, (ii) the minimum-variance (BLUE) replay gain $γ^*$ and the resulting feasibility crossover, (iii) an $\ell_\infty$ trust-region projection that preserves convergence, and (iv) an analytic near-tie spacing law $E[m] \approx r_k/(3k)$ that matches measurements to 1\%. Three compensation levels are implemented in C++ (L1: frozen set with live geometry; L2: margin-gated local repair; L3: damped, projecte…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> SE(3)-等变结构预测流水线交替坐标更新与 kNN 图构建，而 kNN 图成员是坐标的分段常数函数；每 block 边界重建图（PB）昂贵、复用冻结图（F）快但有拓扑 gap，能否两遍设计兼顾？</p>
+<p><strong>方法</strong> 两遍设计：便宜的第一遍记录少量状态（margins、kNN 半径、逐边界位移），第二遍保守补偿；把图构建基的选择建模为阻尼不动点迭代（唯一不动点恰为 PB）；推导精确非翻转证书、BLUE 重放增益 γ*、ℓ∞ trust-region 投影与近并列间距定律；C++ 实现三个补偿级别 L1/L2/L3，用匹配条件协议验证。</p>
+<p><strong>关键数字</strong> 间距定律 E[m]≈r_k/(3k) 与测量误差在 1% 内；L2 精确复现 PB 边集（每边界 D=0.0000），L1 误差在 0.6% 内；实测轨迹 Pass-1 提速 1.5 倍、epoch 提速 1.76 倍且无可测损失差距。</p>
+<p><strong>为什么值得看</strong> 把拓扑调度问题做成严谨的数学-工程两遍方案，理论证书加实测提速都有，做结构预测与科学计算加速的值得读。</p>
+<p><a href="https://arxiv.org/abs/2610.19246">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19246">阅读原文 ↗</a></p>
 </body>
 </html>

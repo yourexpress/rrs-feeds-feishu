@@ -22,9 +22,11 @@
 <h1>The Economics of LLM-Driven Program Search: What Model, Method, and Budget Achieve</h1>
 <p class="meta-line">Meta · 2026-12-04 · 论文PDF / 每日精选</p>
 
-<p>Meta 对 LLM 程序搜索中模型、搜索方法与算力预算三输入进行迄今最受控的对照评估</p>
-<blockquote><p>LLM-driven program search has produced strong scientific and engineering results. Its outcome depends on three inputs, the model that proposes changes, the search method that selects parents, and the compute budget. Earlier works mostly vary one input at a time and use different computational cost units, tasks and scoring, so they cannot show how to divide a budget among them. We present, to our knowledge, the most thorough controlled evaluation of all three, spanning 20 tasks in six domains, seven search methods (three open evolutionary systems, four simple controls) and nine models from three families, all scored in one shared environment. Half the tasks, including popular ones, are too saturated to rank methods. On the rest, three findings emerge. First, the computational cost unit decides which method leads. Per attempt, an evolutionary system ranks first for Codex and Qwen, but these systems use up to 4.3 times the median net tokens. At equal computational cost, no evolutionary system is clearly better than Greedy and Parallel Greedy Search, two controls that build on the best program. Second, a stronger model achieves more than a better search method for Claude and Qwen, and …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM 驱动的程序搜索结果取决于模型、搜索方法与计算预算三个输入，如何在这三者间划分预算？</p>
+<p><strong>方法</strong> 迄今最全面的受控评估：20 个任务 × 6 个领域、7 种搜索方法（3 个开源进化系统 + 4 个简单控制）、3 个模型家族 9 个模型，统一环境统一评分；提出 Strong-First Parallel Greedy Search（SFPG），把强模型产出的链交给计算更便宜的模型。</p>
+<p><strong>关键数字</strong> 半数任务（含热门任务）过于饱和无法区分方法；按每次尝试计，进化系统对 Codex/Qwen 居首，但耗 token 最多达中位数的 4.3 倍；等计算成本下无进化系统明显优于 Greedy/Parallel Greedy；Sonnet 上尝试从 1,000 增至 3,000，计算成本×3 却无明确改进；SFPG 在 held-out 任务匹配 PGS 与开源系统质量，成本仅为其 0.16-0.70 倍。</p>
+<p><strong>为什么值得看</strong> 给出"模型优先、简单 greedy 其次、计算预算最后"的明确优先级，工程与研究者都直接可用。</p>
+<p><a href="https://arxiv.org/abs/2612.04951">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.04951">阅读原文 ↗</a></p>
 </body>
 </html>

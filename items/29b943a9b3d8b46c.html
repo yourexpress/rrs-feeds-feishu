@@ -22,9 +22,11 @@
 <h1>Refusal Is Not Robustness: Measuring Harmful Reachability in Autoregressive Language Models</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>LLM safety evaluations via jailbreaking typically index on attack success rate (ASR): whether a generated response violates safeguards.</p>
-<blockquote><p>LLM safety evaluations via jailbreaking typically index on attack success rate (ASR): whether a generated response violates safeguards. However, ASR only evaluates sampled outputs and provides little information on the underlying generation process. Autoregressive language models define distributions over possible outputs, and a sampled refusal can coexist with substantial probability mass on harmful generation paths. We study this hidden structure through bounded continuation analysis (BCA), which models autoregressive generation as a stochastic process over token prefixes and computes the finite-horizon probability that generation reaches a harmful continuation. BCA constructs a bounded continuation tree, labels terminal continuations with a semantic harm evaluator, and estimates harmful reachability using exact probabilistic model checking. BCA complements ASR by measuring how much harmful behavior remains accessible beneath a sampled safe response. This makes it useful for distinguishing models that look identical under measured ASR values, and allocating red-team effort toward regions of the generation process with greater hidden risk. Across four instruction-tuned LLMs and 10…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM 安全评估以攻击成功率（ASR）为指标，但 ASR 只评估采样输出、对底层生成过程信息很少——采样出拒绝可以与被拒绝的有害生成路径上的大量概率质量共存；如何测量这种隐藏结构？</p>
+<p><strong>方法</strong> 有界延续分析（BCA）：把自回归生成建模为 token 前缀上的随机过程，用精确概率模型检验计算有限时域内生成到达有害延续的概率；构造有界延续树、用语义危害评估器标记终端延续。</p>
+<p><strong>关键数字</strong> 在 4 个 instruction-tuned LLM 与 100 个 JailbreakBench 行为上，BCA 有效量化隐藏有害行为并为红队提供引导信号（摘要未给具体数值）。</p>
+<p><strong>为什么值得看</strong> 把"拒绝不等于鲁棒"变成可测量量，补充 ASR 的盲区并指导红队资源分配，是安全评估方法学的重要补丁。</p>
+<p><a href="https://arxiv.org/abs/2610.22754">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22754">阅读原文 ↗</a></p>
 </body>
 </html>

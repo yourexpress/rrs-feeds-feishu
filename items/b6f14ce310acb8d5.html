@@ -22,9 +22,11 @@
 <h1>Recovering Reliable Supervision via Critique-Guided On-Policy Distillation</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>On-policy distillation (OPD) trains a student model on its own rollouts with token-level supervision from a teacher, assuming that the teacher can reach a correct answer from any prefix the student writes.</p>
-<blockquote><p>On-policy distillation (OPD) trains a student model on its own rollouts with token-level supervision from a teacher, assuming that the teacher can reach a correct answer from any prefix the student writes. We call this property the recoverability of the teacher and show it fails on incorrect rollouts: the teacher follows student errors, although it recognizes them. We propose CriticOPD, using error recognition to restore recoverability. The teacher critiques an incorrect rollout, allowing the student to rewrite its solution following the error. The resulting output, including the critique as privileged information, is scored by the teacher while the student uses the revision without the critique for training. On two Qwen3 students and six mathematical reasoning benchmarks, CriticOPD improves OPD, with the largest gains on competition problems.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> On-policy distillation（OPD）假设教师能从学生写的任何前缀到达正确答案（可恢复性），但该性质在错误 rollout 上失效——教师会跟随学生错误，尽管它能识别出来；如何恢复可靠监督？</p>
+<p><strong>方法</strong> CriticOPD：利用错误识别恢复可恢复性——教师批评错误 rollout，学生据此重写方案；含批评（作为 privileged information）的输出由教师打分，学生训练只用不含批评的修订版。</p>
+<p><strong>关键数字</strong> 两个 Qwen3 学生 + 6 个数学推理基准上，CriticOPD 改进 OPD，竞赛题上增益最大（摘要未给具体分数）。</p>
+<p><strong>为什么值得看</strong> 精准指出 OPD 的隐藏假设并给出轻量修复，对在线蒸馏与数学推理训练有直接参考价值。</p>
+<p><a href="https://arxiv.org/abs/2610.20572">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20572">阅读原文 ↗</a></p>
 </body>
 </html>

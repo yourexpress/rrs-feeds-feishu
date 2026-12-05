@@ -22,9 +22,11 @@
 <h1>HarnessTax: How Much Does the Harness Matter for Coding Agents?</h1>
 <p class="meta-line">UC Berkeley · 2026-12-04 · 论文PDF / 每日精选</p>
 
-<p>SkyLab 首次系统研究生产级编码 agent harness 及其组件对成本与成功率的影响，评估 8 模型 3 harness</p>
-<blockquote><p>Every coding agent runs a model inside a $\mathit{harness}$, yet we lack a principled understanding of what the harness adds and which of its components matter. We present the first systematic study of how production coding-agent harnesses and their individual components affect cost and success rate, and examine where the harness adds cost and when it changes what a model can solve. We evaluate eight models in three production harnesses (Claude Code, Codex, Pi) on four benchmarks: SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1. For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax. With Claude Fable 5 on Terminal-Bench 4.0, for example, Claude Code costs $2.1\times$ as much as Pi, with no statistically detectable gap in success rate. Pi, with only four tools, is on the cost-success Pareto frontier on every benchmark. Models also perform competitively outside their provider's harness, often at a lower cost. Much of the extra cost comes from the system prompt, tool definitions, and accumulated context that the harness re-sends with every model call, including definitions of tools th…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 每个 coding agent 都在 harness 内运行模型，但 harness 及其组件对成本与成功率到底有多大影响？</p>
+<p><strong>方法</strong> 首次系统研究生产级 harness 及单个组件的影响：在 SWE-bench Lite、Terminal-Bench 2.0/4.0 与 Terminal-Bench Science 0.1 上评估 8 个模型 × 3 个生产 harness（Claude Code、Codex、Pi），并逐个修改 5 个组件隔离设计影响。</p>
+<p><strong>关键数字</strong> 固定模型时 harness 对成功率影响小、对成本影响大（"harness tax"）；Claude Fable 5 在 Terminal-Bench 4.0 上，Claude Code 成本是 Pi 的 2.1 倍而成功率无统计显著差异；Pi 仅 4 个工具却在所有基准上处于成本-成功帕累托前沿；启用 Codex 子代理使 Terminal-Bench 2.0 成本增加 3.0 倍而无成功率提升。</p>
+<p><strong>为什么值得看</strong> 首个系统拆解 harness 成本的实证研究，对选型、成本优化与 harness 设计都有直接指导意义。</p>
+<p><a href="https://arxiv.org/abs/2612.05657">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.05657">阅读原文 ↗</a></p>
 </body>
 </html>

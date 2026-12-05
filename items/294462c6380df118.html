@@ -22,9 +22,11 @@
 <h1>ReGRA: Residual-Gradient Adaptation for Complementary Low-Rank Fine-Tuning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Low-rank adaptation (LoRA) enables parameter-efficient fine-tuning by learning low-rank weight updates.</p>
-<blockquote><p>Low-rank adaptation (LoRA) enables parameter-efficient fine-tuning by learning low-rank weight updates. Increasing rank expands adaptation capacity, but does not guarantee that all learned directions improve downstream performance. In a diagnostic experiment with rank-16 LoRA, we show that retaining only the top singular components achieves the best performance, whereas adding further components degrades it. Motivated by this, we propose Residual-Gradient Adaptation (ReGRA), a two-stage method for making more effective use of a fixed rank budget. After the first stage, ReGRA estimates task gradients on a calibration set and removes their projections onto the two-sided subspace induced by the first-stage update. It then aggregates the residual-gradient directions to initialize a second-stage adapter without changing the first-stage update. An orthogonality regularizer encourages the two updates to capture complementary directions. Both updates can be merged into the pretrained weights, incurring no additional inference overhead. Across diverse benchmark sets, ReGRA achieves stronger performance than alternatives with the same total rank and even matches LoRA adapters with twice the …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LoRA 通过低秩权重更新实现参数高效微调，但增大秩不保证所有学习方向都提升下游性能；固定秩预算下如何更有效地利用？</p>
+<p><strong>方法</strong> ReGRA 两阶段：第一阶段完成后，在校准集上估计任务梯度并移除其在第一阶段更新张成子空间上的投影；聚合残差梯度方向初始化第二阶段 adapter（不改变第一阶段更新）；正交正则化鼓励两个更新捕获互补方向；两更新可合并进预训练权重、无额外推理开销。</p>
+<p><strong>关键数字</strong> rank-16 诊断实验显示只保留 top 奇异分量性能最佳、再加分量反而退化；ReGRA 在相同总秩下强于备选方法，甚至匹配两倍秩的 LoRA adapter。</p>
+<p><strong>为什么值得看</strong> 对"LoRA 秩-容量"关系给出反直觉实证并提供直接可用的两阶段方案，做参数高效微调的实用价值高；代码已开源。</p>
+<p><a href="https://arxiv.org/abs/2610.19700">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19700">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>NetHack+: A Configurable Environment for Long-Horizon Agent Research</h1>
 <p class="meta-line">Princeton / Prime Intellect / MIT · 2026-12-04 · 论文PDF / 每日精选</p>
 
-<p>可配置长时程 agent 研究环境，评估前沿模型在 NetHack 中的成本-性能权衡</p>
-<blockquote><p>NetHack remains a challenging benchmark for long-horizon decision-making despite extensive research employing reinforcement learning, imitation learning, and language-model agents. A substantial difficulty in NetHack derives from the lack of infrastructure surrounding the game. As a result, we present NetHack+, an upgraded game engine with 17 settings for varying game difficulty, 2.1x the throughput of the NetHack Learning Environment (NLE) at 64 games per thread, and integrations into Gym and Prime Intellect's Verifiers. We accomplish this by refactoring NLE to allow saving and restoring game state, configurable game mechanics, and custom observation and action interfaces embedded in modern LLM harnesses (Prime Agent and Claude Code). We also package a new metric BAL$_{min}$ to reward balanced progression in dungeon depth and experience, motivated by successful human runs and designed to limit rewards for agents that descend without gaining experience. Experimentally, interface improvements and continual harness optimization yield modest gains in BAL$_{min}$, reaching approximately 1.5x baseline performance. To demonstrate the utility of checkpointing, we introduce Prime-Agent-Exp…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> NetHack 是长时程决策的经典基准，但围绕游戏的基础设施缺失阻碍研究；如何提供更灵活、更高效的实验环境？</p>
+<p><strong>方法</strong> 升级游戏引擎 NetHack+：17 种难度设置，重构 NLE 支持游戏状态保存/恢复、可配置游戏机制、嵌入现代 LLM harness（Prime Agent、Claude Code）的自定义观察与动作接口，并集成 Gym 与 Prime Intellect Verifiers；新指标 BAL_min 奖励深度与经验均衡推进。</p>
+<p><strong>关键数字</strong> 64 games/thread 下吞吐为 NLE 的 2.1 倍；接口优化使 BAL_min 提升约 1.5 倍基线；PAE（基于 checkpoint 的搜索算法）30 次全视觉尝试达 11.4% BAL_min、34.7% BAL_max，比单命基线提升 8.6 倍/3.5 倍，超过同尝试数 best-of-k 独立命 1.6-2.8 倍；有战争迷雾时 6.0%/30.9%（BALROG 榜首 GPT-6 Astra 单命 4.0%/13.2%）。</p>
+<p><strong>为什么值得看</strong> 长时程 agent 研究的基础设施升级加新指标，附带强搜索基线，做 RL 与 agent 评估的实用价值高。</p>
+<p><a href="https://arxiv.org/abs/2612.06161">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.06161">阅读原文 ↗</a></p>
 </body>
 </html>

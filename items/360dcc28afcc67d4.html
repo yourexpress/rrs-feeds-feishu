@@ -22,9 +22,11 @@
 <h1>RM-OPD: On-Policy Distillation for Generative Reward Models</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Reinforcement Learning on Mixed-domain preference data (Mix-RL) has become the mainstream approach for training general-purpose Generative Reward Models (GRMs).</p>
-<blockquote><p>Reinforcement Learning on Mixed-domain preference data (Mix-RL) has become the mainstream approach for training general-purpose Generative Reward Models (GRMs). However, Mix-RL suffers from two critical bottlenecks: the reward sparsity induced by outcome rewards, and the cross-domain interference arising from jointly optimizing heterogeneous capabilities, which together give rise to imbalanced capability acquisition and pervasive reward hacking. Inspired by the success of On-Policy Distillation (OPD) in multi-domain capability integration, we introduce RM-OPD (Reward Modeling via On-Policy Distillation), a two-stage framework that separates specialist acquisition from capability integration. First, we cultivate domain-specialized teacher models via single-domain GRPO fine-tuning, allowing each expert to reach its performance ceiling in isolation; then we consolidate these teachers into one student model through (i) routed on-policy distillation, which provides dense signed token-level supervision on student-generated critiques; (ii) domain contribution reweighting, which reweights token guidance toward target domain shares, preventing specific domains from dominating optimization; …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> Mix-RL 训练通用生成式奖励模型（GRM）面临两大瓶颈：outcome reward 造成的奖励稀疏，以及联合优化异构能力带来的跨域干扰——导致能力习得不平衡与普遍 reward hacking；如何改进？</p>
+<p><strong>方法</strong> RM-OPD 两阶段框架：先通过单域 GRPO 微调培养领域专家教师，再合并进单一学生模型，采用①routed on-policy distillation（对学生生成的批评提供稠密带符号 token 级监督）、②domain contribution reweighting（防止特定域主导优化）、③可选 criteria context distillation。</p>
+<p><strong>关键数字</strong> 多个 RM 基准 + 两个基础模型上一致优于 vanilla Mix-RL 与强基线，并出现 emergent "teacher-surpassing" 效应（摘要未给具体分数）。</p>
+<p><strong>为什么值得看</strong> 把 on-policy distillation 从能力整合引入奖励建模，缓解 reward hacking 的思路有新意，做 RLHF 与奖励模型的值得读。</p>
+<p><a href="https://arxiv.org/abs/2610.20174">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20174">阅读原文 ↗</a></p>
 </body>
 </html>

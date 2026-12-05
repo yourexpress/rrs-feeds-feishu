@@ -22,9 +22,11 @@
 <h1>Learning to Learn Experiential Knowledge</h1>
 <p class="meta-line">UW / Allen AI · 2026-12-04 · 论文PDF / 每日精选</p>
 
-<p>Hajishirzi/Zettlemoyer 等研究语言模型跨任务流积累经验知识，把任务轨迹转化为可复用自由文本知识</p>
-<blockquote><p>Language models remain limited at improving across a stream of tasks by learning from experience. We study experiential knowledge accumulation: converting earlier task trajectories into reusable knowledge in free-form text that improves performance on later tasks. Although memory harnesses and workflows are effective, they are insufficient alone: models often fail to abstract rules or procedures that are salient for reuse, and instead record task-specific details that do not generalize to future tasks. We therefore propose to learn the memory update policy from outcomes on later tasks, using a minimal harness that leaves the model free to decide what to retain. Our method, NoteTaker, trains a notebook model that rewrites a persistent notebook after each task, in two stages: SFT on teacher-generated notebook updates, followed by RL on short task streams, where each update receives credit only from the rewards of subsequent tasks it can influence. On 40-task streams from AppWorld, ALFWorld, and MiniGrid, with Qwen3.5-9B solving the tasks, our trained 9B notebook model raises average held-out success from 33.6 to 53.8, outperforming prior memory harnesses paired with the untrained mod…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 语言模型如何从任务流经验中学习——把早期任务轨迹转化为可复用的自由文本知识，以提升后续任务表现？</p>
+<p><strong>方法</strong> 提出 NoteTaker：训练一个 notebook 模型在每个任务后重写持久 notebook，两阶段训练——先对教师生成的 notebook 更新做 SFT，再在短任务流上做 RL，每次更新只从它能影响的后续任务奖励获得信用。</p>
+<p><strong>关键数字</strong> 在 AppWorld、ALFWorld、MiniGrid 的 40 任务流上（Qwen3.5-9B 求解），9B notebook 模型把平均 held-out 成功率从 33.6 提升到 53.8；收益可迁移到未见工具/环境、其他任务模型的轨迹、比训练更长的流及其他基准。</p>
+<p><strong>为什么值得看</strong> 从"学习记忆更新策略"角度做经验积累，因果累积奖励的信用分配设计有启发，做 agent 记忆与终身学习的值得读。</p>
+<p><a href="https://arxiv.org/abs/2612.06319">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.06319">阅读原文 ↗</a></p>
 </body>
 </html>
