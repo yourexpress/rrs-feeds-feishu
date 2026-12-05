@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHALICE: Hardware-Legal Code and Scale Optimization for FP4 Quantization</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>CHALICE: Hardware-Legal Code and Scale Optimization for FP4 Quantization</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> FP4 后训练量化（PTQ）在一个小块内共享低精度 scale（MXFP4 的 E8M0、NVFP4 的 E4M3+FP32 乘子），该 scale 无法连续优化后再舍入——新 scale 会移动决定 code 的边界，新 code 又移动最优 scale。</p>
+<p><strong>方法</strong> CHALICE 在层输出的单一冻结二次目标下联合优化可部署配置（codes、存储 scale、全局乘子）；全局乘子对每个候选闭式求解，增量验证器以 move support 的二次代价（而非整层）精确打分，codes 与 scales 耦合扫描返回声明邻域上的 ε-局部最优。</p>
+<p><strong>关键数字</strong> 10 个模型-格式块（三个 Qwen、两个 Llama-3.1）中 8 个困惑度距最强基线 0.09 以内，4 块平均领先、3 块 AIME25 领先，Qwen3.5-9B NVFP4 上最高领先 2.6 分；消融把校准层损失从 3.82 降至 3.13、WikiText-2 困惑度从 9.28 降至 8.81。</p>
+<p><strong>为什么值得看</strong> 首次把 FP4 部署配置整体联合优化，量化质量在主流模型-格式块上追平或领先基线。</p>
+<p><a href="https://arxiv.org/abs/2612.04850">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.04850">阅读原文 ↗</a></p>
+</body>
+</html>

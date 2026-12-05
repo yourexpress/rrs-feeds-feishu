@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashM2L: A Parity-Ordered FP64 Tensor-Core Multipole-to-Local Operator That Runs the Black-Box FMM Above the FP64 Vector Peak</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>FlashM2L: A Parity-Ordered FP64 Tensor-Core Multipole-to-Local Operator That Runs the Black-Box FMM Above the FP64 Vector Peak</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-03 · 论文PDF</p>
+
+<p>In the black-box fast multipole method (bbFMM), multipole-to-local (M2L) translation is a dense sum of small operator products per target box. Althoug…</p>
+<blockquote><p>In the black-box fast multipole method (bbFMM), multipole-to-local (M2L) translation is a dense sum of small operator products per target box. Although Hopper's FP64 tensor-core instructions (DMMA) exceed the FP64 vector peak, this sum in its usual order is limited by HBM traffic. The article presents FlashM2L, a target-centric DMMA operator whose tiling follows from register and shared-memory budgets and reproduces all seven pilot tilings. A slab-reuse model chooses the term order before the run: grouping the terms by source parity cuts DRAM traffic 5-14-fold. On GH200, FlashM2L runs above the measured FP64 vector peak, a bound for any FP64-FMA implementation of the same multiply-adds: 1.05-1.31x that peak with its expansions in L2 and up to 1.32x with them in HBM. In a preregistered whole FP64 bbFMM written for this study, replacing its DFMA M2L kernels with FlashM2L speeds up the evaluation by up to 1.5x (geometric mean over sizes). At the FMM's accuracy, an INT8 Ozaki-II residue form of the same sum is a further 2.03-2.50x faster than DMMA as an operator at K=173. Every preregistered criterion, with its frozen prediction and outcome, is in an appendix ledger.</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.05388">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dovetail: Enabling FP4 KV Cache for Efficient LLM Serving on FP8-Capable GPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Dovetail: Enabling FP4 KV Cache for Efficient LLM Serving on FP8-Capable GPUs</h1>
+<p class="meta-line">arXiv cs.AR · 2026-11-26 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> KV cache 量化能减小 LLM 服务内存占用，但四比特压缩本身不保证更快执行——反量化开销可能抵消省下的内存带宽收益。</p>
+<p><strong>方法</strong> Dovetail 是表示-内核-运行时协同设计：精度保持的 Key 变换 + 硬件对齐量化 + 融合注意力内核，在统一压缩 KV cache 上支持 decode 与 append 注意力。</p>
+<p><strong>关键数字</strong> H100 上峰值 decode 注意力较 FlashAttention-3+FP8 KV 提速 1.69×、较此前最快 4-bit 内核快 2.02×；7B~70B 五模型上并发与 decode 吞吐分别达 FP8 KV 的 1.91× 与 1.77×，质量与 BF16 KV 相当。</p>
+<p><strong>为什么值得看</strong> 直击"4-bit KV 省显存但不加速"的痛点，对长上下文 LLM 服务有直接工程价值。</p>
+<p><a href="https://arxiv.org/abs/2612.04377">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.04377">阅读原文 ↗</a></p>
+</body>
+</html>

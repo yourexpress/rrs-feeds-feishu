@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4-35B-A3B on vLLM: Day-0 Support</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Qwen4-35B-A3B on vLLM: Day-0 Support</h1>
+<p class="meta-line">vLLM Blog · 2026-12-04 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://vllm.ai/blog-assets/figures/2026-12-04-qwen4-35b-a3b/hero.png" alt="" referrerpolicy="no-referrer">
+<p>Qwen4 系列首个开放模型 Qwen4-35B-A3B 在 vLLM 的 Day-0 支持，含 MoE 稀疏激活优化</p>
+<blockquote><p>Qwen4-35B-A3B on vLLM: Day-0 Support</p><p>Qwen released Qwen4-35B-A3B today, the first open model of the Qwen4 series, and vLLM supports it on day 0 on NVIDIA Blackwell and Hopper, AMD MI350X and MI355X, and Alibaba T-Head Zhenwu PPUs. It is a multimodal MoE with 35B total and 3B active parameters, plus 20B of N-gram embeddings and a 2B MTP module, with a native 1M-token context. On one B300, the FP8 checkpoint generates 514 tokens/s for a single request on SPEED-Bench prompts with the recommended sampling settings.</p><p>TL;DR</p><p>- 1M context on one GPU. vLLM keeps the 20B N-gram table in host memory, so the model and a full 1M-token context fit on one GPU.</p><p>- 8 GiB of NVFP4 cache per 1M-token context. Only the 10 Qwen Sparse Attention (QSA) layers keep a KV cache, in NVFP4, which the model is trained for; the 30 Gated DeltaNet layers keep a fixed-size state. With BF16 full attention in all 40 layers, the same context would need 80 GiB.</p><p>- A small model exposes overhead. At 3B active parameters, CPU work, kernel launches and sampling are a large share of each decode step. vLLM replays the later MTP draft steps as one CUDA graph, spreads top-k/top-p masking across SMs, and overlaps dependent kernels with PDL.</p><p>- Zero-mismatch RL on day 0. With</p><p>VLLM_BATCH_INVARIANT=1</p><p>on NVIDIA GB200, vLLM rollout and Megatron-LM (mLite) training produce bitwise-identical logprobs (0 / 682,536</p><p>bit mismatches across 10 DAPO RL steps) while keeping NVFP4 KV, FP8 indexer, MTP-3, prefix caching, and CUDA graphs enabled, at 92.7% of standard RL rollout throughput (6,322 tokens/s on one GB200). Code and recipes are in Inferact/zero-mismatch-rl.</p><p>We provide Docker images with Qwen4 support: vllm/vllm-openai:qwen4</p><p>for NVIDIA and vllm/vllm-openai-rocm:qwen4</p><p>for AMD. On NVIDIA:</p><p>On AMD MI350X and MI355X, this command serves the BF16 checkpoint with AITER kernels and uses --quantization mxfp4</p><p>to quantize the routed experts to MXFP4 at load:</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 带缓存视频特征的世界动作模型（WAM）中，动作专家每生成一个动作块需 10 步顺序去噪，主导推理时间；投机解码把 draft 与 teacher 视为二选一，忽略了被接受的草稿仍可改进、被拒绝的仍含有用信息。</p>
+<p><strong>方法</strong> SpecWAM 的 draft-and-correct 框架让草稿与冻结教师共同产出每个执行块：cache-aware 草稿学生单遍起草整块；批内 check-and-redraw 把草稿噪化到低、高两级各取一步教师——低噪副本修正被接受的草稿、高噪副本重画被拒绝的。</p>
+<p><strong>关键数字</strong> 仅训练 3.3M LoRA 参数、训练不到 1 GPU 小时（比单步学生报道少 180× 以上）；RoboTwin 2.0 上比投机解码优 18.84%，一次教师调用替代 2.70 次；bit-invariant 执行引擎下比官方教师快最高 23.7×；RoboTwin 2.0 与 LIBERO 上与 10 步教师持平、LIBERO-Plus 零样本。</p>
+<p><strong>为什么值得看</strong> 用不到 1 GPU 小时解锁实时世界动作模型，draft 与教师协作的新范式。</p>
+<p><a href="https://arxiv.org/abs/2612.05210">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.05210">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>HyperInfraRSI: Evidence-Guided Optimization of Distributed Model Training</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 分布式模型训练的性能优化通常依赖专家手工调参，缺少自动化、可验证的闭环。</p>
+<p><strong>方法</strong> HyperInfraRSI 是 agent 驱动的训练优化系统：规划 agent 用 HyperParallel 框架的 trace 提议代码或配置改动，试验控制器校验数值行为、核实实际运行的实现并在固定工作量下计时完整优化器更新；递归自改进（RSI）修订后续试验的流程与可执行检查。</p>
+<p><strong>关键数字</strong> Qwen3.5-9B 八 die 固定工作量下 MFU 从 6.41% 提升至 36.44%（5.69× 吞吐增益）；256-die 归档战役中 763B DeepSeek V4.1 Flash 首屏测得 11.11% MFU，匹配窗口内独立配置把 MFU 从 22.62% 提至 26.36%；Qwen2.5-VL-3B 修复预取路径后监督吞吐 +8.04%；bring-up 检查从 2/8 提升至 8/8 正确。</p>
+<p><strong>为什么值得看</strong> agent 递归自改进做训练优化的实证，MFU 提升幅度可观。</p>
+<p><a href="https://arxiv.org/abs/2612.05885">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.05885">阅读原文 ↗</a></p>
+</body>
+</html>

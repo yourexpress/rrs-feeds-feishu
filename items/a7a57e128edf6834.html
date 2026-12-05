@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</h1>
+<p class="meta-line">NVIDIA Developer Blog · 2026-12-04 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://developer-blogs.nvidia.com/wp-content/uploads/2024/11/nim-microservices-fine-tuning-featured-660x370.jpg" alt="" referrerpolicy="no-referrer">
+<p>NVIDIA NIM Tuning 面向开放模型（Llama/MoE 等）提供 2x 吞吐：利用稀疏激活与量化感知微调</p>
+<blockquote><p>When a new open model is released, inference teams need to get it into production quickly and efficiently. That means selecting a compatible checkpoint, precision, and inference engine, then tuning the key-value (KV) cache, batch sizes, NVIDIA CUDA graphs, kernels, and speculative decoding to meet latency and throughput targets on each GPU. Tuning each model can take weeks, and framework upgrades may require teams to repeat performance validation. The automated tuning is limited to runtime optimization while holding model weights, checkpoint, precision, GPU type and count, and context length constant.</p><p>NVIDIA NIM provides tuned serving configurations for open models, developed using an agentic, measurement-gated workflow and validated against default engine configurations and existing NIM profiles. On production-style traffic, NVIDIA NIM microservices optimized with agentic tuning delivered up to 2x the output-token throughput per GPU of the same model running on its default open-source engine.</p><p>This post covers the benchmark methodology, optimization workflow, tuning techniques, and results on NVIDIA Blackwell and NVIDIA Hopper GPUs.</p><p>Benchmarking methodology for NIM optimization</p><p>A typical deployment starts with a new open model running on an inference framework with default settings. Those settings may leave room to improve throughput for a given latency target.</p><p>KV cache data type, batched token budgets, CUDA graph capture sizes, kernel backends, and speculative decoding may need tuning to match a model’s architecture, GPU hardware, and traffic workloads.</p><p>The benchmarks compare default and tuned NIM runtime configurations on the same model and hardware across the various open models and workloads. The following controls, metrics, and criteria define the evaluation:</p><p>- Objective: Maximize average output-token throughput per GPU.</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/">阅读原文 ↗</a></p>
+</body>
+</html>

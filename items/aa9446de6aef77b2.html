@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>LOON: Efficient Self-Speculative Decoding for Looped Language Models on Mobile NPUs</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 循环语言模型跨轮复用权重、适合手机等固定权重内存预算场景，但每生成一个 token 仍需多轮顺序计算，自回归解码慢。</p>
+<p><strong>方法</strong> LOON 是移动 NPU 上加速循环模型自投机解码的免训练系统：StepPack 按步打包投影以共享权重并流水线预取下一块；RoundKV 按轮分组 query、以注意力内核原生布局写 KV 条目；TileCheck 用输出投影的空闲矩阵行提前检查草稿、尽早纠错。</p>
+<p><strong>关键数字</strong> 3 款商用手机 × 3 个循环模型 × 3 个基准共 27 种组合，同一投机策略下 LOON 解码吞吐为各配置最快基线的 1.31–3.94 倍，无统计显著精度损失、每请求估计能耗更低。</p>
+<p><strong>为什么值得看</strong> 端侧循环语言模型推理加速的完整系统方案，跨设备评测充分。</p>
+<p><a href="https://arxiv.org/abs/2612.05572">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.05572">阅读原文 ↗</a></p>
+</body>
+</html>

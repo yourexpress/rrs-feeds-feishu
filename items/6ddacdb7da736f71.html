@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Does a Cheaper LLM Serving Benchmark Pick the Wrong Deployment? A Preregistered Test Across Models and Engines</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>When Does a Cheaper LLM Serving Benchmark Pick the Wrong Deployment? A Preregistered Test Across Models and Engines</h1>
+<p class="meta-line">arXiv cs.PF · 2026-12-02 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> LLM 服务基准常把多调用应用摊平成独立请求，这可能选出错误的部署方案。</p>
+<p><strong>方法</strong> 区分分数保真度与部署选择质量，跨延迟截止测量 tie-aware 超额选择损失；预注册确认协议后，在 RTX A6000 上以 8 种配置、2 个 7B 模型、vLLM 与 SGLang 评估全新 GSM8K 测试题。</p>
+<p><strong>关键数字</strong> 三个模型-引擎块中依赖保持的 replay 在任何截止下无正超额损失，bootstrap 上界至多 3.7pp（对照 live calibration 自身损失达 6.7pp）；flattening 的 tie 集使 Qwen 在 vLLM 上超额损失最高 23.8pp、SGLang 上 30.8pp；replay 比 flattening 多花 5% GPU 墙钟时间。</p>
+<p><strong>为什么值得看</strong> 首个预注册的服务基准选择质量检验，证明摊平请求可能误导部署决策。</p>
+<p><a href="https://arxiv.org/abs/2612.04608">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.04608">阅读原文 ↗</a></p>
+</body>
+</html>

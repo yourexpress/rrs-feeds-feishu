@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native Draft Architectures for Speculative Decoding in the Coding Era</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Native Draft Architectures for Speculative Decoding in the Coding Era</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 代码由可预测语法和重复标识符构成、偶有分支点，但现有投机解码方法未利用这一结构：学习型 drafter 用为单步文本预测设计的无状态 Transformer 块，检索方法止步于精确子串复制。</p>
+<p><strong>方法</strong> Spancast 是原生非 Transformer draft 架构：Grouped State Channel 提供跨 token 的状态循环，Null-Key Attention 用零值 key 跳过前缀；Masked Parallel Tree Decoding 并行起草 span、以常数步扩展可能分支。</p>
+<p><strong>关键数字</strong> 摘要未给出实验量化数字；平均接受长度超越现有 learned 与 retrieval 基线、跨目标模型降低 token 间延迟，并可零样本迁移到未见过的目标模型。</p>
+<p><strong>为什么值得看</strong> 面向代码的专用 draft 架构，把"代码可预测性"转化为解码加速。</p>
+<p><a href="https://arxiv.org/abs/2612.05048">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.05048">阅读原文 ↗</a></p>
+</body>
+</html>

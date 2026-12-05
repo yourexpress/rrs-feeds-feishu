@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 离散扩散已成为视觉生成的有力范式，但高质量生成仍依赖反复精化步骤，难以用于低延迟交互式视频生成；单步压缩对数万离散变量同时建立空间结构与时间动态极具挑战。</p>
+<p><strong>方法</strong> DDMD-V 是首个面向 uniform 离散扩散视频生成的单步蒸馏框架：把 on-policy 分布匹配扩展到该设定（沿教师 metric-dependent 损坏路径使用学生诱导中间态），并在 FSQ 嵌入空间引入时空对抗正则，对多 token 时空配置提供学习信号。</p>
+<p><strong>关键数字</strong> 从 URSA-1.7B 蒸馏的学生 Mei 单次前向生成 49 帧 320×512 视频（33,280 个离散 token）；VBench Total 82.25 vs 教师 50 步的 81.75；函数评估次数从 100 降至 1；BF16 下单张 H200 吞吐超 50 帧/秒。</p>
+<p><strong>为什么值得看</strong> 离散扩散视频生成首次做到单步且性能追平教师，为低延迟生成视频铺路。</p>
+<p><a href="https://arxiv.org/abs/2612.06298">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.06298">阅读原文 ↗</a></p>
+</body>
+</html>

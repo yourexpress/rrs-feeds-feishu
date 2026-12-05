@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> DFlash、DSpark 等并行 drafter 能高效生成 token 块，但投机解码仍把起草与验证串行化——当前块验证完才能起草下一块。</p>
+<p><strong>方法</strong> HeadStart 是验证器引导的重叠框架：轻量 probe 利用验证器中间表示排名预测验证结果（联合预测首个拒绝位置及其修正 token），冻结的 drafter 单次打包生成结果条件化续文，匹配最终验证判决的续文被复用；每个复用提议仍走标准目标验证，保持顺序解码输出一致。</p>
+<p><strong>关键数字</strong> 单张 H200 同设备执行、7 个基准套件上，相对顺序起草的 AR 归一化加速最高提升 54 个百分点（DFlash）与 44 个百分点（DSpark）。</p>
+<p><strong>为什么值得看</strong> 把起草与验证两个阶段重叠起来，且不改变输出分布，是投机解码的推进方向。</p>
+<p><a href="https://arxiv.org/abs/2612.06227">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.06227">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TensorLean: Formal Verification of Production GPU Kernels</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>TensorLean: Formal Verification of Production GPU Kernels</h1>
+<p class="meta-line">arXiv cs.PL · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> GPU 内核是当代 AI 的计算核心，单个正确性 bug 可能静默破坏前沿模型与 ML 框架；形式验证承诺覆盖全部输入、启动配置与调度，但从未到达生产 GPU 内核。</p>
+<p><strong>方法</strong> TensorLean 是首个形式验证生产 GPU 内核的框架：对编译后的 PTX 构建符号 happens-before 图，单次运行覆盖所有合法输入、启动配置与并发调度；先证数据竞争自由与终止，再用 push/pull 模型计算 PTX 内存更新、以 SMT 求解器对照规范证明功能正确性，并经归纳舍入界推断扩展到真实浮点 PTX；语义与可靠性证明在 Lean 4 中机械化。</p>
+<p><strong>关键数字</strong> 覆盖 FlashAttention-2/3/4、DeepSeek DeepGEMM、LinkedIn Liger Kernel 全部 143 个内核的 2,078 个实例：证明 1,180 个正确，并在剩余 888 个中发现 66 个此前未知的正确性 bug，均已上报开发者。</p>
+<p><strong>为什么值得看</strong> 首次把形式验证做到生产 GPU 内核，实测挖出 66 个真实 bug。</p>
+<p><a href="https://arxiv.org/abs/2612.05654">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.05654">阅读原文 ↗</a></p>
+</body>
+</html>

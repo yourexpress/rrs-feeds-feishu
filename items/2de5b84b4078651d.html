@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScaleWeave: Unified 2D Scaling for Large Model Training in Scale-up Domains</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>ScaleWeave: Unified 2D Scaling for Large Model Training in Scale-up Domains</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> scale-up 域通过超高速互联把数十到数百 GPU 连在一起，但现有 TP/EP 等域内并行策略通信效率差、随 GPU 数增长扩展性不佳。</p>
+<p><strong>方法</strong> ScaleWeave 是统一的二维扩展框架：2D ETP 把 2D 并行扩展到 MoE 稀疏模型；在 mesh 布局、数据流与嵌套组合上提供统一抽象与通信驱动归约策略，使现有并行搜索框架兼容更丰富的 2D 配置空间；并利用 2D 执行的结构特性做依赖解耦通信重叠与跨行 MoE 再均衡。</p>
+<p><strong>关键数字</strong> 64-GPU scale-up 域实验显示训练吞吐最高提升 1.53 倍、迭代时间最多降低 40.6%（稠密与稀疏模型均验证）。</p>
+<p><strong>为什么值得看</strong> 论证 2D 并行在大规模 scale-up 域反而最可扩展，统一框架同时覆盖稠密与 MoE 模型。</p>
+<p><a href="https://arxiv.org/abs/2612.04762">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.04762">阅读原文 ↗</a></p>
+</body>
+</html>

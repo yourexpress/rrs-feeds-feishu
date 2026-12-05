@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding</h1>
+<p class="meta-line">墨尔本大学 · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 投机解码用小 drafter 提案、大目标模型验证；服务系统在从 3 token 链到数百节点树的预算下运行 drafter，但 drafter 却用单一数字训练与比较。</p>
+<p><strong>方法</strong> 证明正确的数字取决于预算：单 token 接受概率由总变差决定，B 节点树（持有 drafter 最可能前缀）约接受 log B 与 drafter 交叉熵之比个 token；预算还决定协议（小预算采样链、大预算树）与 drafter 应有的锐度（概率取幂调节）。</p>
+<p><strong>关键数字</strong> 3 家族 13 个 drafter 上，8-token 链的最优锐度高于 256 节点树；按 256 节点树校准在 8-token 采样链上多花 3%–7% 目标调用；vLLM + Llama-3.2-1B 温度 1.5 下采样起草比自回归解码快 1.94 倍。</p>
+<p><strong>为什么值得看</strong> 给出 drafter 按部署预算评估与调优的理论依据，理论推导与实测结合。</p>
+<p><a href="https://arxiv.org/abs/2612.04869">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.04869">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridging Tiled Domain-Specific Languages to CPU Matrix Accelerator via MLIR Nano-Kernels</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Bridging Tiled Domain-Specific Languages to CPU Matrix Accelerator via MLIR Nano-Kernels</h1>
+<p class="meta-line">arXiv cs.PL · 2026-12-02 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> Triton 等分块 DSL 已成高性能 GPU 内核的主流表达，但 CPU 上 PyTorch 图执行依赖库函数模式匹配，融合行为不透明、性能不可预测。</p>
+<p><strong>方法</strong> 把 DSL 层的分块知识下沉到 MLIR vector 级方言：Triton、cuTile、Helion 内核与 PyTorch-to-Linalg 编译器（Lighthouse）收敛到共享的寄存器分块 nano-kernel 形式，由 MLIR 的 x86 向量化传递生成 AMX 指令序列。</p>
+<p><strong>关键数字</strong> 24 个 KernelBench Level 2 内核上，DSL 路径几何平均提速最高达 PyTorch Eager 的 1.57×、Inductor 的 1.54×；Lighthouse 路径（未分块起点）仅 0.56× 低于 Eager；Helion 与 Lighthouse 共享寄存器分块下沉却相差 2.8×，差距疑在 Torch-MLIR 入口、内存分块与缓冲管理。</p>
+<p><strong>为什么值得看</strong> 把 GPU 的 tiling 智慧迁移到 CPU 矩阵加速器，并定位了差距来源。</p>
+<p><a href="https://arxiv.org/abs/2612.04467">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.04467">阅读原文 ↗</a></p>
+</body>
+</html>

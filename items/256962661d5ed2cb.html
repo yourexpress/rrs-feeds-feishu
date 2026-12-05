@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Look Again, Then Trust: Question-Conditioned Zooming for Low-Resolution VLM Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Look Again, Then Trust: Question-Conditioned Zooming for Low-Resolution VLM Inference</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> VLM 推理成本主要在视觉 token 上，自然的策略是先用低分辨率视图作答、必要时再看一眼。</p>
+<p><strong>方法</strong> 免训练的二次查看：利用低分辨率 pass 中已算好的 question-to-image 注意力选择区域，把该区域全分辨率 token 追加到同一 KV cache；核心发现是"二次查看稳定性"（答案能否在缩放后存活）比置信度更能预测与全图推理的一致性。</p>
+<p><strong>关键数字</strong> 二次查看约耗时全图时间的 0.45×；预注册于 4 家族的 6 个模型；在 V* 与 HR-Bench 4K/8K 上、Qwen2.5-VL-3B/7B 匹配时间下优于均匀提升分辨率；抹除该区域像素会消除优势。</p>
+<p><strong>为什么值得看</strong> 问题条件化缩放是低成本的"再看一眼"，并如实记录何时不值得看。</p>
+<p><a href="https://arxiv.org/abs/2612.05322">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.05322">阅读原文 ↗</a></p>
+</body>
+</html>

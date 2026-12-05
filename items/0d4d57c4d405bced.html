@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design and Evaluation of Mamba Inference on a Programmable CGLA</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Design and Evaluation of Mamba Inference on a Programmable CGLA</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> Mamba 等状态空间模型生成期内存需求小，但固定大小循环状态在 token 间的递推依赖使 GPU 无法跨 token 并行更新状态，能效受限。</p>
+<p><strong>方法</strong> 在可编程粗粒度可重构阵列 CGLA 的 FPGA 原型上实现 Mamba-130M 推理：把独立投影行分组为单次调用，并在请求内 DMA 缓冲中复用打包权重。</p>
+<p><strong>关键数字</strong> 生成 128 token 的中位模型计算时间从 732 秒降至 167 秒；CGLA ASIC 子系统预计能效 0.64 token/焦耳，对比 RTX 4090 标称功耗下的 0.19（价值 3.4×），接近 Jetson AGX Orin 的 0.63。</p>
+<p><strong>为什么值得看</strong> 面向 SSM 循环依赖专门设计硬件的思路，能效对比数据具体。</p>
+<p><a href="https://arxiv.org/abs/2612.05664">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.05664">阅读原文 ↗</a></p>
+</body>
+</html>

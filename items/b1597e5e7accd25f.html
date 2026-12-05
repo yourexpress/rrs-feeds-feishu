@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>When Does Fine-Tuning Overtake Prompting? An Accuracy and Cost Analysis of Small Language Models on Narrow Tasks</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 小模型（SLM）部署于窄任务时，用少量标注样本适配能大幅提升性能；三条适配路线（上下文学习 ICL、参数高效微调、自动提示优化 APO）此前从未在匹配条件下三方对比。</p>
+<p><strong>方法</strong> 跨 17 个窄任务、3 个 Qwen3 模型尺寸、至多 200 个标注样本预算，比较 3 种 ICL 选择策略、带每任务超参优化的 LoRA 微调与 APO 方法 GEPA。</p>
+<p><strong>关键数字</strong> ICL 样本效率约在 25–50 个样例即饱和，而微调在整个预算范围持续改善；平均约 50 个标注样本即足以让微调超越所有 ICL 策略（0.6B/1.7B 上交叉点早于 4B）；GEPA 在本配置下不具竞争力；吞吐校准的两组件成本分析表明，单任务服务 + 合并 adapter 时数据可得性而非部署量主导成本最优方法。</p>
+<p><strong>为什么值得看</strong> 首次匹配条件下三方对比，给出"何时微调超越提示"的实用答案。</p>
+<p><a href="https://arxiv.org/abs/2612.05231">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.05231">阅读原文 ↗</a></p>
+</body>
+</html>
