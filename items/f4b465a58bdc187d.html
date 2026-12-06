@@ -22,9 +22,11 @@
 <h1>Selective Next-Location Prediction with MetaModelSelect: A Lightweight Post-Hoc Confidence Metamodel</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Next-location prediction can support proactive mobile-network decisions, but acting on unreliable predictions can waste resources.</p>
-<blockquote><p>Next-location prediction can support proactive mobile-network decisions, but acting on unreliable predictions can waste resources. We apply MetaModelSelect, a lightweight post-hoc confidence metamodel, to selective cellular next-location prediction. The mobility-specific model combines a learned embedding of the predicted location with the four largest softmax probabilities and Softmax Concentration. It learns whether a frozen recurrent neural network's top-1 prediction is correct, using only its outputs and without retraining the backbone. On path-balanced Changchun cellular mobility trajectories, we evaluate backbones trained with cross-entropy (CE) and self-adaptive training plus entropy minimization (SAT+EM), comparing against eight scalar confidence scores, two location-aware lookup methods, and a raw-logit multilayer perceptron. Relative to maximum softmax probability, MetaModelSelect achieves mean per-run reductions in area under the risk--coverage curve (AURC), excess AURC (E-AURC), and area under the generalized risk--coverage curve (AUGRC) of 2.6%, 4.2%, and 3.0% for CE, and 2.0%, 3.3%, and 1.9% for SAT+EM. It also achieves the lowest reported mean risk at every evaluated…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 蜂窝网络下一位置预测可支撑主动决策，但不可靠预测会浪费资源，需要选择性预测。</p>
+<p><strong>方法</strong> MetaModelSelect 轻量事后置信度元模型——融合预测位置嵌入、四个最大 softmax 概率与 Softmax Concentration，仅用冻结 RNN 的输出判断 top-1 是否正确，不重训骨干。</p>
+<p><strong>关键数字</strong> 相对最大 softmax 概率，CE 骨干的 AURC/E-AURC/AUGRC 平均降 2.6%/4.2%/3.0%，SAT+EM 骨干降 2.0%/3.3%/1.9%；在所有评估覆盖度上取得最低平均风险。</p>
+<p><strong>为什么值得看</strong> 不改骨干即可显著改善置信度排序，是选择性预测落地的轻量方案。</p>
+<p><a href="https://arxiv.org/abs/2610.19394">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19394">阅读原文 ↗</a></p>
 </body>
 </html>

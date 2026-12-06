@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory-Bound Inference: Why the RTX 5070 Laptop Deal Exposes the KV-Cache Bottleneck</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Memory-Bound Inference: Why the RTX 5070 Laptop Deal Exposes the KV-Cache Bottleneck</h1>
+<p class="meta-line">DEV Community（Sharath） · 2026-12-06 · 技术博客</p>
+<img class="hero" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq3iadvoz2crse9d37sob.png" alt="" referrerpolicy="no-referrer">
+<p>以 RTX 5070 笔记本为例论证 LLM 解码受内存带宽而非 FLOPs 约束：KV cache 随上下文线性增长，FP8 KV 量化可显著提速</p>
+<blockquote><p>Memory-Bound Inference: Why the RTX 5070 Laptop Deal Exposes the KV-Cache Bottleneck</p><p>Table of Contents</p><p>- Executive Summary</p><p>- Methodology &amp; Architectural Formulation</p><p>- Implementation &amp; Quantitative Simulation</p><p>- Empirical Benchmark &amp; Comparative Evaluation</p><p>- ShVaSa Intuition &amp; Continuation Twist</p><p>- Grounding &amp; Source Attribution</p><p>Executive Summary</p><p>The aggressive price compression on the HP HyperX Omen 15, featuring an RTX 5070, 16-core Ryzen 9 8940HX, and a 180 Hz 2.5K panel, masks a fundamental systems reality: modern large language models do not scale with raw FLOPs. They scale with memory bandwidth. Token generation latency is strictly bound by the physical limits of the memory bus, not the compute array. As context windows expand, the Key-Value cache grows linearly, saturating HBM2 and LPDDR4 channels long before the GPU reaches peak utilization. Unhardened inference pipelines collapse under this pressure, triggering catastrophic cache eviction and non-deterministic entropy drift. We demonstrate that bypassing brute-force compute scaling in favor of memory-aware quantization and linear attention kernels yields deterministic throughput gains. The laptop market is not delivering cheaper AI; it is delivering constrained edge nodes that expose the bandwidth wall.</p><p>Methodology &amp; Architectural Formulation</p><p>Inference throughput $T$ is governed by the memory bandwidth bound rather than the compute bound. The theoretical maximum token generation rate $\tau_{max}$ is derived from the available memory bandwidth $B$ divided by the per-token memory footprint $M_{token}$:</p><p>$$</p><p>\tau_{max} = \frac{B}{M_{token}}</p><p>$$</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://dev.to/sharathjapa/memory-bound-inference-why-the-rtx-5070-laptop-deal-exposes-the-kv-cache-bottleneck-1m9">阅读原文 ↗</a></p>
+</body>
+</html>

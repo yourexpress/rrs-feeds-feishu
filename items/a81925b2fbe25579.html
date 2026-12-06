@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen 4 35B-A3B GGUF Quantization Spectrum (Q1 to Q8): Weight Footprints, Active Bytes/Token &amp; Roofline Math</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Qwen 4 35B-A3B GGUF Quantization Spectrum (Q1 to Q8): Weight Footprints, Active Bytes/Token &amp; Roofline Math</h1>
+<p class="meta-line">DEV Community（Karan Yadav） · 2026-12-06 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7xsg7bkhlrtkzw8rq5xp.png" alt="" referrerpolicy="no-referrer">
+<p><strong>核心话题</strong> Qwen4-35B-A3B（35B MoE 主干、256 路由专家、8+1 激活、约 3B 激活参数 + 20.5B Engram 查表）的 Q1–Q8 GGUF 量化谱系工程分析。</p>
+<p><strong>要点</strong> batch-1 自回归解码受 DRAM 内存带宽约束而非峰值算力；量化选型 = 用"每 token 活跃读取字节"算 roofline 上限；Engram 查表路由到主机 DDR5 或 APFS mmap，GPU 显存只放量化 MoE 核。</p>
+<p><strong>关键数字</strong> roofline 示例：M4 Pro（273 GB/s）+ UD-IQ3_S（2.45 GB/tok）→ 111.4 tok/s 理论上限；RTX 4090（1008 GB/s）→ 411.4 tok/s；RTX 5090（1792 GB/s）+ Q4_K_M（3.15 GB/tok）→ 568.9 tok/s；UD-IQ4_XS 较 Q4_K_M 省 1.00 GiB 常驻、每 decode token 少读 0.20 GB。</p>
+<p><strong>为什么值得看</strong> 把 GGUF 量化选型从"看显存够不够"升级为"按带宽 roofline 计算"，端侧与本地部署的实用工程参考。</p>
+<p><a href="https://dev.to/karanyadav97/qwen-4-35b-a3b-gguf-quantization-spectrum-q1-to-q8-weight-footprints-active-bytestoken-roofline-math-4k2j">阅读原文</a></p>
+<p><a class="origin" href="https://dev.to/karanyadav97/qwen-4-35b-a3b-gguf-quantization-spectrum-q1-to-q8-weight-footprints-active-bytestoken--2c64">阅读原文 ↗</a></p>
+</body>
+</html>

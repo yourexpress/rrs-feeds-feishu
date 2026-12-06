@@ -22,9 +22,11 @@
 <h1>Rethinking Routing Exploration in Modern Mixture-of-Experts</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Mixture-of-experts (MoE) models have become an important approach for scaling model parameters.</p>
-<blockquote><p>Mixture-of-experts (MoE) models have become an important approach for scaling model parameters. Modern MoE architectures increasingly combine two design choices: fine-grained expert segmentation and shared experts. The former increases expressiveness by enabling more expert combinations at a fixed activation ratio, and the latter introduces experts that are active for every token. We identify an exploration dilemma between these designs: shared experts can make routing less exploratory by reducing the variability of token representations. This conflicts with the greater need for exploration induced by fine-grained expert segmentation due to the combinatorially enlarged routing space. Consequently, the additional expressiveness offered by fine-grained segmentation may not be fully realized in practice. MirrorMoE is proposed to reconcile this exploration dilemma by shrinking the exploration space through token-adaptive suppression of unnecessary experts. MirrorMoE consistently improves performance across model scales.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 现代 MoE 结合细粒度专家分割与共享专家：前者扩大路由空间、需要更多探索，后者却因降低 token 表征多样性而抑制路由探索，形成探索困境。</p>
+<p><strong>方法</strong> MirrorMoE 通过 token 自适应地抑制不必要的专家，收缩探索空间以化解该困境。</p>
+<p><strong>关键数字</strong> 跨模型规模一致提升性能（摘要未给出具体数值）。</p>
+<p><strong>为什么值得看</strong> 点出共享专家架构的隐藏代价，为 MoE 路由设计提供新的改进维度。</p>
+<p><a href="https://arxiv.org/abs/2610.22353">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22353">阅读原文 ↗</a></p>
 </body>
 </html>

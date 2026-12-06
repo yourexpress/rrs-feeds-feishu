@@ -22,9 +22,11 @@
 <h1>Screen Before You Add: Reducing Candidate Inference in Model Ensembles</h1>
 <p class="meta-line">arXiv cs.LG · 2026-10-15 · 论文PDF</p>
 
-<p>模型集成中减少候选推理的screen-before-add</p>
-<blockquote><p>As new models become available, existing ensembles must be updated to be competitive, making them intrinsically dynamic. Deciding whether to add a candidate model can require inference on an entire annotated dataset. Such a screening becomes prohibitive for models with costly inference especially when they ultimately add no value. Even under simple convex aggregation, relying on benchmark scores can be misleading as strong standalone performance does not guarantee ensemble improvement, and fitted ensemble weights can hurt test performance. In this work, we study candidate screening and show how early rejection can be achieved safely, exploiting residual geometry for stratification and rejecting the candidate when the best possible remaining predictions cannot achieve the necessary improvement. The key result that justifies this approach is that, under convex aggregation and squared or Brier loss, the population optimum improves if and only if a candidate induces a prediction change positively aligned with the residuals of the population-optimal existing ensemble. An optimistic quadratic program (QP) provides certified early rejection, while posterior-scenario sampling offers an alt…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 模型集成更新时，决定是否加入候选模型需要对整个标注数据集做推理，对昂贵模型代价高昂。</p>
+<p><strong>方法</strong> 基于残差几何分层，利用"凸聚合下最优集成改善当且仅当候选预测变化与残差正对齐"的判定条件；乐观二次规划（QP）给出认证的早期拒绝，另提供后验场景采样启发式。</p>
+<p><strong>关键数字</strong> 两个 LLM panel 上，分层筛查+认证 QP 拒绝节省 21–23% 候选调用且保持 100% 筛查准确率；后验场景采样把调用节省提升至约 37%，筛查准确率损失不到 1 个百分点。</p>
+<p><strong>为什么值得看</strong> 把集成扩容决策从"全量推理"降为"可认证的少量调用"，对推理昂贵的模型尤其有价值。</p>
+<p><a href="https://arxiv.org/abs/2611.18647">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2611.18647">阅读原文 ↗</a></p>
 </body>
 </html>

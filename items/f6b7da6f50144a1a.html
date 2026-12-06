@@ -22,9 +22,11 @@
 <h1>Scaling Cheap Synthetic Pretraining Improves Indoor Radio-Map Prediction</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Real measurements are too limited to train an accurate indoor pathloss predictor that works across a wide range of buildings.</p>
-<blockquote><p>Real measurements are too limited to train an accurate indoor pathloss predictor that works across a wide range of buildings. Large-scale synthetic pretraining offers a way forward, but real building layouts are also scarce, and accurate ray-tracing simulators are slow, expensive, and often proprietary. We address both problems by introducing a generator that automatically creates diverse indoor layouts and a fast, open-source approximate ray tracer that computes radio maps for them. Using this pipeline, we generate 128M synthetic samples, pretrain ResNet-101 and Swin-T encoder-decoders, and fine-tune them on high-quality benchmark data. Despite simulator mismatch, our ResNet-101 model reduces error by 15% on average relative to the best known methods across five indoor radio-map prediction tasks and improves transfer on a small real-measurement dataset. Both architectures show predictable data-scaling trends: power laws fitted on 2M-16M samples predict the mean normalized downstream RMSE at 32M-128M with 3.33% mean absolute percentage error for ResNet-101 and 7.10% for Swin-T. These results show that pretraining on large amounts of cheap simulated data can improve indoor radio-map…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 真实测量数据有限，难以训练跨建筑泛化的室内路损预测器；真实布局稀缺，精确光线追踪模拟器慢、贵且常闭源。</p>
+<p><strong>方法</strong> 自动生成多样化室内布局的生成器 + 快速开源近似光线追踪器，产出大规模合成样本做预训练，再在高质量基准上微调。</p>
+<p><strong>关键数字</strong> 生成 1.28 亿合成样本；ResNet-101 在五个室内无线地图任务上平均误差较最佳已知方法降低 15%；2M–16M 样本拟合的幂律可预测 32M–128M 下游 RMSE（平均绝对百分比误差：ResNet-101 3.33%、Swin-T 7.10%）。</p>
+<p><strong>为什么值得看</strong> 廉价合成数据规模化预训练的收益可预测，数据缩放规律清晰，缓解真实数据稀缺。</p>
+<p><a href="https://arxiv.org/abs/2610.19015">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19015">阅读原文 ↗</a></p>
 </body>
 </html>

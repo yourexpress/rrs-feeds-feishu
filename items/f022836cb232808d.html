@@ -22,9 +22,11 @@
 <h1>SPARS: A Stability-Plasticity-Aware Region Selection Framework for Continual Learning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Continual learning aims to acquire new knowledge while retaining previously learned knowledge.</p>
-<blockquote><p>Continual learning aims to acquire new knowledge while retaining previously learned knowledge. However, updating shared parameters when learning new tasks often overwrites existing knowledge, causing catastrophic forgetting. Memory replay methods mitigate catastrophic forgetting but rely on previous samples, raising privacy, memory, and scalability concerns. On the other hand, parameter isolation-based methods preserve learned knowledge but may limit knowledge transfer, whereas regularization promotes adaptability but remains susceptible to interference between old and new tasks. To maintain the stability-plasticity trade-off, this paper proposes Stability-Plasticity-Aware Region Selection (SPARS), a replay-free hybrid framework combining global parameter isolation with localized parameter regularization. SPARS estimates parameter importance using either the Fisher Information Matrix (FIM) or a novel Confidence Score (CS) estimator that leverages logit sensitivity and achieves comparable performance to FIM without requiring labelled data. Based on parameter importance, SPARS partitions parameters into three importance-aware regions namely, winning, neighboring, and non-important pa…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 持续学习中回放方法有隐私与内存问题、参数隔离限制迁移、正则化易受新旧任务干扰——如何无回放地维持稳定性-可塑性权衡。</p>
+<p><strong>方法</strong> SPARS 混合全局参数隔离与局部正则化：用 FIM 或免标注的 Confidence Score（CS）估计参数重要性，将参数分为 winning、neighboring、non-important 三区，分别冻结、软正则、自由学习；类增量场景用 QDA 缓解分类器偏差。</p>
+<p><strong>关键数字</strong> TinyImageNet 类增量学习相对基线提升 6%，同时为未来任务保留超 60% 参数。</p>
+<p><strong>为什么值得看</strong> 无回放持续学习的实用新框架，CS 估计器在无标注数据时达到与 FIM 相近的效果。</p>
+<p><a href="https://arxiv.org/abs/2610.19876">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19876">阅读原文 ↗</a></p>
 </body>
 </html>

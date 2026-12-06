@@ -22,9 +22,11 @@
 <h1>Sparse Autoencoders Can Induce Local Geometry for Mitigating Catastrophic Forgetting</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Catastrophic forgetting remains a challenge in supervised continual learning, as adapting to new tasks causes representation drift and loss of previously learned information.</p>
-<blockquote><p>Catastrophic forgetting remains a challenge in supervised continual learning, as adapting to new tasks causes representation drift and loss of previously learned information. This raises the question of which representational changes should be constrained while preserving plasticity. We therefore introduce Sparse Autoencoder Geometric Anchoring (SAGA), which converts a Sparse Autoencoder (SAE) trained at each task boundary into local, low-rank constraints on representation drift. Replay examples specify where the constraints apply, while leading right singular directions of the encoder Jacobian specify which changes are penalized. The resulting geometry is input dependent and can be retained without keeping the SAE for subsequent tasks' training. We establish its local relation to latent code matching, define its spectral truncation error, and derive a conditional bound on frozen-readout drift. With replay and snapshot history, the method achieves the highest mean Class-IL accuracy and lowest mean forgetting among the evaluated ER, DER++, ER-ACE, and SGD baselines on three pretrained ViT-B/16 benchmarks, with accuracy gains of 12.15, 4.79, and 3.22 percentage points over the strong…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 持续学习中灾难性遗忘——应约束哪些表征变化，才能在保持可塑性的同时防止遗忘。</p>
+<p><strong>方法</strong> SAGA 把每个任务边界训练的稀疏自编码器（SAE）转化为局部低秩约束：回放样本指定约束位置，编码器 Jacobian 的主右奇异方向指定惩罚方向；SAE 本身在后续任务中无需保留。</p>
+<p><strong>关键数字</strong> 带回放与快照历史时，在三个预训练 ViT-B/16 基准上取得最高平均类增量准确率与最低平均遗忘，相对最强常规基线在 CIFAR-100、CUB-200、ImageNet-R 上准确率分别提升 12.15、4.79、3.22 个百分点。</p>
+<p><strong>为什么值得看</strong> 用 SAE 诱导的输入依赖局部低秩几何约束持续学习，稳定-可塑权衡的新视角。</p>
+<p><a href="https://arxiv.org/abs/2610.22439">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22439">阅读原文 ↗</a></p>
 </body>
 </html>

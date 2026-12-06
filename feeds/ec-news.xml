@@ -5,8 +5,62 @@
     <link>https://github.com/yourexpress/rrs-feeds-feishu</link>
     <description>模型压缩 / ML 编译 / HPC / 边缘计算 / 低功耗计算方向最新技术博客与官方公告（网页类内容）。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Sat, 05 Dec 2026 23:27:28 +0800</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 10:52:48 +0800</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yourexpress/rrs-feeds-feishu/main/feeds/ec-news.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Qwen 4 35B-A3B GGUF Quantization Spectrum (Q1 to Q8): Weight Footprints, Active Bytes/Token &amp; Roofline Math</title>
+      <link>https://yourexpress.github.io/rrs-feeds-feishu/items/a81925b2fbe25579.html</link>
+      <guid isPermaLink="true">https://dev.to/karanyadav97/qwen-4-35b-a3b-gguf-quantization-spectrum-q1-to-q8-weight-footprints-active-bytestoken--2c64</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0800</pubDate>
+    <category>技术博客</category>
+    <category>每日精选</category>
+      <description>&lt;p&gt;&lt;strong&gt;发表方&lt;/strong&gt;：DEV Community（Karan Yadav）　&lt;strong&gt;发布&lt;/strong&gt;：2026-12-06　&lt;strong&gt;分类&lt;/strong&gt;：技术博客 / 每日精选&lt;/p&gt;&lt;p&gt;&lt;img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7xsg7bkhlrtkzw8rq5xp.png" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;核心话题&lt;/strong&gt; Qwen4-35B-A3B（35B MoE 主干、256 路由专家、8+1 激活、约 3B 激活参数 + 20.5B Engram 查表）的 Q1–Q8 GGUF 量化谱系工程分析。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;要点&lt;/strong&gt; batch-1 自回归解码受 DRAM 内存带宽约束而非峰值算力；量化选型 = 用"每 token 活跃读取字节"算 roofline 上限；Engram 查表路由到主机 DDR5 或 APFS mmap，GPU 显存只放量化 MoE 核。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关键数字&lt;/strong&gt; roofline 示例：M4 Pro（273 GB/s）+ UD-IQ3_S（2.45 GB/tok）→ 111.4 tok/s 理论上限；RTX 4090（1008 GB/s）→ 411.4 tok/s；RTX 5090（1792 GB/s）+ Q4_K_M（3.15 GB/tok）→ 568.9 tok/s；UD-IQ4_XS 较 Q4_K_M 省 1.00 GiB 常驻、每 decode token 少读 0.20 GB。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;为什么值得看&lt;/strong&gt; 把 GGUF 量化选型从"看显存够不够"升级为"按带宽 roofline 计算"，端侧与本地部署的实用工程参考。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://dev.to/karanyadav97/qwen-4-35b-a3b-gguf-quantization-spectrum-q1-to-q8-weight-footprints-active-bytestoken-roofline-math-4k2j"&gt;阅读原文&lt;/a&gt;&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p><strong>发表方</strong>：DEV Community（Karan Yadav）　<strong>发布</strong>：2026-12-06　<strong>分类</strong>：技术博客 / 每日精选</p><p><img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7xsg7bkhlrtkzw8rq5xp.png" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"></p><p><strong>核心话题</strong> Qwen4-35B-A3B（35B MoE 主干、256 路由专家、8+1 激活、约 3B 激活参数 + 20.5B Engram 查表）的 Q1–Q8 GGUF 量化谱系工程分析。</p>
+<p><strong>要点</strong> batch-1 自回归解码受 DRAM 内存带宽约束而非峰值算力；量化选型 = 用"每 token 活跃读取字节"算 roofline 上限；Engram 查表路由到主机 DDR5 或 APFS mmap，GPU 显存只放量化 MoE 核。</p>
+<p><strong>关键数字</strong> roofline 示例：M4 Pro（273 GB/s）+ UD-IQ3_S（2.45 GB/tok）→ 111.4 tok/s 理论上限；RTX 4090（1008 GB/s）→ 411.4 tok/s；RTX 5090（1792 GB/s）+ Q4_K_M（3.15 GB/tok）→ 568.9 tok/s；UD-IQ4_XS 较 Q4_K_M 省 1.00 GiB 常驻、每 decode token 少读 0.20 GB。</p>
+<p><strong>为什么值得看</strong> 把 GGUF 量化选型从"看显存够不够"升级为"按带宽 roofline 计算"，端侧与本地部署的实用工程参考。</p>
+<p><a href="https://dev.to/karanyadav97/qwen-4-35b-a3b-gguf-quantization-spectrum-q1-to-q8-weight-footprints-active-bytestoken-roofline-math-4k2j">阅读原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>MiniCPM5-15B-A2.5B: A 15B Agent Model That Runs on a Phone</title>
+      <link>https://yourexpress.github.io/rrs-feeds-feishu/items/a6b235dfa6a2f5d1.html</link>
+      <guid isPermaLink="true">https://dev.to/ibrahim_moustafa_0b93eaa8/minicpm5-15b-a25b-a-15b-agent-model-that-runs-on-a-phone-51mm</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0800</pubDate>
+    <category>技术博客</category>
+    <category>每日精选</category>
+      <description>&lt;p&gt;&lt;strong&gt;发表方&lt;/strong&gt;：DEV Community（Ibrahim Moustafa）　&lt;strong&gt;发布&lt;/strong&gt;：2026-12-06　&lt;strong&gt;分类&lt;/strong&gt;：技术博客 / 每日精选&lt;/p&gt;&lt;p&gt;&lt;img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fai-gs.net%2Fimages%2Fblog%2Fminicpm5-15b-a2-5b-on-device-agents-feature.jpg" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;核心话题&lt;/strong&gt; OpenBMB 发布 MiniCPM5-15B-A2.5B——15B 总参数、约 2.5B 激活的稀疏 MoE 端侧 agent 模型，可在手机上完整运行 agent 循环且数据不出端。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;要点&lt;/strong&gt; 160 个路由专家×28 层、hidden 2048、130560 词表、GQA（32 query/2 KV 头）、512K 上下文；支持思考模式；Apache 2.0；提供 BF16/GGUF/GPTQ/MLX/LiteRT 多格式，vLLM、llama.cpp、Ollama 等均可加载；官方标注语言为中英。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关键数字&lt;/strong&gt; OpenBMB 报告 iPhone 18 Pro Max 上无内存限制约 52 tok/s、约 3GB 内存约 30 tok/s。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;为什么值得看&lt;/strong&gt; 端侧 agent 模型把"手机本地跑智能体"变成可规划的现实，数据隐私与成本结构完全不同。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://dev.to/ibrahim_moustafa_0b93eaa8/minicpm5-15b-a25b-a-15b-agent-model-that-runs-on-a-phone-51bl"&gt;阅读原文&lt;/a&gt;&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p><strong>发表方</strong>：DEV Community（Ibrahim Moustafa）　<strong>发布</strong>：2026-12-06　<strong>分类</strong>：技术博客 / 每日精选</p><p><img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fai-gs.net%2Fimages%2Fblog%2Fminicpm5-15b-a2-5b-on-device-agents-feature.jpg" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"></p><p><strong>核心话题</strong> OpenBMB 发布 MiniCPM5-15B-A2.5B——15B 总参数、约 2.5B 激活的稀疏 MoE 端侧 agent 模型，可在手机上完整运行 agent 循环且数据不出端。</p>
+<p><strong>要点</strong> 160 个路由专家×28 层、hidden 2048、130560 词表、GQA（32 query/2 KV 头）、512K 上下文；支持思考模式；Apache 2.0；提供 BF16/GGUF/GPTQ/MLX/LiteRT 多格式，vLLM、llama.cpp、Ollama 等均可加载；官方标注语言为中英。</p>
+<p><strong>关键数字</strong> OpenBMB 报告 iPhone 18 Pro Max 上无内存限制约 52 tok/s、约 3GB 内存约 30 tok/s。</p>
+<p><strong>为什么值得看</strong> 端侧 agent 模型把"手机本地跑智能体"变成可规划的现实，数据隐私与成本结构完全不同。</p>
+<p><a href="https://dev.to/ibrahim_moustafa_0b93eaa8/minicpm5-15b-a25b-a-15b-agent-model-that-runs-on-a-phone-51bl">阅读原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Memory-Bound Inference: Why the RTX 5070 Laptop Deal Exposes the KV-Cache Bottleneck</title>
+      <link>https://yourexpress.github.io/rrs-feeds-feishu/items/8c8344afd0efbfe7.html</link>
+      <guid isPermaLink="true">https://dev.to/sharathjapa/memory-bound-inference-why-the-rtx-5070-laptop-deal-exposes-the-kv-cache-bottleneck-1m9</guid>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0800</pubDate>
+    <category>技术博客</category>
+      <description>&lt;p&gt;&lt;strong&gt;发表方&lt;/strong&gt;：DEV Community（Sharath）　&lt;strong&gt;发布&lt;/strong&gt;：2026-12-06　&lt;strong&gt;分类&lt;/strong&gt;：技术博客&lt;/p&gt;&lt;p&gt;&lt;img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq3iadvoz2crse9d37sob.png" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"&gt;&lt;/p&gt;&lt;p style="font-size:1.05em"&gt;以 RTX 5070 笔记本为例论证 LLM 解码受内存带宽而非 FLOPs 约束：KV cache 随上下文线性增长，FP8 KV 量化可显著提速&lt;/p&gt;&lt;blockquote&gt;&lt;p&gt;Memory-Bound Inference: Why the RTX 5070 Laptop Deal Exposes the KV-Cache Bottleneck&lt;/p&gt;&lt;p&gt;Table of Contents&lt;/p&gt;&lt;p&gt;- Executive Summary&lt;/p&gt;&lt;p&gt;- Methodology &amp;amp; Architectural Formulation&lt;/p&gt;&lt;p&gt;- Implementation &amp;amp; Quantitative Simulation&lt;/p&gt;&lt;p&gt;- Empirical Benchmark &amp;amp; Comparative Evaluation&lt;/p&gt;&lt;p&gt;- ShVaSa Intuition &amp;amp; Continuation Twist&lt;/p&gt;&lt;p&gt;- Grounding &amp;amp; Source Attribution&lt;/p&gt;&lt;p&gt;Executive Summary&lt;/p&gt;&lt;p&gt;…&lt;/p&gt;&lt;/blockquote&gt;&lt;p style="color:#6b7280;font-size:0.9em"&gt;以上为原文正文节选（机器抓取），中文省流版整理中。&lt;/p&gt;&lt;p style="margin-top:14px"&gt;&lt;a href="https://dev.to/sharathjapa/memory-bound-inference-why-the-rtx-5070-laptop-deal-exposes-the-kv-cache-bottleneck-1m9"&gt;阅读原文 ↗&lt;/a&gt;&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p><strong>发表方</strong>：DEV Community（Sharath）　<strong>发布</strong>：2026-12-06　<strong>分类</strong>：技术博客</p><p><img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fq3iadvoz2crse9d37sob.png" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"></p><p style="font-size:1.05em">以 RTX 5070 笔记本为例论证 LLM 解码受内存带宽而非 FLOPs 约束：KV cache 随上下文线性增长，FP8 KV 量化可显著提速</p><blockquote><p>Memory-Bound Inference: Why the RTX 5070 Laptop Deal Exposes the KV-Cache Bottleneck</p><p>Table of Contents</p><p>- Executive Summary</p><p>- Methodology &amp; Architectural Formulation</p><p>- Implementation &amp; Quantitative Simulation</p><p>- Empirical Benchmark &amp; Comparative Evaluation</p><p>- ShVaSa Intuition &amp; Continuation Twist</p><p>- Grounding &amp; Source Attribution</p><p>Executive Summary</p><p>…</p></blockquote><p style="color:#6b7280;font-size:0.9em">以上为原文正文节选（机器抓取），中文省流版整理中。</p><p style="margin-top:14px"><a href="https://dev.to/sharathjapa/memory-bound-inference-why-the-rtx-5070-laptop-deal-exposes-the-kv-cache-bottleneck-1m9">阅读原文 ↗</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Run Open-Weight LLMs on a $7 VPS</title>
+      <link>https://yourexpress.github.io/rrs-feeds-feishu/items/c35e0b211820a00c.html</link>
+      <guid isPermaLink="true">待核实（原文链接多轮搜索未复现）</guid>
+      <pubDate>Sat, 05 Dec 2026 12:00:00 +0800</pubDate>
+    <category>技术博客</category>
+      <description>&lt;p&gt;&lt;strong&gt;发表方&lt;/strong&gt;：DEV Community　&lt;strong&gt;发布&lt;/strong&gt;：2026-12-05　&lt;strong&gt;分类&lt;/strong&gt;：技术博客&lt;/p&gt;&lt;p style="font-size:1.05em"&gt;低至 7 美元的 VPS 上运行开源权重 LLM 的部署教程（链接未能核实，未下载）&lt;/p&gt;&lt;p style="color:#6b7280;font-size:0.9em"&gt;本条为技术博客，订阅源内提供主题摘要；完整内容请点击下方链接阅读原文。&lt;/p&gt;&lt;p style="margin-top:14px"&gt;&lt;a href="待核实（原文链接多轮搜索未复现）"&gt;阅读原文 ↗&lt;/a&gt;&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p><strong>发表方</strong>：DEV Community　<strong>发布</strong>：2026-12-05　<strong>分类</strong>：技术博客</p><p style="font-size:1.05em">低至 7 美元的 VPS 上运行开源权重 LLM 的部署教程（链接未能核实，未下载）</p><p style="color:#6b7280;font-size:0.9em">本条为技术博客，订阅源内提供主题摘要；完整内容请点击下方链接阅读原文。</p><p style="margin-top:14px"><a href="待核实（原文链接多轮搜索未复现）">阅读原文 ↗</a></p>]]></content:encoded>
+    </item>
     <item>
       <title>Running Inkling-2-Mini with 500k context on a 16 GB GPU</title>
       <link>https://yourexpress.github.io/rrs-feeds-feishu/items/f5577c9232fed788.html</link>
@@ -44,6 +98,24 @@
 <p><a href="https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b">阅读原文</a></p>]]></content:encoded>
     </item>
     <item>
+      <title>Optimizing beyond the compiler with kernel-checked equivalence proofs</title>
+      <link>https://yourexpress.github.io/rrs-feeds-feishu/items/f644069c7686085f.html</link>
+      <guid isPermaLink="true">https://tacitresearch.com/blog/proved-faster-machine-code/</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0800</pubDate>
+    <category>技术博客</category>
+    <category>每日精选</category>
+      <description>&lt;p&gt;&lt;strong&gt;发表方&lt;/strong&gt;：Tacit Research　&lt;strong&gt;发布&lt;/strong&gt;：2026-12-04　&lt;strong&gt;分类&lt;/strong&gt;：技术博客 / 每日精选&lt;/p&gt;&lt;p&gt;&lt;strong&gt;核心话题&lt;/strong&gt; 用 Agent 重写已编译程序的热函数，并用 Lean 形式化证明重写后的二进制与原函数等价，把"AI 优化代码"从启发式变成可信任步骤。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;要点&lt;/strong&gt; profiling 定位热函数 → Agent 改写机器码 → 自动验收：Lean 内核核对等价证明、确认补丁字节、检查返回地址签名/分支落点/栈溢出保护，密码代码额外证明常数时间；等价声明覆盖输入输出、内存状态与系统调用。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关键数字&lt;/strong&gt; unzip、ICU、libsignal 三个程序整程序平均提速 1.33×（ICU 编码器端到端 1.28×）；AWS s2n-bignum 的 10 个手写域运算例程全部快于其参考版本，其中 5 个在 AWS 已优化的 _alt 版本上再提速 1.05–1.06× 且证明常数时间。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;为什么值得看&lt;/strong&gt; 把形式化验证接入 AI 代码优化闭环，填补"agent 优化不可信"的关键缺口。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://tacitresearch.com/blog/proved-faster-machine-code/"&gt;阅读原文&lt;/a&gt;&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p><strong>发表方</strong>：Tacit Research　<strong>发布</strong>：2026-12-04　<strong>分类</strong>：技术博客 / 每日精选</p><p><strong>核心话题</strong> 用 Agent 重写已编译程序的热函数，并用 Lean 形式化证明重写后的二进制与原函数等价，把"AI 优化代码"从启发式变成可信任步骤。</p>
+<p><strong>要点</strong> profiling 定位热函数 → Agent 改写机器码 → 自动验收：Lean 内核核对等价证明、确认补丁字节、检查返回地址签名/分支落点/栈溢出保护，密码代码额外证明常数时间；等价声明覆盖输入输出、内存状态与系统调用。</p>
+<p><strong>关键数字</strong> unzip、ICU、libsignal 三个程序整程序平均提速 1.33×（ICU 编码器端到端 1.28×）；AWS s2n-bignum 的 10 个手写域运算例程全部快于其参考版本，其中 5 个在 AWS 已优化的 _alt 版本上再提速 1.05–1.06× 且证明常数时间。</p>
+<p><strong>为什么值得看</strong> 把形式化验证接入 AI 代码优化闭环，填补"agent 优化不可信"的关键缺口。</p>
+<p><a href="https://tacitresearch.com/blog/proved-faster-machine-code/">阅读原文</a></p>]]></content:encoded>
+    </item>
+    <item>
       <title>How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</title>
       <link>https://yourexpress.github.io/rrs-feeds-feishu/items/a7a57e128edf6834.html</link>
       <guid isPermaLink="true">https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/</guid>
@@ -60,6 +132,24 @@
 <p><strong>关键数字</strong> 调优后最多达默认开源引擎 2 倍输出 token 吞吐/GPU；Gemma 4 26B A4B 在单张 H200 上 2 倍（并发 8，ITL 14.5ms、TTFT 1.2s，基线 vLLM 配方 258 tok/s/GPU）；Llama-3.1-8B-Instruct 在 GB300 NVL72 上 1.96 倍。</p>
 <p><strong>为什么值得看</strong> NVIDIA 官方发布的推理调优方法与基准方法学，做部署优化的人可直接参考其调参思路与验收门槛。</p>
 <p><a href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/">阅读原文</a></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>EwokOS Is Setting CUDA Free</title>
+      <link>https://yourexpress.github.io/rrs-feeds-feishu/items/9ce4f88238ee646d.html</link>
+      <guid isPermaLink="true">https://dev.to/yorkie/ewokos-is-setting-cuda-free-k2l</guid>
+      <pubDate>Fri, 04 Dec 2026 12:00:00 +0800</pubDate>
+    <category>技术博客</category>
+    <category>每日精选</category>
+      <description>&lt;p&gt;&lt;strong&gt;发表方&lt;/strong&gt;：DEV Community（yorkie）　&lt;strong&gt;发布&lt;/strong&gt;：2026-12-04　&lt;strong&gt;分类&lt;/strong&gt;：技术博客 / 每日精选&lt;/p&gt;&lt;p&gt;&lt;img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcoog6fq472m6koih5itr.png" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;核心话题&lt;/strong&gt; 独立开发的微内核操作系统 EwokOS 开源三套 GPU 驱动与 CUDA 兼容计算框架 KUDA：同一份 CUDA 风格源码与 GGUF 模型可跨 NVIDIA GA10B 与 Qualcomm Adreno 690 运行。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;要点&lt;/strong&gt; 微内核架构把 GPU 驱动与计算服务放用户态、故障可隔离；统一内存让 CPU/GPU 共享单份权重；对比基线为同板双启动的 llama.cpp（CUDA 后端）与 TensorRT Edge-LLM。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;关键数字&lt;/strong&gt; 8 年开发、近 8000 次提交、约 60 万行自研代码；常驻内存约 330MB（Linux 配置约 1.5GB）；4-bit 解码吞吐为 llama.cpp 的 1.46–1.53×、TensorRT Edge-LLM 的 1.10–1.48×；4.6GB 的 Gemma4-E4B 在 Linux/llama.cpp 下加载失败，EwokOS 上跑出 21.95 tok/s（prose），Adreno 690 上 14.29 tok/s。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;为什么值得看&lt;/strong&gt; 边缘 AI 摆脱 NVIDIA 生态锁定的独立开源路径，性能不落后于商业闭源推理栈。&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://dev.to/yorkie/ewokos-is-setting-cuda-free-k2l"&gt;阅读原文&lt;/a&gt;&lt;/p&gt;</description>
+      <content:encoded><![CDATA[<p><strong>发表方</strong>：DEV Community（yorkie）　<strong>发布</strong>：2026-12-04　<strong>分类</strong>：技术博客 / 每日精选</p><p><img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcoog6fq472m6koih5itr.png" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"></p><p><strong>核心话题</strong> 独立开发的微内核操作系统 EwokOS 开源三套 GPU 驱动与 CUDA 兼容计算框架 KUDA：同一份 CUDA 风格源码与 GGUF 模型可跨 NVIDIA GA10B 与 Qualcomm Adreno 690 运行。</p>
+<p><strong>要点</strong> 微内核架构把 GPU 驱动与计算服务放用户态、故障可隔离；统一内存让 CPU/GPU 共享单份权重；对比基线为同板双启动的 llama.cpp（CUDA 后端）与 TensorRT Edge-LLM。</p>
+<p><strong>关键数字</strong> 8 年开发、近 8000 次提交、约 60 万行自研代码；常驻内存约 330MB（Linux 配置约 1.5GB）；4-bit 解码吞吐为 llama.cpp 的 1.46–1.53×、TensorRT Edge-LLM 的 1.10–1.48×；4.6GB 的 Gemma4-E4B 在 Linux/llama.cpp 下加载失败，EwokOS 上跑出 21.95 tok/s（prose），Adreno 690 上 14.29 tok/s。</p>
+<p><strong>为什么值得看</strong> 边缘 AI 摆脱 NVIDIA 生态锁定的独立开源路径，性能不落后于商业闭源推理栈。</p>
+<p><a href="https://dev.to/yorkie/ewokos-is-setting-cuda-free-k2l">阅读原文</a></p>]]></content:encoded>
     </item>
     <item>
       <title>LLM Inference Digest: KV cache keeps shrinking — and a trillion-param MoE gets same-day serving recipes</title>

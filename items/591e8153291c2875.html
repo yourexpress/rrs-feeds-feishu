@@ -22,9 +22,11 @@
 <h1>SALTO: Solver-Anchored Lifted Transfer Operators for Nonlinear Event Inference</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Learned dynamical models can accurately predict trajectories while producing unreliable sensitivities when differentiated or transposed, limiting their use in inverse problems and scientific decision-making.</p>
-<blockquote><p>Learned dynamical models can accurately predict trajectories while producing unreliable sensitivities when differentiated or transposed, limiting their use in inverse problems and scientific decision-making. Classical adjoints provide exact local derivatives, but a single adjoint cannot represent the nonlinear response of a system to a family of finite-amplitude perturbations. We introduce SALTO (Solver-Anchored Lifted Transfer Operators), a Koopman-based framework for inferring finite-amplitude sources. In the lifted space, the nonlinear dynamics are approximated by a linear propagator, and its transpose carries each sensor backward in a single solve. The result is a reusable lifted adjoint that predicts the measurement produced by any candidate localized event with one encoder pass and an inner product. To give the model the simulator's exact local behavior, SALTO imposes three structural constraints: it anchors the physical-state dynamics to the simulator's linearized propagator, centers the learned observables so that they vanish to second order at the reference state, and uses a block-triangular lifted propagator. These constraints guarantee that the model reduces to the simul…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 学习型动力学模型预测轨迹准，但微分或转置后灵敏度不可靠，难以用于反问题与科学决策；经典伴随只能表示无限小扰动。</p>
+<p><strong>方法</strong> SALTO 基于 Koopman 框架构造"提升伴随"：用线性传播子近似非线性动力学，转置一次即可把所有传感器向后传播；用三个结构约束锚定模拟器的精确局部行为。</p>
+<p><strong>关键数字</strong> 三个非线性 PDE 系统上，有限振幅源的测量预测误差 2–8%，而经典伴随误差 41–165%；联合后验采样成本为直接求解器的 1/20。</p>
+<p><strong>为什么值得看</strong> 把伴随灵敏度分析从无限小扰动推广到有限振幅，是科学计算与机器学习交叉的创新。</p>
+<p><a href="https://arxiv.org/abs/2610.21049">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21049">阅读原文 ↗</a></p>
 </body>
 </html>

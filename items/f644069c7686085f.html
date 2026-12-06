@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optimizing beyond the compiler with kernel-checked equivalence proofs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Optimizing beyond the compiler with kernel-checked equivalence proofs</h1>
+<p class="meta-line">Tacit Research · 2026-12-04 · 技术博客 / 每日精选</p>
+
+<p><strong>核心话题</strong> 用 Agent 重写已编译程序的热函数，并用 Lean 形式化证明重写后的二进制与原函数等价，把"AI 优化代码"从启发式变成可信任步骤。</p>
+<p><strong>要点</strong> profiling 定位热函数 → Agent 改写机器码 → 自动验收：Lean 内核核对等价证明、确认补丁字节、检查返回地址签名/分支落点/栈溢出保护，密码代码额外证明常数时间；等价声明覆盖输入输出、内存状态与系统调用。</p>
+<p><strong>关键数字</strong> unzip、ICU、libsignal 三个程序整程序平均提速 1.33×（ICU 编码器端到端 1.28×）；AWS s2n-bignum 的 10 个手写域运算例程全部快于其参考版本，其中 5 个在 AWS 已优化的 _alt 版本上再提速 1.05–1.06× 且证明常数时间。</p>
+<p><strong>为什么值得看</strong> 把形式化验证接入 AI 代码优化闭环，填补"agent 优化不可信"的关键缺口。</p>
+<p><a href="https://tacitresearch.com/blog/proved-faster-machine-code/">阅读原文</a></p>
+<p><a class="origin" href="https://tacitresearch.com/blog/proved-faster-machine-code/">阅读原文 ↗</a></p>
+</body>
+</html>

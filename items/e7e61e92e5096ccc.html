@@ -22,9 +22,11 @@
 <h1>Rethinking Offline On-Policy Distillation: From Scalar Advantages to Distributional Supervision</h1>
 <p class="meta-line">arXiv cs.LG · 2026-10-15 · 论文PDF</p>
 
-<p>从标量优势到分布监督重思离线on-policy蒸馏</p>
-<blockquote><p>On-policy distillation (OPD) transfers teacher capabilities through token-level feedback on student-generated trajectories, but repeatedly evaluating fresh rollouts with the teacher is computationally expensive. Offline methods such as Lightning OPD reduce this cost by caching recorded tokens' teacher log-probabilities on fixed reference rollouts. By extending the idea to a multi-turn agentic search setup, we find that it consistently underperforms the SFT starting point trained by the same teacher. We empirically observe greater teacher--reference mismatch than in mathematical reasoning and post-training distributional flattening, and theoretically show that scalar advantage supervision on fixed rollouts admits solutions with flattened output distributions under suitable conditions. Motivated by these findings, we propose Distributional On-Policy Distillation (DistOPD), a simple yet effective offline OPD method that retains candidate-token probabilities from both reference and teacher at selected positions and aggregates the remaining parts into a residual token. On agentic search, DistOPD achieves performance comparable to online OPD while improving student--teacher alignment and…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 离线 on-policy 蒸馏（OPD）用固定 rollout 上的缓存教师信号省算力，但在多轮 agentic 搜索中持续不如同一教师训练的 SFT 起点。</p>
+<p><strong>方法</strong> 提出 Distributional On-Policy Distillation（DistOPD）：在选定位置同时保留参考与教师的候选 token 概率，其余部分聚合成 residual token，用分布级监督替代标量优势。</p>
+<p><strong>关键数字</strong> 在 agentic 搜索上性能与在线 OPD 相当，同时改善师生对齐，训练 GPU 时数与 Lightning OPD 相当（摘要未给出具体数值）。</p>
+<p><strong>为什么值得看</strong> 诊断出固定 rollout 标量优势监督导致输出分布扁平化的机制，并给出简单有效的离线蒸馏修复。</p>
+<p><a href="https://arxiv.org/abs/2611.18648">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2611.18648">阅读原文 ↗</a></p>
 </body>
 </html>
