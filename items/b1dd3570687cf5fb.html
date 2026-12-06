@@ -22,9 +22,11 @@
 <h1>TIPS: A Tiny Inference-time Policy for Scaling in Diffusion Language Models</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Masked diffusion language models expose an inference-time choice: which positions become visible after each denoising pass.</p>
-<blockquote><p>Masked diffusion language models expose an inference-time choice: which positions become visible after each denoising pass. Many existing decoding methods use hand-designed rules or require visibility to grow monotonically. We present a $\textbf{T}$iny $\textbf{I}$nference-time $\textbf{P}$olicy for $\textbf{S}$caling ($\textbf{TIPS}$), an approximately $600$K-parameter controller that learns both unmasking and remasking while keeping the underlying language model frozen. TIPS uses visibility-aware confidence features and a shallow transformer to select which tokens should be visible, while a fixed schedule controls the expected visible fraction. We train the controller through supervised warmup followed by reinforcement learning from terminal correctness rewards. On GSM8K and MATH-500 with LLaDA-8B-Instruct, the full-canvas and two-block TIPS variants achieve $58.46\%$ and $57.97\%$ micro-averaged accuracy at a budget of $32$ decoder evaluations, exceeding the strongest baseline in our main comparison by $12.1$ and $11.6$ percentage points, respectively. Both variants are trained at a budget of $32$ evaluations and remain competitive at higher budgets without retraining. These res…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 掩码扩散语言模型推理时需决定每次去噪后哪些位置可见，现有解码多为手工规则或要求可见性单调增长。</p>
+<p><strong>方法</strong> TIPS：约 600K 参数的推理期控制器，用可见性感知置信特征和浅层 transformer 学习去掩码与重掩码，冻结底层语言模型；监督预热后用终态正确性奖励做强化学习。</p>
+<p><strong>关键数字</strong> GSM8K 与 MATH-500 上 LLaDA-8B-Instruct：full-canvas 与 two-block 变体在 32 次解码评估预算下分别达 58.46% 与 57.97% 微平均准确率，比最强基线高 12.1 与 11.6 个百分点。</p>
+<p><strong>为什么值得看</strong> 学习"何时揭示与重审 token"可改进精度-算力权衡，且不更新解码骨干、无需重训即可用于更高预算。</p>
+<p><a href="https://arxiv.org/abs/2610.22099">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22099">阅读原文 ↗</a></p>
 </body>
 </html>

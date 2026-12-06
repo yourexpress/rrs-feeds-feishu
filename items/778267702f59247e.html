@@ -22,9 +22,11 @@
 <h1>Training Language Models to Fail Gracefully</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Reinforcement learning makes language models better at solving tasks, but the same mechanism also rewards guessing.</p>
-<blockquote><p>Reinforcement learning makes language models better at solving tasks, but the same mechanism also rewards guessing. When success is the only way to earn reward, opting for a safe fallback is always worse than a long-shot attempt. When a wrong action can corrupt a database or ship broken code, that incentive can be costly. Therefore, we propose training models to fail gracefully: to preserve successful behavior whenever possible while learning to execute a safe fallback policy when acting would be unreliable. However, naively using policy gradients with intermediate reward for fallback behavior is brittle due to unfavorable optimization dynamics. We address this challenge with GracefulRL, which reshapes the optimization landscape to promote graceful failure. Importantly, this behavior emerges directly from outcome-level reward signals, without annotations specifying when to fall back or additional inference-time machinery such as a verifier. Across a range of tasks and scales, we train models that largely preserve their task-solving capability while selectively falling back when acting would be unreliable. More broadly, our results show that reinforcement learning can not only incen…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 强化学习让模型更会解题，也奖励猜测——当错误动作代价高昂（损坏数据库、发布坏代码）时，盲目尝试比安全回退更受激励。</p>
+<p><strong>方法</strong> GracefulRL：重塑优化景观以促进"优雅失败"——在可能时保留成功行为，在行动不可靠时执行安全回退策略；回退行为直接从结果级奖励涌现，无需回退标注或推理期验证器。</p>
+<p><strong>关键数字</strong> 多任务多规模下，模型大体保留任务解决能力、同时在不可靠时选择性回退（摘要未给具体数值）。</p>
+<p><strong>为什么值得看</strong> 让 RL 不只激励成功、还学会认识自身能力边界并在力不能及时改道。</p>
+<p><a href="https://arxiv.org/abs/2610.20401">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20401">阅读原文 ↗</a></p>
 </body>
 </html>

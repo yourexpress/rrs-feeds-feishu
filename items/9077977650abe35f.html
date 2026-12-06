@@ -22,9 +22,11 @@
 <h1>Waypoint-OPD: Transferring RL-Induced Policy Shifts via Gated On-Policy Distillation</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Policy-shift distillation reuses the difference between a teacher's log probabilities before and after reinforcement learning (RL) as supervision on student-generated trajectories.</p>
-<blockquote><p>Policy-shift distillation reuses the difference between a teacher's log probabilities before and after reinforcement learning (RL) as supervision on student-generated trajectories. However, this endpoint policy shift cannot reveal whether local action preferences evolved consistently during teacher training. The same endpoint shift can result from early and late shifts that reinforce or partially cancel each other. We investigate whether agreement between early and late teacher policy shifts can guide selective transfer. We introduce Waypoint-guided On-Policy Distillation (Waypoint-OPD), which uses an intermediate teacher checkpoint from the same RL run to compare early and late shifts in relative action preferences at student-visited prefixes. We gate the endpoint shift according to the directional agreement between the early and late shifts, suppressing it when they point in opposing directions. Compared with endpoint-only transfer, our method requires only one additional frozen-teacher scoring pass. Using RL-trained Qwen3-4B teachers, we evaluate our method with Qwen3-8B, Qwen3-14B, and Qwen3-30B-A3B as student models in mathematical and code reasoning. In all six domain--studen…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 策略迁移蒸馏用 RL 前后的端点 log 概率差做监督，但端点差无法揭示训练过程中局部动作偏好是否一致演化，早/晚迁移可能相互抵消。</p>
+<p><strong>方法</strong> Waypoint-OPD：用同一 RL 运行的中间教师检查点比较学生访问前缀上早、晚迁移的方向一致性，按一致性门控端点迁移，反向时抑制；仅需一次额外冻结教师打分。</p>
+<p><strong>关键数字</strong> RL 训练的 Qwen3-4B 教师配合 8B/14B/30B-A3B 学生，在数学与代码推理共 6 个域-学生组合中全部取得最高域平均分；对 8B 学生的消融显示去除或打乱门控会降低数学推理性能。</p>
+<p><strong>为什么值得看</strong> 方向一致性门控是轻量且全组合一致的蒸馏改进，只多一次打分开销。</p>
+<p><a href="https://arxiv.org/abs/2610.21601">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.21601">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>The Ephemeral Cost of Switching Optimizers Across LLM Training Stages</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Recent work suggests that switching optimizers between pretraining and subsequent training stages incurs a performance cost, but systematic investigation of this phenomenon is lacking.</p>
-<blockquote><p>Recent work suggests that switching optimizers between pretraining and subsequent training stages incurs a performance cost, but systematic investigation of this phenomenon is lacking. We study the mismatch between AdamW and Muon optimizers by pretraining 1.2B Llama-3 models from scratch while varying the proportion of updates taken with each optimizer, and similarly interpolating between the two optimizers during continued pretraining and supervised fine-tuning (SFT). Surprisingly, we find little evidence of a meaningful optimizer mismatch penalty: final performance is largely explained by the independent effects of the pretraining and post-training optimizers, with downstream performance generally improving as the proportion of Muon updates during SFT increases. Although matching the pretraining optimizer can reduce forgetting during SFT, this does not translate into improved final benchmark performance. We further evaluate AdamW and Muon for task-general SFT of open-weight models, across the Llama and Qwen families up to 14B parameters, where Muon remains competitive with AdamW, despite these models having been pretrained with AdamW. Together, our results suggest that the choice…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 预训练与后续训练阶段之间切换优化器（AdamW 与 Muon）是否产生性能代价，此前缺乏系统研究。</p>
+<p><strong>方法</strong> 1.2B Llama-3 从头预训练并变化两种优化器的更新比例，在持续预训练与 SFT 中同样插值；另对 Llama/Qwen 家族至 14B 的开放权重模型做任务通用 SFT 对比。</p>
+<p><strong>关键数字</strong> 几乎未发现明显的优化器失配惩罚：最终性能主要由各阶段独立效应解释，SFT 中 Muon 更新比例越高下游性能总体越好；Muon 在任务通用 SFT 中与 AdamW 保持竞争力。</p>
+<p><strong>为什么值得看</strong> 用系统性实验推翻"优化器必须全程匹配"的直觉，后训练优化器选择可基本独立于预训练。</p>
+<p><a href="https://arxiv.org/abs/2610.22650">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22650">阅读原文 ↗</a></p>
 </body>
 </html>

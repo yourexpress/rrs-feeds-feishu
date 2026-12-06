@@ -22,9 +22,11 @@
 <h1>TWIN-MoE: Two-stage Intra-Expert Imputation Network for Incomplete Multimodal Learning</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-15 · 论文PDF</p>
 
-<p>Recent Mixture-of-Experts (MoE) approaches address missing modalities either by routing each missingness pattern to a dedicated expert, which scales poorly as the number of modalities grows,</p>
-<blockquote><p>Recent Mixture-of-Experts (MoE) approaches address missing modalities either by routing each missingness pattern to a dedicated expert, which scales poorly as the number of modalities grows, or by imputing the missing modality from representations contributed by multiple experts, which requires a costly retrieval mechanism. We show that routing induces expert-conditioned representation neighborhoods and derive an imputation-error bound controlled by their local feature dispersion. When these expert-conditioned neighborhoods are more compact than the global representation space, intra-expert aggregation admits a tighter worst-case reconstruction bound than unconstrained global aggregation. Guided by this analysis, we propose TWIN, a two-stage intra-expert imputation framework. Pre-imputation generates a context-conditioned estimate in the encoder embedding space and radially soft-clips it using modality-specific statistics maintained in an observed FIFO queue, this ensures that the pre-imputed modality stays in empirically calibrated region of the target modality space. Post-imputation refines the missing representation after MoE by aggregating expert-conditioned observed representa…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 混合专家（MoE）处理缺失模态的现有路线：按缺失模式路由随模态数扩展差，多专家检索式插补则代价高昂。</p>
+<p><strong>方法</strong> 先证明路由产生专家条件表示邻域并推导由局部特征离散度控制的插补误差界；据此提出 TWIN 两阶段框架——预插补在编码器空间生成条件估计并用 FIFO 统计径向软裁剪校准，后插补在 MoE 后按专家聚合同一样本内的观测表示。</p>
+<p><strong>关键数字</strong> 4 个缺失模态基准、自然/随机/非对称三种缺失协议下均达 SOTA，参数量显著少于对比的 MoE 插补方法（摘要未给具体数值）。</p>
+<p><strong>为什么值得看</strong> 理论误差界指导框架设计，提供比检索式插补更省参数的替代方案。</p>
+<p><a href="https://arxiv.org/abs/2610.24014">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24014">阅读原文 ↗</a></p>
 </body>
 </html>

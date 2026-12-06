@@ -22,9 +22,11 @@
 <h1>Training Dynamics of Transformers on Unbounded Inputs: Attention Learning Can Lag Output Layer Learning</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>The success of transformers is attributed to several factors, including their capacity to express formal languages over variable-length inputs, and ability of the attention mechanism to focus on relevant input features.</p>
-<blockquote><p>The success of transformers is attributed to several factors, including their capacity to express formal languages over variable-length inputs, and ability of the attention mechanism to focus on relevant input features. However, there is limited understanding of the training dynamics of shallow transformers, specifically how to decouple the learning of the attention and the output (feedforward) layer. A natural extension of the theory of one-step gradient feature learning in feedforward networks suggests that one could first learn the attention weights with a single gradient step, and then train the output layer. We show that this fails for a shallow transformer trained to recognize a star-free language from unbounded-length input. We prove that the transformer can be trained to recognize the language with a three-phase gradient descent: the output layer is updated first, followed by an attention update, and the output layer is fine-tuned in the third phase. In contrast, the language cannot be learned by training only the attention or output layer, or by a single attention-layer update followed by finetuning the output layer. We empirically show that ``attention learning lagging ou…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 浅层 transformer 在变长输入上训练时，注意力层与输出（前馈）层的学习如何解耦——"单步梯度先学注意力、再训输出层"的直觉是否成立。</p>
+<p><strong>方法</strong> 对识别星自由语言的浅层 transformer 做形式化分析，证明三阶段梯度下降（先输出层、再注意力、后微调输出层）可学习该语言；对比只训注意力、只训输出层、单步注意力后微调输出均不可学。</p>
+<p><strong>关键数字</strong> 摘要未给出具体数值；实证表明"注意力学习滞后输出层"在其他语言识别、回归与上下文学习任务同样有益。</p>
+<p><strong>为什么值得看</strong> 给出可证明的训练动态，纠正"先学注意力"的常见假设。</p>
+<p><a href="https://arxiv.org/abs/2610.20337">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.20337">阅读原文 ↗</a></p>
 </body>
 </html>
