@@ -22,9 +22,11 @@
 <h1>Beyond Marginal Influence: Interaction-Aware Memory Selection for LLM Agents</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>LLM-agent memory selection often uses retrieval rankings based on record relevance or individual influence.</p>
-<blockquote><p>LLM-agent memory selection often uses retrieval rankings based on record relevance or individual influence. Such rankings cannot identify sufficient subsets under redundant or jointly necessary evidence. We study per-decision memory sufficiency: selecting a small subset that preserves full-memory behavior. To separate search error from model error, we introduce JointCoreBench, a benchmark with nine interaction families, six workflow domains, natural-language decisions, and exact sufficient-set oracles, and JointCore, a relevance cost-ordered group-deletion baseline that tests blocks before individual records. On 6,912 exact conditions, cost-ordered JointCore recovers a minimum-cost sufficient set in 100.0% of cases, reduces subset evaluations from 30.00 to 11.13 (62.9%), and achieves 87.8% active-memory savings. Across four 12B-70B model families and 432 tasks per model, its unweighted mean is 10.28 versus 16.00 model queries and 50.6% versus 43.1% minimum-cost recovery relative to cost aware singleton deletion. Both methods preserve full-memory behavior under the deterministic primary interface. Tests with physical deletion, UNKNOWN masks, PENDING sentinels, counterfactual values,…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM agent 的记忆选择如何超越单条记录相关性，在证据冗余或联合必需时选出充分子集。</p>
+<p><strong>方法</strong> 提出 JointCoreBench（9 个交互族、6 个工作流域、精确充分集 oracle）与 JointCore（代价排序的分组删除基线），先测块再测单条记录。</p>
+<p><strong>关键数字</strong> 6,912 个精确条件下 100.0% 恢复最小代价充分集；子集评估从 30.00 降至 11.13（-62.9%）；主动记忆节省 87.8%；四个 12B–70B 模型族、每模型 432 任务上，平均 10.28 vs 16.00 次模型查询、50.6% vs 43.1% 最小代价恢复率（对比代价感知的逐条删除）。</p>
+<p><strong>为什么值得看</strong> 首个把"记忆充分性"而非相关性作为目标的基准与高效基线，为 agent 记忆压缩提供可衡量标准。</p>
+<p><a href="https://arxiv.org/abs/2610.23266">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.23266">阅读原文 ↗</a></p>
 </body>
 </html>

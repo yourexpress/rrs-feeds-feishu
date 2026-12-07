@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV cache keeps shrinking — and a trillion-param MoE gets same-day serving recipes</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>KV cache keeps shrinking — and a trillion-param MoE gets same-day serving recipes</h1>
+<p class="meta-line">DEV Community（felipe0liveira） · 2026-12-03 · 技术博客</p>
+<img class="hero" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwitq2gr5doewqgjjok9z.png" alt="" referrerpolicy="no-referrer">
+<p>11-25~12-02 高效推理综述：SealKV/KVSeal 低比特 KV 压缩、vLLM Ergo 与 DSpark 发布、Olmicro 混合架构等（内容多为既往已收录）</p>
+<blockquote><p>This digest covers LLM inference and serving developments from 2026-11-25 through 2026-12-02: new arXiv papers, and posts from the vLLM blog, Hugging Face blog, Together AI, Modal, and Latent Space.</p><p>🔥 Highlights</p><p>Day 0 support for Amazon Ergo on vLLM — a 1.1T-param MoE gets a full quantization + speculation serving recipe on release day.</p><p>SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference — near-lossless 2-bit KV cache, up to 3.44x decode throughput.</p><p>Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2 — free throughput gain with no draft model required.</p><p>Introducing Olmicro: Small, efficient hybrid models built in the open — hybrid recurrent architecture cuts KV-cache memory nearly 5x.</p><p>Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000 — a replicable recipe squeezes 40% more throughput from one GPU.</p><p>arXiv</p><p>- SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference (2026-12-01) — Trellis-coded KV quantization applied per token-block, with per-channel offset subtraction and no offline calibration. Reports a ~6.6x smaller cache on Qwen3-14B (only 0.37 points of quality loss), near-lossless quality from 3 bits, and in vLLM at 64K context, decode throughput reaches 2.81x (4-bit) and 3.44x (2-bit) over BF16. Direct VRAM and throughput savings for anyone serving long-context workloads without new hardware.</p><p>- KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches (2026-11-30) — Keeps the KV cache compressed losslessly (reconstructs the original BF16 bit-for-bit) by exploiting the narrow exponent distribution of BF16 with a fixed-size page format. Reports ~1.3x less resident KV memory, up to 1.27x faster decode attention than FlashAttention-2, and up to 1.19x end-to-end speedup over standard vLLM. Useful for teams wanting memory/throughput gains with zero quality tradeoff.</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://dev.to/felipe0liveira/kv-cache-keeps-shrinking-and-a-trillion-param-moe-gets-same-day-serving-recipes-4f1a">阅读原文 ↗</a></p>
+</body>
+</html>

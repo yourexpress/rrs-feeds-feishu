@@ -22,9 +22,11 @@
 <h1>Client-Aware Security Adaptive Early Exit Vision Transformers for Heterogeneous Federated Learning</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-16 · 论文PDF</p>
 
-<p>Federated learning (FL) trains a shared model across data-owning clients without centralizing raw data, but client data difficulty and compute budgets can differ. We study local early-exit V</p>
-<blockquote><p>Federated learning (FL) trains a shared model across data-owning clients without centralizing raw data, but client data difficulty and compute budgets can differ. We study local early-exit Vision Transformer (ViT) inference, where an intermediate classifier may return a prediction before the final Transformer stage. The proposed method replaces one global acceptance threshold with a client-specific base threshold from label entropy and shallow-exit confidence, then adjusts each input using predictive entropy, confidence, top-two class margin, and exit depth. Aggregation uses only clients that updated a parameter. Security-aware routing reaches 88.70% CIFAR-10 accuracy with 32.0% depth saving and 73.7% ImageNet-1K top-1 accuracy with 30\% saving. On matched six-client non-IID CIFAR-100, full-depth accuracy is 72.28% versus 68.20--71.80% for four heterogeneous-FL baselines; robustness-aware routing reaches 70.01% with 32.55% saving.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 异构联邦学习中，客户端算力与数据难度差异下如何做安全的自适应早退推理。</p>
+<p><strong>方法</strong> 局部早退 ViT：以标签熵与浅层退出置信度生成客户端特定基础阈值，再按预测熵、置信度、top-2 类别间隔与退出深度逐输入调整；聚合仅用更新过参数的客户端。</p>
+<p><strong>关键数字</strong> CIFAR-10 达 88.70% 精度、32.0% 深度节省；ImageNet-1K top-1 达 73.7%、30% 节省；六客户端非 IID CIFAR-100 上全深度精度 72.28%，对比四个异构 FL 基线的 68.20–71.80%；鲁棒性感知路由 70.01% + 32.55% 节省。</p>
+<p><strong>为什么值得看</strong> 把早退阈值从全局单一改为客户端自适应、安全感知路由，在异构 FL 上同时提升精度与计算效率。</p>
+<p><a href="https://arxiv.org/abs/2610.24036">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24036">阅读原文 ↗</a></p>
 </body>
 </html>

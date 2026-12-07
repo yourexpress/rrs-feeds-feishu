@@ -22,9 +22,11 @@
 <h1>Deep LLM layers expose passage-level context in EEG during silent reading</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>In a previous report we showed that a decoder can recover open-vocabulary word-level information from 19-channel EEG recorded during silent reading, by aligning short EEG windows with hidden-state emb</p>
-<blockquote><p>In a previous report we showed that a decoder can recover open-vocabulary word-level information from 19-channel EEG recorded during silent reading, by aligning short EEG windows with hidden-state embeddings of the presented word taken from a large language model (LLM). That analysis contrasted two of the model's 33 layers: the context-free input embedding and one mid-depth layer. Here we ask how EEG-decodable structure is distributed over the full depth of the language model. We trained one decoder per layer of Llama-3.1-8B, with and without a causal transformer over the sequence of EEG windows. We distinguish word-level decodability from a context-tracking component. Word-level decodability peaks in early layers and declines steadily towards the last layer. In contrast, the context-tracking component of the retrieval gain rises with depth, both with and without a causal transformer. Unexpectedly, a decoder that sees a single 0.5-s window at a time tracks the text passage too. Two new controls dissect this component. A target-geometry control, a synthetic predictor made of the true target plus noise calibrated to each decoder's word-level accuracy, shows that context tracking is n…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 静默阅读时 EEG 可解码的 LLM 表征在模型深度上如何分布。</p>
+<p><strong>方法</strong> 对 Llama-3.1-8B 每层各训练一个解码器（带 / 不带因果 transformer 处理 EEG 窗口序列），区分词级可解码性与上下文追踪成分；两个新控制（目标几何控制、跨运行置换控制）剖析上下文追踪来源。</p>
+<p><strong>关键数字</strong> 19 通道 EEG、0.5 秒窗口；词级可解码性在浅层达峰并随深度持续下降；上下文追踪成分随深度上升；单个窗口即可追踪文本段落；置换控制表明大部分上下文追踪跟随文本而非记录会话特征。</p>
+<p><strong>为什么值得看</strong> 定位词身份在浅层、话语状态在深层，使目标层选择成为 EEG 语言解码器的设计旋钮。</p>
+<p><a href="https://arxiv.org/abs/2610.23638">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.23638">阅读原文 ↗</a></p>
 </body>
 </html>

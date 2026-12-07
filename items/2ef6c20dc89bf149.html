@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ash robot models: pi0.5 cut 60%, runs on Jetson Orin Nano</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Ash robot models: pi0.5 cut 60%, runs on Jetson Orin Nano</h1>
+<p class="meta-line">llmtest.io · 2026-12-06 · 技术博客</p>
+<img class="hero" src="https://llmtest.io/og-default.png" alt="" referrerpolicy="no-referrer">
+<p>与 HF 博客 Ash 同主题的第三方评测视角转载（未实测，仅转述 Multiverse 自测数据）</p>
+<blockquote><p>Not tested by us yet. Ash ships as open weights with no hosted API, and it controls robot arms, which our text test harness cannot drive. Everything below comes from Multiverse Computing's announcement on Hugging Face, and every number is the authors' own. We'll update this post if independent results or a hardware test appear.</p><p>Ash is a pair of compressed versions of Physical Intelligence's pi0.5 robot model: Ash-Droid (1.51B parameters, 58.3% fewer than the original's 3.62B) and Ash-Libero (1.46B, 59.7% fewer). Multiverse reports that both beat the original in simulation and that they fit on an 8 GB Jetson Orin Nano Super, where the original did not. If you build robots on small boards, this is worth a look. If you need proof on physical hardware, there is none yet.</p><p>How the models were made</p><p>Multiverse used its own CompactifAI method, with four steps it names as analysis, compression, healing and fine-tuning. Ash-Droid is the generalist, tuned on real-robot data. Ash-Libero is a specialist for simulated tabletop tasks. The base is pi0.5, so these are derivatives of another company's model, shipped by Multiverse as named products.</p><p>What Multiverse reports</p><p>All scores are simulation results from the authors' runs, compared with the original pi0.5.</p><p>Two details matter for reading these. On LIBERO-PRO the gain comes mostly from two change types: object moves rose from 26.9% to 39.0% and environment changes from 56.5% to 66.9%, while the other three types stayed roughly level. And the post says compression and healing alone scored 53.9%, so most of the LIBERO-PRO gain is from the final fine-tuning, not from shrinking. The authors say they have not measured success rates on a physical robot.</p><p>A smaller model beating its parent on a benchmark is plausible when the compressed one gets extra task-specific tuning, and it is also how a benchmark gets gamed without anyone meaning to. Treat the gaps as promising, not settled.</p><p>Speed and the Jetson claim</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://llmtest.io/blog/ash-compressed-robot-model-first-look">阅读原文 ↗</a></p>
+</body>
+</html>

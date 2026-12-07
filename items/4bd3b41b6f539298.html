@@ -22,9 +22,11 @@
 <h1>GR-OPD: Group-Relative Sequence Credit for On-Policy Distillation</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>On-policy distillation (OPD) provides token-level teacher feedback, yet common sampled-token updates assign credit locally and omit the effects of earlier actions on subsequent feedback.</p>
-<blockquote><p>On-policy distillation (OPD) provides token-level teacher feedback, yet common sampled-token updates assign credit locally and omit the effects of earlier actions on subsequent feedback. We introduce \method{} (Group-Relative On-Policy Distillation), which decouples feedback computation from credit assignment by aggregating token feedback into calibrated sequence-level credit. We establish a theoretical basis for this approach by showing that, under ideal on-policy assumptions, broadcasting raw summed feedback to every response token yields an unbiased estimate of the negative gradient of the sequence-level reverse-KL objective. To support effective learning in practice, \method{} discounts later feedback that may become less reliable under distribution shift and uses same-prompt rollout groups to calibrate teacher guidance. It preserves relative response preferences while retaining a controlled fraction of the group mean, which we term collective teacher pressure. Across five Qwen3 teacher--student settings and six mathematical reasoning benchmarks, \method{} outperforms vanilla OPD in macro Avg@K in every setting, including gains of 10.9 and 11.5 percentage points in two settings…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> on-policy 蒸馏（OPD）的 token 级反馈如何做序列级信用分配，避免早期动作对后续反馈的影响被忽略。</p>
+<p><strong>方法</strong> GR-OPD：将反馈计算与信用分配解耦，把 token 反馈聚合成校准的序列级信用；对分布漂移下可能不可靠的后期反馈打折，用同 prompt rollout 组校准教师引导，并保留受控的集体教师压力。</p>
+<p><strong>关键数字</strong> 五个 Qwen3 师生设置、六个数学推理基准上全部超越 vanilla OPD 的 macro Avg@K，两个匹配思考模式设置分别 +10.9 与 +11.5 个百分点；思考模式不匹配时保持稳定训练，而 vanilla OPD 崩溃。</p>
+<p><strong>为什么值得看</strong> 证明序列级信用 + 集体教师压力的设计同时改善 OPD 的效果与训练稳定性。</p>
+<p><a href="https://arxiv.org/abs/2610.23042">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.23042">阅读原文 ↗</a></p>
 </body>
 </html>

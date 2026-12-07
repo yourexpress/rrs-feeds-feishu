@@ -22,9 +22,11 @@
 <h1>Bootstrap Stochastic Interpolant Tree for Inference-time Search Under Sparse Reward</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-16 · 论文PDF</p>
 
-<p>Tree-based samplers offer a compelling alternative for scalable inference-time search, bypassing the per-step reward and gradient dependencies that introduce systematic bias into SMC-style f</p>
-<blockquote><p>Tree-based samplers offer a compelling alternative for scalable inference-time search, bypassing the per-step reward and gradient dependencies that introduce systematic bias into SMC-style frameworks. Despite this advantage, contemporary tree samplers fail to achieve broad exploration. Their reliance on learned, DDPM-like transitions inherently couples neighbor states in a trajectory, thereby restricting child-parent feature divergence in the tree sampler. Consequently, these samplers suffer from restricted coverage of the target marginal distribution, severely hindering the exploration critical for efficient search under sparse reward. To overcome these limitations, we introduce a simple yet effective Bootstrap Stochastic Interpolant Tree (BSIT) sampler that decouples child node generation from explicit parent dependencies. By expanding the degrees of freedom during child node sampling, BSIT encourages diverse trajectory rollouts and unlocks broader path-space diversity-the exact catalyst needed for efficient exploration. Crucially, we show that BSIT's improved exploration accelerates convergence to the target distribution while achieving broader distributional coverage than sampl…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 稀疏奖励下树式推理采样器如何克服探索不足。</p>
+<p><strong>方法</strong> Bootstrap Stochastic Interpolant Tree（BSIT）：把子节点生成与显式父依赖解耦，扩展子节点采样自由度；无需额外函数评估或奖励反馈。</p>
+<p><strong>关键数字</strong> 在稀有物种发现与目标对齐分子生成等搜索任务上，探索效率优于依赖 DDPM 式迁移的基线；加速收敛到目标分布并拓宽覆盖，不增加函数评估次数。</p>
+<p><strong>为什么值得看</strong> 为推理时树搜索提供无逐步奖励依赖的探索增强，规避 SMC 式框架的系统性偏差。</p>
+<p><a href="https://arxiv.org/abs/2610.24185">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24185">阅读原文 ↗</a></p>
 </body>
 </html>

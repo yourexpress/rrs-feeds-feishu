@@ -22,9 +22,11 @@
 <h1>When Does Depth Help? Understanding Layerwise Inference in Tabular Foundation Models</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>Transformer-based tabular foundation models (TFMs) achieve state-of-the-art performance on small to medium-sized tabular prediction tasks while processing diverse inputs through a shared stack of layers.</p>
-<blockquote><p>Transformer-based tabular foundation models (TFMs) achieve state-of-the-art performance on small to medium-sized tabular prediction tasks while processing diverse inputs through a shared stack of layers. Recent layerwise analyses identify strong predictive performance in early TFM representations and substantial overlap in computation across layers. However, early predictive accessibility alone does not establish whether later layers are dispensable for every input, and aggregate accuracy can obscure which inputs benefit from additional computation. We study all 24 in-context-learning layers of TabPFN-3 across 272 classification datasets, combining representation geometry, prediction trajectories, truncation, and structural interventions, while also examining related representation dynamics in four additional TFMs. We uncover a pronounced expansion-compression trajectory, with stronger late dimensional contraction associated with larger increases in class-prototype separation. A targeted analysis of early-stabilizing samples shows that substantial representational changes persist after predicted classes stabilize, while locally ambiguous queries obtain larger accuracy gains from sh…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 表格基础模型（TFM）的深层计算是否对所有输入都必要，哪些输入真正受益于更多层。</p>
+<p><strong>方法</strong> 研究 TabPFN-3 全部 24 个上下文学习层，跨 272 个分类数据集，结合表征几何、预测轨迹、层截断与结构干预，并考察另外 4 个 TFM 的表征动态。</p>
+<p><strong>关键数字</strong> 272 个分类数据集；发现"扩张-收缩"表征轨迹，晚期维度收缩越强、类原型分离提升越大；早稳定样本在预测类别稳定后表征仍显著变化；局部模糊查询从浅到深层获得比好分离查询更大的精度增益；重复单个预训练块或打乱层序平均降低性能。</p>
+<p><strong>为什么值得看</strong> 区分预测可及性、类别稳定性与继续计算的收益，支持按输入判断 TFM 的深度冗余。</p>
+<p><a href="https://arxiv.org/abs/2610.19814">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19814">阅读原文 ↗</a></p>
 </body>
 </html>

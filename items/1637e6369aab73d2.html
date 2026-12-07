@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llama.cpp v1.1.1 for Server Operators: Checkpoint Replay at Temp 0, Shared SWA Cells, and a Shell Tool to Keep Private</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>llama.cpp v1.1.1 for Server Operators: Checkpoint Replay at Temp 0, Shared SWA Cells, and a Shell Tool to Keep Private</h1>
+<p class="meta-line">DEV Community（wolfsea2357） · 2026-12-04 · 技术博客</p>
+<img class="hero" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fquickchart.io%2Fchart%3Fw%3D1000%26h%3D420%26bkg%3Dwhite%26c%3D%257B%2522type%2522%253A%2522horizontalBar%2522%252C%2522data%2522%253A%257B%2522labels%2522%253A%255B%2522CUDA%2522%252C%2522ui%2522%252C%2522ggml%2522%252C%2522Vulkan%2522%252C%2522Metal%2522%252C%2522server%2522%252C%2522model%2522%252C%2522jinja%2522%252C%2522Hexagon%2522%252C%2522WebGPU%2522%252C%2522SYCL%2522%255D%252C%2522datasets%2522%253A%255B%257B%2522label%2522%253A%2522Commits%2520by%2520subject%2520prefix%2520%2528own%2520tally%252C%2520v1.1.0%2520to%2520v1.1.1%2529%2522%252C%2522data%2522%253A%255B23%252C23%252C19%252C18%252C9%252C9%252C8%252C7%252C6%252C6%252C6%255D%252C%2522backgroundColor%2522%253A%2522%25231565c0%2522%257D%255D%257D%252C%2522options%2522%253A%257B%2522title%2522%253A%257B%2522display%2522%253Atrue%252C%2522text%2522%253A%2522llama.cpp%2520v1.1.1%253A%2520where%2520the%2520commits%2520went%2522%257D%257D%257D" alt="" referrerpolicy="no-referrer">
+<p>服务器运维视角拆解 llama.cpp v1.1.1 的 203 个提交中影响 llama-server 的约 9 项（temp0 检查点回放、SWA KV cell 复用、量化 KV cache 图节点预算等）</p>
+<blockquote><p>TL;DR: llama.cpp v1.1.1</p><p>was tagged on 2026-12-04, eight days after v1.1.0</p><p>(2026-11-26). The changelog lists 203 commits, but only about nine of them change how a long-running llama-server</p><p>behaves, and those are the ones an operator should read. They are: a fix so a prompt-checkpoint restore at temperature 0 always makes progress, reuse of sliding-window (SWA) KV cells shared by several sequences, a graph-node budget for KV cache rotation so quantized K/V caches fit the scheduler, a CORS change that answers a list of allowed origins with the origin that asked, background tasks for the built-in shell tool, an RPC fix for a stale allocation-size cache entry, an unblocking fix for response readers on termination, a refusal of -sm tensor</p><p>for Hadamard-folded models, and GGUF rejection of keys and tensor names containing NUL bytes. This post sorts them into a triage order, shows the memory arithmetic behind the KV items (illustrative numbers, labeled), gives a small probe script you can point at a staging server, and ends with a checklist. Facts come from the public release notes and commit list; counts are my own tally, and the code and calculations are illustrative.</p><p>What is actually in llama.cpp v1.1.1?</p><p>The release overview lists new model support (Qwen4-35B-A3B, Amazon-FMR/Ergo as a 1.1T MoE with MXFP4 conversion, clef-omni, Apertus v1.5 text support, MiniCPM5 MoE), a rework of the decision-model batch API into pool spans and attention scopes, background tasks for the shell tool in llama-server</p><p>, and an update of ggml</p><p>to v1.2.0</p><p>. Counting commit subjects by prefix gives a rough picture of where the effort went (my own tally of the 203 listed commits, grouped by the first word of the subject, so treat it as a reading aid):</p><p>If you run a single CUDA box with a handful of models, most of this is invisible to you. The server, KV cache and RPC items are not.</p><p>Which server changes can bite a long-running llama-server?</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://dev.to/wolfsea2357/llamacpp-v111-for-server-operators-checkpoint-replay-at-temp-0-shared-swa-cells-and-a-shell-l11">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -22,9 +22,11 @@
 <h1>Why don't Graph Transformers attend to the same token?</h1>
 <p class="meta-line">arXiv · 2026-10-15 · 论文PDF</p>
 
-<p>In large language models (LLMs), attention concentrates heavily on the first token.</p>
-<blockquote><p>In large language models (LLMs), attention concentrates heavily on the first token. This 'attention sink' is believed to protect deep models against over-mixing. Even though graph transformers face a related pressure, we find that a SoTA graph transformer, GRIT, rarely forms sinks on molecules, and that it sinks less when trained on larger graphs, the opposite of the trend in LLMs. In principle, a graph can prevent sinks: we prove and show empirically that its symmetry and locality limit the attention any node can receive. On molecules, however, with distinguishable atoms and global attention, neither limit prevents sinks; what stops them lies in the model. We find that the attention scoring function is the main cause. Replacing GRIT's gated logit with a dot product raises its sink rate from 0.09 to 0.68 on identical graphs. In Graph Transformers using dot-product attention, removing the sink gives about the same error as removing a random node, while GRIT's most-attended nodes matter to its predictions. Attention sinks are therefore a property of dot-product attention rather than of Transformers. In our experiments, they form when dot-product scoring has a distinguishable node to …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 图 Transformer 为何不像 LLM 那样在首个 token 上形成 attention sink。</p>
+<p><strong>方法</strong> 在分子数据上分析 SoTA 图 Transformer GRIT 的注意力模式，对比 gated logit 与点积打分函数，并从图对称性与局部性给出理论界限。</p>
+<p><strong>关键数字</strong> 将 GRIT 的 gated logit 换成点积后，相同图上的 sink 率从 0.09 升至 0.68；用点积注意力的图 Transformer 移除 sink 与移除随机节点误差相当，而 GRIT 最受关注的节点对其预测至关重要；GRIT 在更大图上反而更少形成 sink，与 LLM 趋势相反。</p>
+<p><strong>为什么值得看</strong> 证明 attention sink 是点积注意力的属性而非 Transformer 固有，为图 Transformer 的注意力设计提供直接指导。</p>
+<p><a href="https://arxiv.org/abs/2610.19324">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.19324">阅读原文 ↗</a></p>
 </body>
 </html>
