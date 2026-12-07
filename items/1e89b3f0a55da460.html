@@ -22,9 +22,11 @@
 <h1>Ori: Drift-Aware Streaming $k$-PCA for Very Low-Rank LLM Training</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>A prominent family of low-rank LLM optimizers, pioneered by GaLore, performs gradient-subspace projection: at each step, they project the gradient into a low-dimensional subspace and map the update back to the full model.</p>
-<blockquote><p>A prominent family of low-rank LLM optimizers, pioneered by GaLore, performs gradient-subspace projection: at each step, they project the gradient into a low-dimensional subspace and map the update back to the full model. Most existing work either recomputes the gradient subspace at certain intervals, or performs post-hoc adaptation to catch up to the moving subspace. In this work, we explicitly identify in practice the slow, stable manner in which LLM gradient subspaces drift across time. To this end, we propose Ori, a novel low-rank optimizer for training LLMs that captures the shifting principal gradient directions over time to achieve state-of-the-art accuracy under stringent low-rank constraints. Ori employs a streaming $k$-PCA algorithm inspired by Oja++, whose low per-step cost enables high-frequency, on-the-fly subspace tracking. In practice, Ori reduces the performance gap of the state-of-the-art low-rank optimizers to full-rank optimizers by up to 69.3\% on a 1B LLaMA pretraining task, and achieves the best performance on 10 out of 16 task scenarios in Roberta-Base fine-tuning. Together, these contributions allow Ori to further push the performance and efficiency frontier…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：GaLore 等低秩 LLM 优化器在每步把梯度投影到低维子空间再映射回全模型，但梯度子空间随时间漂移，现有工作或间隔重算、或事后适配追赶。
+<strong>方法</strong>：实证识别 LLM 梯度子空间缓慢而稳定的漂移模式后，提出 Ori：受 Oja++ 启发的流式 k-PCA 算法，每步开销低，支持高频在线子空间跟踪。
+<strong>关键数字</strong>：在 1B LLaMA 预训练任务上，把最强低秩优化器与全秩优化器间的性能差距缩小最多 69.3%；Roberta-Base 微调 16 个任务场景中 10 个取得最佳。
+<strong>为什么值得看</strong>：显著缩小低秩训练与全秩训练的差距，推动梯度投影优化器的性能与效率前沿。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.22794">Ori: Drift-Aware Streaming k-PCA</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22794">阅读原文 ↗</a></p>
 </body>
 </html>

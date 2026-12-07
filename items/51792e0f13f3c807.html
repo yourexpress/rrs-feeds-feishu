@@ -22,9 +22,11 @@
 <h1>The Sign Code: The Hidden Binary Nature of Deep Networks</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>Every neuron in a trained network outputs a number that can be separated into its sign (positive or negative) and its magnitude (absolute size).</p>
-<blockquote><p>Every neuron in a trained network outputs a number that can be separated into its sign (positive or negative) and its magnitude (absolute size). We call the set of all neuron signs the \textit{sign code}. This raises a key question: does classification depend more on the sign code or on the magnitudes? For overparameterized vision classifiers with sign-preserving activations, the answer is overwhelmingly the sign code. A $k$-nearest neighbor classifier operating only on this binary sign code achieves accuracy comparable to the full model across different architectures, activation functions, and datasets. Moreover, replacing all magnitudes in every layer with random noise while keeping the original signs barely changes residual network performance. In contrast, flipping just 20\% of the signs reduces accuracy to chance. Models generalize well when same-class inputs share similar sign codes. When this overlap is disrupted by a regularizer, training accuracy remains high, but test performance collapses. A margin decomposition helps explain these results: the sign-only contribution to each logit grows as $\sqrt{d}$ in network width, dominating the magnitude residual. The natural unit o…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：深度网络分类更多依赖神经元输出的符号（正/负）还是幅度（绝对值大小）？
+<strong>方法</strong>：定义 sign code（全部神经元符号集合），用仅操作该二值符号的 k 近邻分类器对比完整模型；做"幅度替换为随机噪声、保留符号"与"符号翻转"两组实验，并用 margin 分解解释。
+<strong>关键数字</strong>：仅符号的 k-NN 精度与完整模型相当；用随机噪声替换所有层幅度、保留符号，残差网络性能几乎不变；仅翻转 20% 符号准确率即降至随机水平；符号对每个 logit 的贡献随网络宽度按 √d 增长，主导幅度残差。
+<strong>为什么值得看</strong>：提示离散符号码才是深度网络分析的自然单元，挑战连续权重空间视角。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.23616">The Sign Code</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.23616">阅读原文 ↗</a></p>
 </body>
 </html>

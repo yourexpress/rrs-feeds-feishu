@@ -22,9 +22,11 @@
 <h1>Morpheus-2.0: Multiscale Probabilistic Forecasting with Dual-Axis Attention</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-16 · 论文PDF</p>
 
-<p>A universal forecaster is trained once and applied everywhere, so it must serve tasks whose schemas, forecast horizons, and temporal resolutions all differ. The number of targets and covaria</p>
-<blockquote><p>A universal forecaster is trained once and applied everywhere, so it must serve tasks whose schemas, forecast horizons, and temporal resolutions all differ. The number of targets and covariates changes from dataset to dataset, horizons vary by orders of magnitude, and sampling rates range from seconds to years. Existing time-series foundation models address these only in part, since they isolate each series or visit the two grid relations in separate blocks, and they fix the horizon and resolution before training begins. We introduce Morpheus-2.0, a compact encoder-only foundation model that represents targets and covariates on a single variable-time grid. Its dual-axis attention runs both relations side by side in every layer, one across variables at a timestep and one across time within a variable; a learned gate weights the two per layer, and an axis-aware rotary encoding preserves both grid coordinates. The forecast length is sampled during training, so one set of weights spans short to long horizons at no additional inference cost. Morpheus-2.0 Multiscale extends the model to several temporal resolutions at once, weighting them according to the series being forecast. Across GI…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：通用预测器要服务 schema、预测范围与时间分辨率各不相同的任务，现有时间序列基础模型只部分解决：隔离各序列、分块访问两种网格关系、且在训练前固定范围与分辨率。
+<strong>方法</strong>：提出 Morpheus-2.0，紧凑 encoder-only 基础模型，把目标与协变量表示在单一可变时间网格上；每层并行双轴注意力（时间步内跨变量 + 变量内跨时间），学习门控加权、轴感知旋转编码保持两种网格坐标；训练中采样预测长度，单套权重覆盖短到长范围，零额外推理成本；Multiscale 版同时支持多种时间分辨率。
+<strong>关键数字</strong>：GIFT-Eval 上 Morpheus-2.0 以 81M 参数达 0.685 相对 MASE；Multiscale 版达 0.646 相对 MASE 与 0.455 相对 CRPS，均为已发表系统最低。
+<strong>为什么值得看</strong>：单套权重灵活覆盖范围与多分辨率，为通用预测基础模型设定新标杆。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.24321">Morpheus-2.0</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24321">阅读原文 ↗</a></p>
 </body>
 </html>

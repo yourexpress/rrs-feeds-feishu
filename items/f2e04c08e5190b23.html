@@ -22,9 +22,11 @@
 <h1>Inside the Loop: A Mechanistic Study of Weight-Tied Transformers on Depth-Bound Algorithmic Tasks</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-16 · 论文PDF</p>
 
-<p>Solving algorithmic tasks with many sequential steps typically requires scaling up transformer depth or chain-of-thought length, incurring unfavorable parameter and inference-compute costs,</p>
-<blockquote><p>Solving algorithmic tasks with many sequential steps typically requires scaling up transformer depth or chain-of-thought length, incurring unfavorable parameter and inference-compute costs, respectively. Looped transformers, which reuse one block of layers across many iterations, are poised to address this, since they scale effective depth without adding parameters or tokens. Yet, it remains unclear what each iteration is actually computing, or whether the loop merely simulates a deeper untied stack. Here, we study directed permutation traversal, in which a model follows $H$ hops from a starting node and reports the node it reaches, so every intermediate hop has a known ground truth. We find that a minimum effective depth is necessary to solve the task, beyond which the degree of weight tying becomes the determining factor. For instance, a looped transformer with a four-layer block iterated eight times solves the task in every seed, while an identically-trained untied transformer of the same effective depth never does, succeeding only with a lower learning rate or supervision of its intermediate layers. Probing and intervening on the residual stream, we find that the looped model a…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：循环 transformer 复用同一层块进行多次迭代以扩展有效深度而不增加参数，但每次迭代到底在算什么？是否只是模拟更深的非共享堆栈？
+<strong>方法</strong>：研究有向排列遍历任务（沿 H 跳报告到达节点，每跳有已知真值），通过探测与干预残差流分析迭代行为。
+<strong>关键数字</strong>：四层块迭代 8 次的循环 transformer 在所有随机种子下解决任务；相同有效深度、同等训练的未共享权重模型从未解决；循环模型在残差流中逐步推进中间节点，形成适应迭代预算的阶梯。
+<strong>为什么值得看</strong>：把循环 transformer 重新定义为迭代式程序学习者，为"少参数深计算"架构提供机械论层面的理解。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.24135">Inside the Loop</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24135">阅读原文 ↗</a></p>
 </body>
 </html>

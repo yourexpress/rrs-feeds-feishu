@@ -22,9 +22,11 @@
 <h1>Large Diffusion Models Need More Than EMA</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>Large-scale diffusion models are commonly trained with a constant learning rate (LR) and exponential moving average (EMA), despite the strong performance of LR decay and Schedule-Free optimization in training large language models.</p>
-<blockquote><p>Large-scale diffusion models are commonly trained with a constant learning rate (LR) and exponential moving average (EMA), despite the strong performance of LR decay and Schedule-Free optimization in training large language models. We study whether EMA is uniquely suited to diffusion training, or whether stronger alternatives have been underexplored. Our theory shows that averaging a constant-step trajectory has an inherent optimization limitation, whereas LR decay and Schedule-Free optimization admit vanishing stationarity guarantees under standard nonconvex assumptions. Empirically, LR decay and EMA provide complementary benefits: combining decay with EMA further improves the standard baseline at most tested starting points, although the gain remains sensitive to when decay begins. Schedule-Free avoids this timing requirement and consistently outperforms EMA with a constant LR across training stages, achieving both lower fixed-evaluation objectives and better generation quality. Our analysis further shows that all three strategies substantially reduce parameter variability, yet stronger stabilization is not always better: EMA with a constant LR retains comparatively higher parame…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：大规模扩散模型普遍采用常数学习率 + EMA，而 LR decay 与 Schedule-Free 在 LLM 训练中表现强劲；EMA 是否对扩散训练独一无二，还是更强替代被忽视了？
+<strong>方法</strong>：理论分析常数步轨迹平均的优化局限，证明 LR decay 与 Schedule-Free 在标准非凸假设下有消失的平稳性保证；大规模实验对比三种策略，并检验与 EMA 的组合及向 ReFL、DMD 的迁移。
+<strong>关键数字</strong>：Schedule-Free 在各训练阶段一致优于常数 LR + EMA，固定评估目标更低、生成质量更好；论文未给出单一对比数值，核心结论为"扩散大模型需要的不只是参数平均"。
+<strong>为什么值得看</strong>：指出有效训练需平衡方差缩减与持续优化，为扩散模型训练策略提供新选择。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.22945">Large Diffusion Models Need More Than EMA</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22945">阅读原文 ↗</a></p>
 </body>
 </html>

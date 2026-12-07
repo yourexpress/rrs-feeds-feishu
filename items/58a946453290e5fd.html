@@ -22,9 +22,11 @@
 <h1>LED: Improving Masked Diffusion Language Models by Lookahead Editing</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>Diffusion large language models (dLLMs) have emerged as a promising alternative to autoregressive language models, enabling non-autoregressive text generation through parallel decoding.</p>
-<blockquote><p>Diffusion large language models (dLLMs) have emerged as a promising alternative to autoregressive language models, enabling non-autoregressive text generation through parallel decoding. Existing dLLMs can be broadly categorized into two families: masked diffusion models (MDMs) and uniform diffusion models (UDMs) In this work, we theoretically show that MDMs are easier to optimize due to their mask-based transition schedule but have lower computational expressivity, whereas UDMs enable iterative state revision and greater expressivity but are substantially harder to train. This trade-off raises a natural question: can we obtain the expressivity of iterative revision without giving up the simple, easy-to-optimize transition schedule of MDMs? Motivated by this analysis, we propose Lookahead Editing (\ours{}), which augments masked diffusion decoding with a rewritable proposal state. At each decoding step, the model performs several lookahead updates to iteratively refine future predictions in this proposal state before committing tokens to the masked sequence. This design introduces a rewritable proposal that uses additional compute to improve expressivity while keeping the simple mas…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：掩码扩散模型（MDM）因掩码式转移调度易优化但计算表达力较低，均匀扩散模型（UDM）可迭代修正、表达力更强却难训练；能否兼得两者优点？
+<strong>方法</strong>：理论上论证上述权衡后，提出 Lookahead Editing（LED）：为掩码扩散解码增加可重写提案状态，每步先做若干前瞻更新迭代精化未来预测，再提交 token 到掩码序列，保持 MDM 简单调度同时获得迭代修正的表达力。
+<strong>关键数字</strong>：微调 Qwen2.5-7B 与 Qwen3-8B 得到 LED-7B/8B，在 8 个基准上 LED SFT 平均比标准 MDM SFT 高 +11.4 与 +7.7 点；仅用 SFT 的 LED-8B 超越经连续预训练+监督微调+强化学习的 LLaDA2.1-16B。
+<strong>为什么值得看</strong>：以极简训练代价获得迭代修正表达力，为非自回归文本生成提供更强基线。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.23122">LED</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.23122">阅读原文 ↗</a></p>
 </body>
 </html>

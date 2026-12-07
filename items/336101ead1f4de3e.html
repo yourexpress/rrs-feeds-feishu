@@ -22,9 +22,11 @@
 <h1>KVCompass: A Discovery Plane for Internet-Scale Prefix Cache Sharing in LLM Serving</h1>
 <p class="meta-line">arXiv/cs.DC · 2026-10-16 · 论文PDF</p>
 
-<p>KV cache reuse is one of the most effective ways to reduce LLM inference cost, but today its benefits are largely confined to a single cluster. When a provider serves the same model across g</p>
-<blockquote><p>KV cache reuse is one of the most effective ways to reduce LLM inference cost, but today its benefits are largely confined to a single cluster. When a provider serves the same model across geographically distributed regions, each region may repeatedly prefill the same popular prefixes, wasting GPU time and increasing time-to-first-token (TTFT). Exploiting reuse across regions involves discovering which worker currently holds a reusable KV cache for each request's prefix. We show that this KV cache discovery problem is structurally harder than conventional object lookup. Unlike hash-placement mechanisms such as DHTs, where an object's location is a deterministic function of its key, KV caches are created on the workers that serve requests, and their holder sets change with subsequent requests and KV cache evictions. KV cache discovery therefore calls for decoupling KV cache identity from placement. We present KVCompass, a discovery plane for Internet-scale KV cache sharing. The discovery index supports variable-length prefix lookup with constant-time local table reads at the edge, allowing each request to be forwarded to the worker that best balances KV cache reuse against load and …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：KV cache 复用是降低 LLM 推理成本最有效手段之一，但收益目前基本限于单集群；跨地域服务同一模型时各区域重复预填充热门前缀，浪费 GPU 时间并抬高 TTFT。KV cache 发现比传统对象查找结构性更难，因为其持有者集合随请求与淘汰动态变化。
+<strong>方法</strong>：提出 KVCompass，面向互联网规模 KV cache 共享的发现平面，把 KV cache 身份与放置解耦；边缘侧常量时间局部表读取支持变长前缀查找，把请求转发给复用与负载、网络距离最优平衡的 worker。评估含 64 worker 地理分布式仿真与 14 worker 三大洲真实机器测试台。
+<strong>关键数字</strong>：P99 TTFT 比基线低 1.3–14 倍，P99 端到端延迟最多低 3.7 倍，吞吐量最多高 4.7 倍，峰值负载因子与 Oracle 下限相差 2% 以内。
+<strong>为什么值得看</strong>：首个针对互联网规模 KV cache 共享的发现方案，跨洲实测验证收益显著。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.24179">KVCompass</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24179">阅读原文 ↗</a></p>
 </body>
 </html>

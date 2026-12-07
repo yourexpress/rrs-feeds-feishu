@@ -22,9 +22,11 @@
 <h1>Understanding KV Residency in Production-Scale Agentic LLM Workloads</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>Agentic large language model (LLM) applications turn one user request into a sequence of model and tool calls over a growing context.</p>
-<blockquote><p>Agentic large language model (LLM) applications turn one user request into a sequence of model and tool calls over a growing context. Retaining this context's key-value (KV) state in GPU memory lets later calls reuse it instead of recomputing it, but at fleet scale this needs substantial memory. We characterize four production Microsoft M365 workload traces (Deep Research, Enterprise Assistant, Coding Agent and Enterprise Chat) spanning more than 121 million model calls. In Deep Research, the application issues 89% of model calls and the median context grows from about 10K to 68K tokens by the 30th call. About 80% of context tokens are served from the prefix cache. With the public Llama-2-70B KV layout standing in for confidential models, one 99th-percentile Deep Research session exceeds the 80 GB HBM of an NVIDIA H100, and holding all live sessions at their peak needs an estimated 501.8 TB of HBM, although inference occupies only 5.6% of that retention time. Trace-driven replay shows that a one-hour idle cap cuts this ceiling by 3.6x while raising the share of calls that recompute context only from 4.07% to 4.53%. Under tighter budgets, eviction alone is insufficient: at one tenth…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：智能体 LLM 应用把一次用户请求变成上下文不断增长的模型/工具调用序列；在 GPU 内存保留 KV 状态可供后续调用复用，但舰队规模下内存需求巨大。
+<strong>方法</strong>：刻画微软 M365 四个生产负载轨迹（Deep Research、Enterprise Assistant、Coding Agent、Enterprise Chat，合计超 1.21 亿次模型调用），以公开 Llama-2-70B KV 布局替身分析，并用 trace 驱动重放评估保留策略与放置影响。
+<strong>关键数字</strong>：Deep Research 中应用发出 89% 的模型调用，中位上下文约从 10K 增长到 68K token（第 30 次调用）；约 80% 上下文 token 由前缀缓存服务；99 百分位会话峰值需约 501.8 TB HBM，而推理仅占保留时间 5.6%；1 小时空闲上限可把该上限降 3.6 倍；预算收紧时 LRU 使 63% Deep Research 调用重算、clairvoyant 为 31%，int4 多分辨率保留（MRR）降至 13.6%；跨部署放置使缓存复用率从 89% 降到 29%。
+<strong>为什么值得看</strong>：首个生产规模智能体负载的 KV 驻留系统刻画，支撑保留策略与部署感知路由设计；计划发布 AgenticTraceSim 生成器。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.22863">Understanding KV Residency</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22863">阅读原文 ↗</a></p>
 </body>
 </html>

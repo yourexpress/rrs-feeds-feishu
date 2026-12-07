@@ -22,9 +22,11 @@
 <h1>Predicting CVSS and CWE from CVE Descriptions with Fine-Tuned Small Language Models</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-16 · 论文PDF</p>
 
-<p>Until April 2026, the National Vulnerability Database labeled nearly every published Common Vulnerabilities and Exposures (CVE) entry with a Common Vulnerability Scoring System (CVSS) v3.1 v</p>
-<blockquote><p>Until April 2026, the National Vulnerability Database labeled nearly every published Common Vulnerabilities and Exposures (CVE) entry with a Common Vulnerability Scoring System (CVSS) v3.1 vector, a severity tier, and a Common Weakness Enumeration (CWE) weakness type. Now, NIST enriches only the high priority CVEs, leaving many newly published vulnerabilities unlabelled with the classifiers that security teams use for patch triage. In CVE enrichment, we predict the eight base components of CVSS v3.1 vector, base score, severity tier, and CWE from the vulnerability's textual description alone. To prevent leakage between near-duplicate descriptions, all systems are trained only on CVEs published in 2022 and 2023. Results are evaluated on all 36,325 usable 2024 CVEs in the pinned NVD snapshot. All scores are either directly predicted, or calculated from predicted vectors using the CVSS formula. A fine-tuned 3.8B-parameter model Phi-3.5-mini, trained with LoRA in 2.5 hours on a single Apple M5 Pro chip, achieves 69.9% accuracy on severity and 70.9% on CWE. It matches the official vector exactly for 48.8% of test CVEs, outperforming TF-IDF logistic regression by 2.8 to 4.7 points on all…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：2026 年 4 月起 NIST 只丰富高优先级 CVE，新发布漏洞缺少安全团队补丁分诊用的 CVSS/CWE 标签；能否仅凭漏洞文本预测这些分类？
+<strong>方法</strong>：用 LoRA 微调 3.8B 的 Phi-3.5-mini，只使用 2022–2023 年发布的 CVE 训练以防近重复描述泄漏，在钉住的 NVD 快照中全部 36,325 条 2024 年 CVE 上评估；分数直接预测或由预测向量按 CVSS 公式计算。
+<strong>关键数字</strong>：严重度准确率 69.9%、CWE 准确率 70.9%，48.8% 测试 CVE 精确匹配官方向量，各项准确率比 TF-IDF 逻辑回归高 2.8–4.7 点；由预测向量推导分数把 TF-IDF 的 critical 召回从 50.7% 提升到 73.3%；至少一个系统对 75.8% 测试 CVE 命中正确严重度层级。
+<strong>为什么值得看</strong>：单块 Apple M5 Pro 芯片 2.5 小时即可微调，为漏洞分诊提供低成本自动补标签方案。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.24297">Predicting CVSS and CWE from CVE Descriptions</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24297">阅读原文 ↗</a></p>
 </body>
 </html>

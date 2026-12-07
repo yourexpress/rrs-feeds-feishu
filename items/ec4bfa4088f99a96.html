@@ -22,9 +22,11 @@
 <h1>LangNCO: Compiling Natural-Language Constraints into Inference-Time Interventions for Neural Combinatorial Optimization</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>Neural combinatorial optimization (NCO) rapidly produces high-quality solutions for problem structures encountered during training, but operational requirements may change after deployment and be communicated in natural language.</p>
-<blockquote><p>Neural combinatorial optimization (NCO) rapidly produces high-quality solutions for problem structures encountered during training, but operational requirements may change after deployment and be communicated in natural language. We propose LangNCO, a framework that compiles instance-specific requirements into structured inference-time interventions for a frozen NCO solver, without changing the pretrained policy's architecture, learned input representation, or parameters. A pretrained LLM serves as a replaceable semantic front end, translating each requirement into a schema-validated domain-specific language (DSL) rule set. A deterministic Rule Executor applies the rules as nonexpansive hard action masks. Because local masking prevents immediate violations but does not ensure that a complete feasible continuation remains reachable, Critical-Offset Decoding extracts rule-referenced critical nodes and reallocates part of a fixed rollout budget to multi-strength biased rollouts. Using controlled task-specific language to isolate solver adaptation from open-ended language robustness, we evaluate a CVRP policy on road closures, time windows, vehicle assignments, visit-order requirements…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：神经组合优化（NCO）求解器对训练中见过的结构能快速产出高质量解，但部署后运营需求可能变化并以自然语言传达；如何不改预训练策略的架构、表示与参数即可适配？
+<strong>方法</strong>：LangNCO 框架把实例级需求编译为结构化推理期干预：预训练 LLM 作可替换语义前端，把需求翻译成 schema 校验的 DSL 规则集；确定性规则执行器以非扩张硬动作掩码施加；Critical-Offset Decoding 提取规则引用关键节点，把部分 rollout 预算重分配给多强度偏置 rollout。
+<strong>关键数字</strong>：在道路封闭、时间窗、车辆分配、访问顺序等约束下，四个主数据集可行性 100%、平均参考间隙 1.63–3.26%；成对规则组合可行性 97.33–100%；额外 12 类约束可行性 98.67%。
+<strong>为什么值得看</strong>：冻结 NCO 求解器的模块化训练后适配，规则可检查、无需重训练。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.23190">LangNCO</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.23190">阅读原文 ↗</a></p>
 </body>
 </html>

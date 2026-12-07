@@ -22,9 +22,11 @@
 <h1>Response-Informed Value Estimation for Cost-Aware Multi-Turn LLM Routing</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>Multi-turn LLM routing selects a model at every turn before its response is available, yet task success is revealed only when the interaction ends, leaving each intermediate choice without a label of its own.</p>
-<blockquote><p>Multi-turn LLM routing selects a model at every turn before its response is available, yet task success is revealed only when the interaction ends, leaving each intermediate choice without a label of its own. Logged trajectories, however, retain the response each call produced, which exposes what each turn required and how well the chosen model served it, evidence that outcomes alone hide. We introduce RIVET (Response-Informed Value Estimation for Turn-Level Routing), which exploits this post-call evidence during training while keeping routing strictly pre-call at deployment. RIVET jointly trains two value estimators over a shared state-model representation: a deployable Routing Value Estimator that scores candidate models from pre-call information, and a training-only Response-Informed Value Estimator that additionally observes the realized response. Conditioning on the response turns response-induced return variation from residual noise into an observed covariate, and we show that this reduces the leading asymptotic estimation error of the shared representation. On the MINT benchmark, RIVET solves more held-out tasks than the strongest multi-turn baseline while using 74.7% less t…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：多轮 LLM 路由在响应可用前就要为每轮选模型，而任务成败要到交互结束才揭晓，中间每步选择没有自己的标签。
+<strong>方法</strong>：提出 RIVET：训练时利用每次调用产生的实际响应作为后验证据（响应揭示每轮需求与所选模型的服务质量），联合训练两个值估计器——可部署的路由值估计器（仅用预调用信息）与训练期响应知情值估计器（额外观察实际响应），共享状态-模型表示；部署时严格保持预调用路由。
+<strong>关键数字</strong>：MINT 基准上比最强多轮基线解决更多保留任务，总调用成本低 74.7%。
+<strong>为什么值得看</strong>：把"响应后证据"转化为训练信号来降低估计误差，成本与质量双优。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.23239">Response-Informed Value Estimation</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.23239">阅读原文 ↗</a></p>
 </body>
 </html>

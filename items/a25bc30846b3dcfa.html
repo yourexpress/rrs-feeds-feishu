@@ -22,9 +22,11 @@
 <h1>Tree-Aware Posterior Distillation for Long-Horizon Agentic Reinforcement Learning</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>Reinforcement learning with verifiable rewards has become a scalable post-training paradigm for large language models.</p>
-<blockquote><p>Reinforcement learning with verifiable rewards has become a scalable post-training paradigm for large language models. However, training agents over long-horizon interactions presents two challenges: using only terminal rewards makes turn-level credit assignment sparse and high-variance, while sequential mini-batch updates on a fixed rollout batch introduce policy staleness as the current policy drifts from the behavior policy. Existing approaches obtain denser credit via learned critics, process reward models, or on-policy distillation, but they rely on a value network, step-level annotations, or a stronger external teacher that increase training complexity. Meanwhile, importance sampling and clipping mitigate policy drift, but they do not specify a finite target that stops sequential updates from overshooting. In this work, we introduce TreeOPSD, a critic-free, tree-aware posterior self-distillation framework for long-horizon agentic reinforcement learning. Treating each interaction turn as a tree node, TreeOPSD branches alternative continuations from shared prefixes and recursively backs up terminal rewards into implicit turn-level credit. It then maps each credit to a closed-fo…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：长程智能体强化学习只用终端奖励使回合级信用分配稀疏且高方差，顺序小批量更新又带来策略陈旧（当前策略偏离行为策略）。
+<strong>方法</strong>：提出 TreeOPSD，免 critic 的树感知后验自蒸馏框架：把每次交互回合视为树节点，从共享前缀分支替代延续，递归回传终端奖励为隐式回合级信用；把每份信用映射为相对冻结行为策略似然比参数化的闭式有界教师分布，最小化教师与学生散度在行为策略处恢复策略梯度方向，并把顺序小批量更新约束在有限目标内。
+<strong>关键数字</strong>：Deep Research 设置下，Qwen3-30B-A3B-Thinking-2507 的平均准确率比 GRPO 高 4.97 点。
+<strong>为什么值得看</strong>：免价值网络、逐步标注与外部教师，为长程智能体 RL 提供更简洁的密集信用分配方案。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.23181">Tree-Aware Posterior Distillation</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.23181">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>MailRail: Mitigating Incast Congestion with User-Space, Node-Based Flow Control</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>Irregular workloads, such as those stemming from Graph Neural Networks (GNNs) and Mixture-of-Experts (MoE) models, frequently induce severe incast congestion in large-scale parallel environments.</p>
-<blockquote><p>Irregular workloads, such as those stemming from Graph Neural Networks (GNNs) and Mixture-of-Experts (MoE) models, frequently induce severe incast congestion in large-scale parallel environments. Existing fabric-level congestion control mechanisms rely on reactive, link-level rate limiting that degrades overall throughput. While receiver-driven, credit-based flow control offers a proactive alternative, as process counts scale memory slots per rank fall below usable thresholds, rendering traditional rank-based accounting untenable. To address this challenge, we introduce MailRail, an out-of-order, asynchronous messaging framework, along with a novel user-space, node-based credit flow control system. By shifting credit accounting from individual processes to shared per-node pools, our proactive, fabric-agnostic approach maintains sufficient credit availability even as process density grows, enabling processes to dynamically utilize freed credits without waiting for receiver-side redistribution. Experimental evaluations demonstrate that node-based flow control achieves up to a 1132x speedup over unconstrained execution at an adversarial incast ratio of 4096:1 while adding minimal over…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：GNN、MoE 等不规则负载在大规模并行环境频繁引发严重 incast 拥塞；现有结构级拥塞控制依赖反应式链路限速，损伤整体吞吐，而接收方驱动信用流控在进程数增长后每秩内存槽位跌破可用阈值。
+<strong>方法</strong>：提出 MailRail，乱序异步消息框架 + 用户态节点级信用流控：把信用核算从单进程移到每节点共享池，进程密度增长时仍保持足够信用可用，进程可动态利用释放的信用而无需等待接收方重新分配。
+<strong>关键数字</strong>：对抗性 incast 比率 4096:1 下，节点级流控比无约束执行快最多 1132 倍，均匀负载下开销极小。
+<strong>为什么值得看</strong>：主动式、与结构无关的拥塞控制，为高进程密度的不规则工作负载提供可扩展方案。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.22890">MailRail</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22890">阅读原文 ↗</a></p>
 </body>
 </html>

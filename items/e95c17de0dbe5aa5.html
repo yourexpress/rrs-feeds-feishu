@@ -22,9 +22,11 @@
 <h1>Next Token or Vector? Learning How Far to Decode</h1>
 <p class="meta-line">arXiv · 2026-10-16 · 论文PDF</p>
 
-<p>Standard autoregressive decoding advances one token at a time, even when several upcoming tokens can be predicted together.</p>
-<blockquote><p>Standard autoregressive decoding advances one token at a time, even when several upcoming tokens can be predicted together. We propose CADENCE (Context-Adaptive DEcoding), a generation method that learns both what to draft and how far to draft. Gaussian prediction heads represent future spans as continuous latent vectors, and a shared decoder converts the selected vector into token predictions in parallel. A learned router selects the prediction length from the model's own hidden states and predicted Gaussian parameters, adapting generation granularity to the current context with single-token generation as a fallback. The backbone verifies each proposed continuation and retains the prefix that matches its greedy predictions. Experiments with Llama-3.1-8B-Instruct on Alpaca, GSM8K, and HumanEval show that router-selected positions yield higher draft acceptance than applying the corresponding prediction length everywhere. CADENCE achieves up to 1.3x higher generation throughput than standard greedy decoding.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：标准自回归解码一次只前进一个 token，即使多个后续 token 可以一起预测；能否让模型自己决定"解码多远"？
+<strong>方法</strong>：提出 CADENCE（Context-Adaptive DEcoding），同时学习起草什么与起草多远：高斯预测头把未来跨度表示为连续潜向量，共享解码器并行转出 token 预测；学习路由器根据模型隐藏状态与预测的高斯参数选择预测长度，单 token 生成作回退；主干验证每个提案并保留与自身贪心预测匹配的前缀。
+<strong>关键数字</strong>：Llama-3.1-8B-Instruct 在 Alpaca、GSM8K、HumanEval 上，路由器选择的位置草案接受率高于处处应用同一预测长度；生成吞吐最高比标准贪心解码高 1.3 倍。
+<strong>为什么值得看</strong>：让解码粒度随上下文自适应，为加速生成提供兼顾质量的新思路。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.22788">Next Token or Vector? Learning How Far to Decode</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.22788">阅读原文 ↗</a></p>
 </body>
 </html>

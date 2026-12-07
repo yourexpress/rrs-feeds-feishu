@@ -22,9 +22,11 @@
 <h1>Merge Hulls Without Copying Vertices: GPU Isotonic Regression</h1>
 <p class="meta-line">arXiv/cs.DC · 2026-10-16 · 论文PDF</p>
 
-<p>Isotonic regression finds the monotone sequence closest to the data in weighted least squares. It is used to calibrate probabilities and inside differentiable ranking.</p>
-<blockquote><p>Isotonic regression finds the monotone sequence closest to the data in weighted least squares. It is used to calibrate probabilities and inside differentiable ranking. Its standard algorithm, pool adjacent violators, is sequential within a sequence, and torchsort, the exact GPU solver of differentiable sorting libraries, runs it with one thread per sequence, which is slow on long ones. The fit is the slope sequence of the lower convex hull of cumulative sums, and hulls of sorted points can be merged in parallel. Merging partial hulls level by level, however, copies the surviving vertices at every level, which moves $\Theta(n \log n)$ data when most points survive. We store each chunk's hull once and represent a merged hull as a list of segments of these chunk hulls, at most one per chunk; a merge then updates the list. We prove the representation correct, bound the work and depth of the merge phase, and measure a CUDA implementation on four NVIDIA GPUs against a control that copies the surviving vertices with the whole GPU at every level. On dense hulls the merge phase is 17 to 276 times faster with segment lists and the whole operator 3.9 to 19 times; on noisy data, where few vert…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong>：保序回归（isotonic regression）的标准算法 PAVA 在序列内顺序执行，torchsort 每序列单线程，长序列上很慢。
+<strong>方法</strong>：保序拟合是累积和的下凸包斜率序列，而排序点的凸包可并行合并；关键创新是每个块的凸包只存一次，合并凸包表示为各块凸包段的列表（每块至多一段），合并只更新列表，避免逐层复制存活顶点。
+<strong>关键数字</strong>：密集凸包上合并阶段比复制顶点方案快 17–276 倍、整个算子快 3.9–19 倍；替换 torchsort 的保序求解器后，可微软排序在 T4 上前向+反向快 2.3–230 倍，含 Spearman 损失的紧凑模型训练步快 1.6–9 倍。
+<strong>为什么值得看</strong>：为可微排序与概率校准提供 GPU 加速的保序回归实现，直接受益于可微排序库用户。</p>
+<p>原文：<a href="https://arxiv.org/abs/2610.24038">Merge Hulls Without Copying Vertices</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24038">阅读原文 ↗</a></p>
 </body>
 </html>
