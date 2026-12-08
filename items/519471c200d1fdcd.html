@@ -22,9 +22,11 @@
 <h1>Koi: Evidence-Guided, Self-Calibrating Planning for Multi-Cloud, Heterogeneous LLM Inference Fleets</h1>
 <p class="meta-line">arXiv/cs.DC · 2026-10-17 · 论文PDF</p>
 
-<p>Deploying a large language model (LLM) requires choosing the right accelerator, parallelization strategy, engine configuration, and replica count amongst ~140 other variables across clouds,</p>
-<blockquote><p>Deploying a large language model (LLM) requires choosing the right accelerator, parallelization strategy, engine configuration, and replica count amongst ~140 other variables across clouds, regions, and markets. These decisions are intertwined, and the best cluster-wide plan continually changes as jobs contend for shared capacity on shifting workloads. We present Koi, a self-calibrating cluster planner for heterogeneous, multi-cloud fleets. Koi uses a Recursive Language Model (RLM) hierarchy to propose hypotheses and reason over deployment while deterministic components predict serving behavior, score candidates, and control placement. It represents inference behavior as a fixed causal graph linking decisions (e.g., accelerator, parallelism), runtime mediators (e.g., KV-cache pressure, communication overhead), and outcomes (e.g., latency, throughput). Each deployment strengthens or weakens scoped causal relationships, building a comprehensive playbook for inference that the planner employs to guide future decisions. Job-wise configurations are composed into cluster-wide plans and evaluated against serving objectives, resource constraints, SLO risks, and cost. Across benchmarks, Koi…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 部署 LLM 需在约 140 个变量（加速器、并行策略、引擎配置、副本数等）中跨云、跨区域做选择，决策相互纠缠，且集群计划随负载竞争持续变化。</p>
+<p><strong>方法</strong> 提出 Koi 自校准集群规划器：递归语言模型（RLM）层级提出假设并推理部署，确定性组件预测服务行为、评分候选、控制放置；推理行为表示为连接决策、运行时中介与结果的固定因果图，每次部署强化或弱化相应关系，沉淀为推理 playbook。</p>
+<p><strong>关键数字</strong> 真实异构集群上 goodput 比最强基线高 1.18 倍、$/token 降 20%；消融显示纯语言模型 35.3、加确定性工具 51.6、完整 Koi 达 70.8。</p>
+<p><strong>为什么值得看</strong> 把部署知识沉淀为可更新的因果 playbook，兼顾服务目标、资源约束、SLO 风险与成本。</p>
+<p><a href="https://arxiv.org/abs/2610.24355">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24355">阅读原文 ↗</a></p>
 </body>
 </html>

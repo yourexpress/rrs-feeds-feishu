@@ -22,9 +22,11 @@
 <h1>Who Plans, Who Edits? Verified, Cost-Aware Division of Labor for LLM-Driven Analog Layout Repair</h1>
 <p class="meta-line">arXiv/cs.AR · 2026-10-16 · 论文PDF</p>
 
-<p>Language-model agents can repair analog layouts when sign-off tools check every edit, but which model should plan a repair, which should edit it, and at what cost remain open questions. In o</p>
-<blockquote><p>Language-model agents can repair analog layouts when sign-off tools check every edit, but which model should plan a repair, which should edit it, and at what cost remain open questions. In our tool-grounded repair agent, models only choose bounded layout operators; sign-off tools rerun each task's contract checks after every edit, so failing layouts are never accepted. On layout-versus-schematic (LVS), design-rule checking (DRC), and post-layout repairs of three designs (a production high-voltage digital-to-analog converter (DAC), a 5-V oscillator, and a SKY130 operational transconductance amplifier (OTA)) with six tier-matched models from two vendors, 182 blind runs show that cheap models execute plans but rarely succeed alone (the cheapest model: 1 of 11 runs alone, 16 of 17 under a flagship planner; p &lt; 0.001), cheap planners fail more often, and no fixed assignment is cheapest on every task. We propose a learning controller that selects models for each role and the escalation order from the first tool evaluation and updates Bayesian estimates after every attempt. With rules and initial estimates frozen before testing, the controller fixed 7 of 8 episodes on four sealed held-out…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM 驱动的模拟版图修复中，哪个模型负责规划、哪个负责编辑、成本如何权衡。</p>
+<p><strong>方法</strong> 工具接地修复 agent：模型只能选有界版图算子，sign-off 工具每次编辑后重跑契约检查，失败版图永不通过；学习控制器从首次工具评估起为每个角色选模型与升级顺序，每轮尝试后更新贝叶斯估计。</p>
+<p><strong>关键数字</strong> 182 次盲跑中最便宜模型单独成功 1/11 次、旗舰规划器下 16/17 次（p&lt;0.001）；控制器修复 8 个密封 episode 中 7 个，三任务花费为旗舰的 15–40%、总体高 8%；32 个 DAC 修复的 INL 均与人工引导修复相差 0.005 LSB 内。</p>
+<p><strong>为什么值得看</strong> 成本感知角色分工让廉价模型在验证保证下达到旗舰级修复效果，是 LLM agent 在 EDA 落地的高质量实证。</p>
+<p><a href="https://arxiv.org/abs/2610.24234">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24234">阅读原文 ↗</a></p>
 </body>
 </html>

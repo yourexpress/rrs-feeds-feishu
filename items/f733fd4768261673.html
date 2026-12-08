@@ -22,9 +22,11 @@
 <h1>What Remains Without Test Labels? Re-evaluating a Graph-Level Anomaly Detection Benchmark</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-16 · 论文PDF</p>
 
-<p>Graph-level anomaly detectors are trained only on normal graphs, yet benchmarks may use test labels for model selection. We examine whether UB-GOLD results reused by later papers support lab</p>
-<blockquote><p>Graph-level anomaly detectors are trained only on normal graphs, yet benchmarks may use test labels for model selection. We examine whether UB-GOLD results reused by later papers support label-free detection. We audit UB-GOLD and 14 GLAD code bases, re-run 21 detectors on UB-GOLD's folds under selection rules with and without test labels, and evaluate sensitivity to known structural changes. Test labels select checkpoints in UB-GOLD's shared training loop and checkpoints or hyperparameters in 8 of the 14 code bases. UB-GOLD also evaluates its kernel baselines against misaligned labels. Across nine datasets, selecting checkpoints by test AUROC adds an average of 5.12 AUROC points [3.97, 6.24] for the 12 UB-GOLD detectors relative to the final checkpoint and 4.13 [3.32, 4.79] relative to held-out normal graphs. In a post hoc permutation analysis with no truly better checkpoint, picking the best of noisy test evaluations still yields a gain more than half as large as the one observed against the final checkpoint. Configurations tuned on test labels score a further 1.53 points [0.64, 2.42] above repository defaults, a gap that mixes the value of test labels with that of tuning itself. …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 图级异常检测器只用正常图训练，但基准可能在模型选择时使用测试标签——UB-GOLD 被后续论文复用的结果能否支撑无标签检测？</p>
+<p><strong>方法</strong> 审计 UB-GOLD 与 14 个 GLAD 代码库，在有无测试标签的选择规则下重跑 21 个检测器，并评估对已知结构变化的敏感性。</p>
+<p><strong>关键数字</strong> 14 个代码库中 8 个用测试标签选 checkpoint/超参；9 个数据集上按测试 AUROC 选 checkpoint 相对最终 checkpoint 平均增益 5.12 AUROC 点 [3.97, 6.24]；后验置换分析中"挑最优"仍可获得观测增益一半以上；测试标签调参再添 1.53 点 [0.64, 2.42]。</p>
+<p><strong>为什么值得看</strong> 系统性揭示基准测试标签泄漏并给出无标签选择下的重评估，附逐次运行输出可复现。</p>
+<p><a href="https://arxiv.org/abs/2610.24045">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24045">阅读原文 ↗</a></p>
 </body>
 </html>

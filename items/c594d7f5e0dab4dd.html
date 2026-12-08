@@ -22,9 +22,11 @@
 <h1>Contrastive Adversarial Training for Robust Graph Neural Networks under Label Poisoning</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-17 · 论文PDF</p>
 
-<p>Graph Neural Networks (GNNs) are effective for modeling relational data but are vulnerable to label poisoning, where a small number of corrupted training labels can propagate errors across t</p>
-<blockquote><p>Graph Neural Networks (GNNs) are effective for modeling relational data but are vulnerable to label poisoning, where a small number of corrupted training labels can propagate errors across the graph via message passing. Despite this risk, defenses against label poisoning remain underexplored: existing methods are primarily designed for label noise and often rely on robust losses or heuristic data cleaning that fail to distinguish adversarial poisoning from naturally hard examples. In this paper, we propose CoLAT (Contrastive Label-flipping for Adversarial Training), a novel contrastive adversarial training framework tailored for robust node classification on graphs. The core of our approach is a structure-aware detection model that uses contrastive learning to identify label-structure inconsistencies. Unlike prior contrastive methods that focus on representation learning, CoLAT leverages contrastive embeddings to select high-risk nodes that guide adversarial label-flipping during training. This alternating optimization not only performs structure-aware adversarial training but also implicitly sanitizes some corrupted labels, improving robustness against diverse attacks from the lit…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 图神经网络对标签投毒脆弱——少量被破坏的训练标签会经消息传递在图内传播错误；现有防御多面向标签噪声，难以区分对抗投毒与自然难例。</p>
+<p><strong>方法</strong> 提出对比对抗训练框架 CoLAT：结构感知检测模型用对比学习识别标签-结构不一致，选出高风险节点引导训练中的对抗性标签翻转，交替优化既做结构感知对抗训练又隐式清洗部分污染标签。</p>
+<p><strong>关键数字</strong> 在多个基准上于不同投毒强度下持续优于现有防御，并能高效扩展到大规模图。</p>
+<p><strong>为什么值得看</strong> 把对比嵌入从表示学习扩展到投毒防御的对抗训练，为图标签投毒提供了新的攻防视角。</p>
+<p><a href="https://arxiv.org/abs/2610.24685">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24685">阅读原文 ↗</a></p>
 </body>
 </html>

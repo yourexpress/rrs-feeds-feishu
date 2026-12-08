@@ -22,9 +22,11 @@
 <h1>FlowMaker: From Tasks to Cost-Efficient Generative AI Workflow Deployments</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-17 · 论文PDF</p>
 
-<p>Generative AI workflows execute user tasks by composing sequences of LLM calls, where each call performs a sub-task (e.g., summarization or translation), forming a workflow. Executing such w</p>
-<blockquote><p>Generative AI workflows execute user tasks by composing sequences of LLM calls, where each call performs a sub-task (e.g., summarization or translation), forming a workflow. Executing such workflows requires decisions over workflow structure, model assignments, and deployment configurations, which jointly determine latency, cost, and accuracy under dynamic workloads and resource constraints. Existing systems optimize these decisions in isolation or fix them early, leading to suboptimal cost and goodput. We make two key observations. First, efficient serving requires jointly exploring all combinations of workflows, model choices, and deployment configurations under dynamic cluster state. Second, reuse of deployed LLMs is critical for reducing cost, but must be performed on-the-fly, as reuse depends on current load and resource availability. Together, these make selecting a workflow-variant-a combination of workflow, models, and deployment configuration-a time-critical problem. We present FlowMaker, which exposes a task-level interface and selects workflow-variants on behalf of users. To realize this, we design a constraint-guided load-aware pruning algorithm for fast, on-the-fly dec…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 生成式 AI 工作流在动态集群状态下选择"工作流-模型-部署配置"组合是时间关键问题：高效服务需联合探索所有组合，且已部署 LLM 的复用必须按当前负载与资源实时判断。</p>
+<p><strong>方法</strong> 提出 FlowMaker：暴露任务级接口、代用户选择工作流变体，用约束引导的负载感知剪枝算法做快速在线决策，实现工作流、模型选择与部署配置的联合优化。</p>
+<p><strong>关键数字</strong> 相比 Murakkab 等 SOTA 基线，goodput 最高提升 10.14 倍、成本最高降低 2.77 倍。</p>
+<p><strong>为什么值得看</strong> 把工作流变体选择正式化为在线优化问题，同时优化吞吐与成本，对推理服务编排有直接价值。</p>
+<p><a href="https://arxiv.org/abs/2610.24355">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24861">阅读原文 ↗</a></p>
 </body>
 </html>

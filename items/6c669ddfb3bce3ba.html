@@ -22,9 +22,11 @@
 <h1>CARTA: Self-Supervised Reusable Transaction Embeddings via Heterogeneous Tokenization and Cross-Attention</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-17 · 论文PDF</p>
 
-<p>Acquiring fraud labels for payment transactions is expensive and inconsistent across tasks, and high-cardinality identifiers such as merchant names make one-hot feature pipelines infeasible</p>
-<blockquote><p>Acquiring fraud labels for payment transactions is expensive and inconsistent across tasks, and high-cardinality identifiers such as merchant names make one-hot feature pipelines infeasible at scale. We present CARTA, a self-supervised encoder that learns a compact 16-dim embedding from raw transactions without labels; the frozen embedding is then reused for label-efficient fraud probing and exploratory unsupervised risk stratification without retraining the encoder. CARTA uses type-specific projections with learned embedding tables for high-cardinality identifiers, trained with token excision and InfoNCE contrastive loss. On IEEE-CIS, its linear probe at 1% of labels exceeds a raw-feature probe at 100%; on IBM TabFormer (2M rows), its frozen embedding reaches GBDT AUPRC 0.508, above frequency encoding (0.411) and the merchant-dropping baseline (0.022), though fully-supervised CatBoost is stronger. CARTA is a label-free, reusable representation that complements task-specific supervised models.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 支付交易欺诈标签昂贵且跨任务不一致，商户名等高基数标识符使 one-hot 特征管线在规模上不可行。</p>
+<p><strong>方法</strong> 提出自监督编码器 CARTA：类型专用投影 + 高基数标识符学习嵌入表，用 token 切除与 InfoNCE 对比损失训练，从无标签原始交易学出紧凑 16 维嵌入；冻结嵌入可复用于欺诈探测与无监督风险分层。</p>
+<p><strong>关键数字</strong> 嵌入维度 16；IEEE-CIS 上 1% 标签的线性探针超过 100% 标签的原始特征探针；IBM TabFormer（2M 行）上冻结嵌入的 GBDT AUPRC 达 0.508，高于频率编码 0.411 与去商户基线 0.022（完全监督 CatBoost 仍更强）。</p>
+<p><strong>为什么值得看</strong> 无标签、可复用的交易表示，在标签稀缺场景以极小代价逼近监督性能。</p>
+<p><a href="https://arxiv.org/abs/2610.24920">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24920">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>AdamPM: Memory-Efficient LLM Optimization via Moment Pooling</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-17 · 论文PDF</p>
 
-<p>Adam is widely used for training large language models (LLMs) owing to its strong optimization performance and training stability, but its element-wise estimation for the first and second mo</p>
-<blockquote><p>Adam is widely used for training large language models (LLMs) owing to its strong optimization performance and training stability, but its element-wise estimation for the first and second moments incur substantial memory overhead. Although numerous memory-efficient optimizers have been proposed, many incur additional computational overhead or require additional tuning of hyperparameters. Consequently, Adam remains a dominant and reliable choice for LLM pre-training. We propose AdamPM (Adam with Pooled Moments), a simple and memory-efficient variant of Adam that groups adjacent moment entries along the row or column dimension and represents each group by a single shared mean. AdamPM can well inherit Adam's hyperparameter settings and is readily integrated into existing Adam optimizer implementations, with less memory overhead. We systematically investigate pooling of both first and second moment estimates and identify second moment pooling as the effective design. With a group size of $s$, AdamPM reduces second moment memory to $1/s$ of the original requirement. Extensive experiments on language model pretraining, fine-tuning and multimodal learning demonstrate that AdamPM maintains…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> Adam 优化器对一阶、二阶矩的逐元素估计带来可观内存开销，多数省内存优化器要么增加计算要么需要额外调参，Adam 仍是 LLM 预训练的主流选择。</p>
+<p><strong>方法</strong> 提出 AdamPM（Adam with Pooled Moments）：把相邻矩条目按行或列分组，每组用单个共享均值表示；系统对比一阶/二阶矩池化后确定二阶矩池化是有效设计，且可直接继承 Adam 超参、易集成进现有实现。</p>
+<p><strong>关键数字</strong> 组大小 s 时二阶矩内存降为原始需求的 1/s；在语言模型预训练、微调与多模态学习上保持模型性能与训练速度的同时显著减少优化器状态内存。</p>
+<p><strong>为什么值得看</strong> 极简、免调参、即插即用的显存优化方案，直接回应 LLM 训练显存瓶颈。</p>
+<p><a href="https://arxiv.org/abs/2610.24598">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24598">阅读原文 ↗</a></p>
 </body>
 </html>

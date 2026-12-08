@@ -22,9 +22,11 @@
 <h1>Distribution-Based Regularization for Reward Fine-Tuning Diffusion and Flow Models</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-17 · 论文PDF</p>
 
-<p>Reward fine-tuning is an effective way to adapt pretrained diffusion and flow-matching models to downstream objectives, but aggressive optimization often leads to mode collapse and distribut</p>
-<blockquote><p>Reward fine-tuning is an effective way to adapt pretrained diffusion and flow-matching models to downstream objectives, but aggressive optimization often leads to mode collapse and distributional drift. Existing methods attempt to control this drift with reverse-KL regularization, implemented as an $\ell_2$ penalty on the velocity field; however, this functions by indirectly constraining sampling dynamics rather than directly acting on the generated distribution. To address this, we propose DFR (Distributional Functional Rewards), which augments the task reward with a distribution-dependent, per-sample reward that acts explicitly on the generated distribution. Formally, we generalize the KL-regularized objective from expected rewards, which are linear in the model's distribution, to convex functionals of it. The first variation of this objective defines an effective, distribution-dependent reward that directly penalizes deviation from the pretrained distribution. This formulation yields additive per-sample rewards for the Fréchet distance (FD), maximum mean discrepancy (MMD), and DreamSim diversity, recovering several recently proposed rewards as special cases. Across various text-…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 奖励微调是把预训练扩散/流匹配模型适配下游目标的有效方式，但激进优化常导致模式坍缩与分布漂移；现有 reverse-KL 正则通过给速度场加 ℓ2 惩罚间接约束采样动力学，而非直接作用于生成分布。</p>
+<p><strong>方法</strong> 提出 DFR（Distributional Functional Rewards）：把 KL 正则化目标从期望奖励推广为分布的凸泛函，其一阶变分定义出直接惩罚偏离预训练分布的逐样本奖励；Fréchet 距离、MMD 与 DreamSim 多样性均可作为特例恢复。</p>
+<p><strong>关键数字</strong> 在多种文生图微调任务上匹配 KL 调优基线的峰值奖励，同时多样性最高提升 29%，且漂移相等或更低。</p>
+<p><strong>为什么值得看</strong> 直接作用于生成分布的奖励正则化框架，统一了近期多种多样性奖励并缓解模式坍缩。</p>
+<p><a href="https://arxiv.org/abs/2610.24897">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24897">阅读原文 ↗</a></p>
 </body>
 </html>
