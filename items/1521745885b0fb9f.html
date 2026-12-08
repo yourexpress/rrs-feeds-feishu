@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIHA: An RRAM-in-HBM Architecture for Capacity and Bandwidth Scaling in Long-Context LLM Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>RIHA: An RRAM-in-HBM Architecture for Capacity and Bandwidth Scaling in Long-Context LLM Inference</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 长上下文解码中 KV 缓存增长先撞 HBM 容量墙、再撞带宽墙，已有设计只跨一堵墙或更换 GPU/存储单元。
+<strong>方法</strong> RIHA 利用 HBM die 的 BEOL 层仅布线的观察，把 RRAM 单片集成到 Base die 与 DRAM dies（不改 GPU、不增栈高），RRAM 存 KV 缓存并就地计算注意力，阵列簇共享乘加单元、每次读取服务一组全部查询头。
+<strong>关键数字</strong> 相对 B200 基准，每栈容量从 24 GiB 提至 50 GiB，GPT-3 175B、Llama-3-70B、Qwen3-235B 解码吞吐达 4.1~5.3×、每 token 能量为 21%~42%；为 Duplex 的 2.7~3.5×。
+<strong>为什么值得看</strong> 面向容量与带宽双墙的存储内计算架构。</p>
+<p><a href="https://arxiv.org/abs/2612.07388">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07388">阅读原文 ↗</a></p>
+</body>
+</html>

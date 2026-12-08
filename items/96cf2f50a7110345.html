@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 标准 on-policy 蒸馏在每个 token 算全词表 KL、且必须等 rollout 完整结束才更新，这两项约束其实都非必需。
+<strong>方法</strong> DWC 把 OPD 更新与全词表、全 rollout 解耦：在学生采样候选子集上算受限前向 KL，固定长度窗口提前提交、随机边界停止截长尾，并复用已算前缀做廉价额外监督。
+<strong>关键数字</strong> 单张 H100 上监督 token 吞吐较 Full OPD 提高 29.1%（3634 vs 2814 obs/GPU-s）；数学推理蒸馏加速 1.61×（3.32 vs 5.36 小时）；六基准宏平均准确率从 53.41% 升至 55.02%。
+<strong>为什么值得看</strong> 蒸馏效率大幅提升且不降质，代码已开源。</p>
+<p><a href="https://arxiv.org/abs/2612.07748">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07748">阅读原文 ↗</a></p>
+</body>
+</html>

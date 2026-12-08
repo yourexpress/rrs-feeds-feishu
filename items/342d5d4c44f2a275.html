@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DepthPivot: Moving the Prefill-Decode Boundary in LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>DepthPivot: Moving the Prefill-Decode Boundary in LLM Serving</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> PD 分离让 prefill GPU 池在突发负载下成为排队瓶颈，而 decode GPU 池留有富余；现有系统未考虑按层拆分单个请求。
+<strong>方法</strong> DepthPivot 根据两池实时负载把交接边界移到中间层：在线控制器自适应切分层，decode 侧调度器按活跃请求的 TPOT 余量选择剩余 prompt 计算的 chunk 大小。
+<strong>关键数字</strong> 在 vLLM 实现、两个 4-GPU 测试台、4B~24B 模型共 19 个设置下，全局 SLO 达成率相对最强基线中位提升 23、最高 44 个百分点。
+<strong>为什么值得看</strong> 用层级切分打破 prefill 瓶颈，生产负载与合成负载均验证。</p>
+<p><a href="https://arxiv.org/abs/2612.07221">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07221">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formal Papers &amp; PaperLib</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Formal Papers &amp; PaperLib</h1>
+<p class="meta-line">Google DeepMind · 2026-12-07 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://opengraph.githubassets.com/1d288265772686e70389d80b5e06fc49e8275de9c84fbd7926fb0ffd958a594c/google-deepmind/formal-papers" alt="" referrerpolicy="no-referrer">
+<p>开放共享的 Lean 4 机器检查数学与计算机科学形式化集合，及可复用共享库 PaperLib</p>
+<blockquote><p>Formal Papers is an open collection of machine-checked mathematical and computer science formalizations in Lean 4, built on PaperLib, a shared library of reusable definitions, structures, and theorems.</p><p>Formalizing a research paper often requires developing background theory not yet available in Mathlib or other shared libraries. We are sharing these AI-generated formalizations and PaperLib to reduce that burden. PaperLib builds on Mathlib, TauCeti, cslib, and cslib-frontier: it is broader and less curated. Over time, we will remove material from PaperLib as the upstream libraries expand to cover it.</p><p>When a paper invokes a well-known theorem whose proof would require substantial missing theory, PaperLib states it as a megatheorem: a tagged declaration backed by a private Lean axiom (@[megatheorem]</p><p>, with transitive PaperLib dependents tagged @[megatheorem_corollary]</p><p>). Because the backing axiom is visible to Lean's kernel, lake exe axioms</p><p>and #print axioms</p><p>track exact dependencies per paper (recorded automatically in formalization.yaml</p><p>). When a megatheorem is later proved, its axiom is discharged and downstream theorems automatically drop the dependency.</p><p>The Lean formalizations, documentation, and per-paper notes in this project were generated autonomously by AI systems, and we expect mistakes in our formalizations (not claims of errors in the source papers):</p><p>- Although proofs are checked by the Lean 4 kernel (without</p><p>sorry</p><p>), definitions and theorem statements can still misstate, oversimplify, specialize, or otherwise diverge from the intended informal mathematics. - Megatheorem declarations are unproved formal statements of results from the literature, so any misformulation in a megatheorem statement is not caught by proof checking and could affect downstream results that depend on it.</p><p>- Formalization notes are not claims of errors in the source papers. Per-paper</p><p>README.md</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://github.com/google-deepmind/formal-papers">阅读原文 ↗</a></p>
+</body>
+</html>

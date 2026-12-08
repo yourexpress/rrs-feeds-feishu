@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 混合 LLM 的固定大小循环状态是服务中的稀缺资源：为每请求保留多个全精度状态槽会限制并发，压缩运行状态则最多损失 11 点推理准确率。
+<strong>方法</strong> StateTier 区分状态的两种用途——运行状态每 token 重写、误差累积，应保持精确；静止状态（快照/缓存前缀）只舍入一次，且循环可压缩误差。于是每请求一个 fp32 运行状态，所有静止副本用按需分配的 int8 检查点，弹性内存池共享。
+<strong>关键数字</strong> 保持 fp32 精度，较 SGLang 最佳精确配置吞吐最高提升 2.2×，无需校准数据、无可调内存划分。
+<strong>为什么值得看</strong> 直击混合模型服务的状态精度-并发困境。</p>
+<p><a href="https://arxiv.org/abs/2612.07603">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07603">阅读原文 ↗</a></p>
+</body>
+</html>

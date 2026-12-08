@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a KV-Cache Trace Must Preserve for Replay</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>What a KV-Cache Trace Must Preserve for Replay</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-04 · 论文PDF</p>
+
+<p>One parent reference and one fresh-block count per request reconstruct which complete prompt prefixe…</p>
+<blockquote><p>One parent reference and one fresh-block count per request reconstruct which complete prompt prefixes share KV-cache identity. Given a fixed touch sequence, corresponding initial state and policy inputs, this relation preserves serial replay under label-equivariant transitions. Across six public traces, source and decoded releases agree on aggregate counts and parsed-hole digests in twelve x86 PrefixSim comparisons, each policy covering 1,113,046 requests and 1,293,782,180 complete-block occurrences. In two 20,000-request windows, the chronological layout uses 24.7--26.3% fewer compressed identity bytes on TraceB and 10.4--10.7% fewer on Chutes than an exact sorted trie under matched codecs. The size ordering reverses under zstd on a six-request synthetic fixture. In timestamp LRU replay at 8,192 blocks, widening admission from one to 128 workers raises the served-block hit rate and lowers the offered-block rate on TraceA, Thinking and FreeInference. In a pilot comparing one-token SGLang requests with a short-service simulator, client submission and simulator admission orders differ on FreeInference. On the held-out window, final-page-adjusted aggregate errors stay within 0.36% whi…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07778">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GaNsZO: Gauss-Newton Step-sized Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>GaNsZO: Gauss-Newton Step-sized Zeroth-Order Optimization for Memory-Efficient LLM Fine-Tuning</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 大规模 LLM 微调受反向传播内存成本限制；零阶优化器免反向传播但收敛慢，HiZOO 等对角 Hessian 预条件方案内存开销大且估计噪声导致不稳定。
+<strong>方法</strong> GaNsZO 沿下降方向估计方向二阶导并作为步长缩放因子，利用模型复合结构沿该方向计算 Gauss-Newton 二次型，比标准中心差分省一次前向。
+<strong>关键数字</strong> 相对 HiZOO 内存最高降低 43%，选定设置下端到端加速最高 6×；SST-2 等任务上接近一阶微调性能，且与 PEFT、LOZO 兼容。
+<strong>为什么值得看</strong> 内存与计算双高效的零阶微调新方案。</p>
+<p><a href="https://arxiv.org/abs/2612.07143">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07143">阅读原文 ↗</a></p>
+</body>
+</html>

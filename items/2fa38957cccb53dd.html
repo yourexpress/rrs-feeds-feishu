@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Token-Population Geometry for Sparse Mixture-of-Experts</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Learning Token-Population Geometry for Sparse Mixture-of-Experts</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 稀疏 MoE 的路由既决定 token 级计算也决定专家训练群体，但负载均衡只调节流量、不组织隐藏空间中的表征分布。
+<strong>方法</strong> GGLR 几何引导可学习路由器：用 EMA 群体均值把选择器输入中心化缩放到群体相对坐标，用目标方向变化引导路由更新，另用仅选择偏置独立调节利用率。
+<strong>关键数字</strong> 1.79B 参数模型在 Nemotron-CC-v2 上的匹配比较中，8 种路由方法里取得最低验证损失与最低全局负载失衡，全局最大违例相对 gain-normalized loss-free balancing 降低 23.1%。
+<strong>为什么值得看</strong> 把 token 群体几何引入路由训练的新视角。</p>
+<p><a href="https://arxiv.org/abs/2612.07026">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07026">阅读原文 ↗</a></p>
+</body>
+</html>

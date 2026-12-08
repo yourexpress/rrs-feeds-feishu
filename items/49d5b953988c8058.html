@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geniatech APC3588-V2: RK1828 Inference and HDMI Input Trade-offs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Geniatech APC3588-V2: RK1828 Inference and HDMI Input Trade-offs</h1>
+<p class="meta-line">DEV Community / EmbedSBC · 2026-12-07 · 技术博客 / 每日精选</p>
+<img class="hero" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fcdn.embedsbc.com%2F2026%2F12%2Fgeniatech-apc3588-v2-enclosure-1024x599.webp" alt="" referrerpolicy="no-referrer">
+<p>RK3588 主机 + 可选 RK1828（20 INT8 TOPS、5GB 片内 DRAM）的本地 LLM/VLM 推理硬件权衡分析，指出 HDMI 输入默认未装配等集成约束</p>
+<blockquote><p>The Geniatech APC3588-V2 pairs RK3588 video processing with an optional RK1828 for local language and vision-language inference. The first integration constraint is video input: with RK1828 installed, Geniatech says HDMI input is unpopulated by default.</p><p>Which tasks belong on the Geniatech APC3588-V2’s two AI engines?</p><p>The Geniatech APC3588-V2 can run supported detection and recognition models on the RK3588’s built-in NPU. An RK1828-equipped configuration adds a separate accelerator for compatible language and vision-language models. In a camera system, this gives the integrator two distinct acceptance tests: first, check that the video pipeline can detect an event, then check whether the local model can describe the selected material accurately within the project’s time budget.</p><p>Those TOPS values describe different engines. For an event-summary workload, document which engine runs each stage and measure the time from the incoming event to the saved summary. Geniatech describes offline support for compatible 3B–7B parameter models, subject to quantization and software implementation. For a vision-language model, check the exact model and runtime against your intended images and prompts before ordering multiple units. The module’s in-package DRAM and the unit’s system RAM are separate specifications.</p><p>How does the Geniatech APC3588-V2 take in video with RK1828 fitted?</p><p>The Geniatech APC3588-V2 lists dual Gigabit Ethernet for a network camera design. If your source is a wired HDMI feed, ask about it before selecting the accelerator build. Geniatech’s configuration table says the HDMI input is not populated by default with the RK1828 module installed. Treat a direct-HDMI capture design as conditional on written confirmation and a sample test.</p><p>…</p></blockquote>
+<p class="note">以上为原文正文节选（机器抓取），中文省流版整理中。</p>
+<p><a class="origin" href="https://dev.to/embedsbc/geniatech-apc3588-v2-rk1828-inference-and-hdmi-input-trade-offs-718">阅读原文 ↗</a></p>
+</body>
+</html>

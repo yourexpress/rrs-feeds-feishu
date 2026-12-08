@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISTA: Efficient Multi-Teacher On-Policy Distillation for Large Language Models via Routing-Preserving Importance Sampling</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>VISTA: Efficient Multi-Teacher On-Policy Distillation for Large Language Models via Routing-Preserving Importance Sampling</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 多教师 on-policy 蒸馏把领域专家的互补能力并入单一学生，但硬路由只用一个教师监督、精确池聚合的推理成本随池规模线性增长。
+<strong>方法</strong> VISTA 路由保持重要性采样：始终评估路由教师，用重要性加权辅助教师查询估计其余池的修正；以路由教师作控制变量得到条件无偏估计，期望只需 (1+p) 次教师评估、与池大小无关；方差自适应提议按历史教师分数残差分配查询。
+<strong>关键数字</strong> 三专家池、三个能力域、三模型族等配置下，Qwen2.5 达到精确池平均恢复的 97.3%，每 rollout 用 1.50 次而非 3 次教师评估。
+<strong>为什么值得看</strong> 多域能力整合的成本可扩展方案。</p>
+<p><a href="https://arxiv.org/abs/2612.07534">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07534">阅读原文 ↗</a></p>
+</body>
+</html>

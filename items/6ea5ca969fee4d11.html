@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Probability-Based Static Analysis to Lower Overhead in Floating-Point Exception Detection in NVIDIA GPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>A Probability-Based Static Analysis to Lower Overhead in Floating-Point Exception Detection in NVIDIA GPUs</h1>
+<p class="meta-line">arXiv cs.PL · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> GPU 程序中的浮点异常（NaN、无穷、除零）会静默传播，现有动态检测工具如 FPChecker、GPU-FPX 运行时开销大，难以用于大规模应用。
+<strong>方法</strong> 提出静态分析框架，逐指令分析 SASS 文件、比较 IEEE 754 位模式异常概率与阈值，并沿数据流图比较基本块内传播概率，只对高风险浮点指令选择性插桩。
+<strong>关键数字</strong> 在 4 个 CUDA benchmark 套件的 19 个程序上，能在 ≥90% 异常检测覆盖率下消除部分检查。
+<strong>为什么值得看</strong> 以静态分析换动态开销，让浮点异常检测可用于大规模 GPU 应用。</p>
+<p><a href="https://arxiv.org/abs/2612.06994">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.06994">阅读原文 ↗</a></p>
+</body>
+</html>

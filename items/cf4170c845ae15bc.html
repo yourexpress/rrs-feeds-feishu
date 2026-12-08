@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale</h1>
+<p class="meta-line">MiniMax · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 稀疏注意力降低理论 FLOPs 不等于端到端加速，现代 GPU 上的实际效率由矩阵单元算术强度、特殊函数吞吐与计算-通信-访存编排决定。
+<strong>方法</strong> MSA2 与硬件约束协同设计：主分支用共享 KV 的 MQA（更多查询头、更大头维度）提升算术强度；索引分支只用低精度矩阵乘与 max 归约打分，2 层 lookahead 把 KV 加载移出关键路径并支持解码期全量 KV 卸载；配套 MagiSparse 上下文并行系统。
+<strong>关键数字</strong> 部署在 MiniMax-M4 全部注意力层，每 token 每层 KV 缓存较 MiniMax-M3 降低 4 倍；FP8 prefill 与解码的稀疏注意力 TFLOP/s 分别为 MSA 的 4.48× 和 8.00×。
+<strong>为什么值得看</strong> 前沿规模长上下文建模的硬件高效实现。</p>
+<p><a href="https://arxiv.org/abs/2612.07395">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07395">阅读原文 ↗</a></p>
+</body>
+</html>

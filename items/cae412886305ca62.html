@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KANRoute: Learned Adaptive Expert Routing for Energy-Efficient Mixture-of-Experts Language Models</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>KANRoute: Learned Adaptive Expert Routing for Energy-Efficient Mixture-of-Experts Language Models</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> MoE 语言模型每个 token 都跑固定数量专家，但许多 token 其实用更少专家即可。
+<strong>方法</strong> KANRoute 在预训练模型冻结路由器上加一层小型 Kolmogorov-Arnold 网络，学习修正路由分数，让 top-p 路由在简单 token 上提前停止；专家权重不变，单个阈值在推理时调节质量-算力权衡。
+<strong>关键数字</strong> Qwen3-30B-A3B 在约 5% 困惑度增加下每 token 运行 6.15/8 专家（最佳免训练基线 7.24）；Jetson AGX Orin 上 batch 8 时对 Qwen1.5-MoE-A2.7B、OLMoE-1B-7B 每 token 节能 23.1% 和 13.4%。
+<strong>为什么值得看</strong> 免训练 retrofit，嵌入式平台显著节能。</p>
+<p><a href="https://arxiv.org/abs/2612.06719">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.06719">阅读原文 ↗</a></p>
+</body>
+</html>

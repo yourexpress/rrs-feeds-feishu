@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A multi-trajectory feasibility pump with shared-matrix batched PDLP on Ascend neural processing units</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>A multi-trajectory feasibility pump with shared-matrix batched PDLP on Ascend neural processing units</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 可行性泵启发式做多轨迹探索时，逐轨迹的投影 LP 成为吞吐瓶颈。
+<strong>方法</strong> MT-FP 利用各轨迹共享约束矩阵的特性，把多轨迹 FP、共享矩阵批量 PDLP 与稀疏-稠密矩阵乘（SpMM）结合，各轨迹独立自适应步长、权重与终止决策。
+<strong>关键数字</strong> 在 159 个 MIPLIB 2017 实例（3 seeds、477 次运行、600 秒限制）上，8 条 SpMM 轨迹把可行运行从 136 增至 148，112 次改进 incumbent，平均首次可行时间减少 14.73 秒；SpMM 使中位 LP 迭代提高 2.80×。
+<strong>为什么值得看</strong> 在昇腾 NPU 上验证轨迹宽度与批量乘法的联合必要性。</p>
+<p><a href="https://arxiv.org/abs/2612.07691">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07691">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOST: Model Merging via Orthogonal Space Transformation</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>MOST: Model Merging via Orthogonal Space Transformation</h1>
+<p class="meta-line">UESTC · 2026-12-04 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 基于共享骨干的大量任务 adapter 合并常受任务间权重更新干扰，而在什么空间合并这一因素被普遍忽视。
+<strong>方法</strong> MOST 通过最小化一个逐元素重叠目标来选择合并空间：在正交群上用黎曼梯度下降求解，使变换后空间中每个位置至多被一个任务主导；稀疏化与合并在此优化空间中完成后再反变换。
+<strong>关键数字</strong> 在多个基准与任务上，聚合性能整体优于现有模型合并方法。
+<strong>为什么值得看</strong> 免训练、适用于任意 PEFT 方法产出的权重更新，无需修改。</p>
+<p><a href="https://arxiv.org/abs/2612.07596">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.07596">阅读原文 ↗</a></p>
+</body>
+</html>
