@@ -22,9 +22,11 @@
 <h1>SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors</h1>
 <p class="meta-line">arXiv cs.DC · 2026-12-07 · 论文PDF / 每日精选</p>
 
-<p>跨 GPU 代际与厂商的全栈确定性 LLM 推理 SamePath，保证位级一致 token 与对数概率</p>
-<blockquote><p>LLM inference is deterministic when the same model checkpoint, prompt, and seed always yield bit-identical tokens and log-probabilities across runs. This property underpins stable on-policy reinforcement learning, reproducible evaluation, and verifiable serving. In practice, however, non-determinism arises across every layer of the serving stack: scheduling, speculative decoding, and parallelism in the runtime; kernels and compilers; and the instruction sets and tensor cores of the hardware. As a result, existing determinism easily breaks whenever runtime features, model families, GPU generations, or hardware vendors change. What does it take to make determinism full-stack, agnostic to both runtime and hardware? We present SamePath, the first serving system to achieve bit-identical determinism for BF16 checkpoints across NVIDIA and AMD GPUs. SamePath enforces one invariant at every layer of the serving stack, where each output value is computed by the same arithmetic operations in the same order, regardless of how its request is batched, scheduled, or parallelized. Its three tiers, Family, Cross, and XV, trust progressively fewer hardware operations and so reach farther: Hopper and…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM 推理确定性（同一 checkpoint、prompt、seed 产出位级一致的 token 与对数概率）支撑稳定的 on-policy RL、可复现评测与可验证服务，但调度、投机解码、内核编译与硬件指令集每一层都会引入不确定性，换运行时或换 GPU 即破坏确定性。</p>
+<p><strong>方法</strong> SamePath 是首个在 NVIDIA 与 AMD GPU 上对 BF16 checkpoint 实现位级一致确定性的服务系统：在服务栈每一层强制"相同算术、相同顺序"不变量，无论请求如何批处理、调度或并行；Family、Cross、XV 三档逐步信任更少的硬件操作，从而覆盖 Hopper/Blackwell 四代 NVIDIA 与 AMD。</p>
+<p><strong>关键数字</strong> 8 种 GPU、4 个模型下，族内保留默认非确定性吞吐的 60-81%，跨厂商最高 55%；比 SGLang 同 GPU 确定性模式快至 2.6x（Family）与 2.0x（XV）。</p>
+<p><strong>为什么值得看</strong> 为"确定性推理"设定了全栈实现标准，对稳定 RL 训练与多厂商部署场景有直接价值。</p>
+<p><a href="https://arxiv.org/abs/2612.11575">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.11575">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>TopoCompile: Molecular Generation with Exact Global Count Constraints</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-17 · 论文PDF</p>
 
-<p>Molecular generation designs novel molecules with desired structures and properties. Global count constraints specify molecular size, elemental composition, and ring content without prescrib</p>
-<blockquote><p>Molecular generation designs novel molecules with desired structures and properties. Global count constraints specify molecular size, elemental composition, and ring content without prescribing detailed structure. Property-conditioned generators steer generation toward such targets but do not guarantee exact satisfaction. We introduce TopoCompile, which combines an autoregressive component-tree generator with a dynamic-programming compiler for supported component-additive integer counts. TopoCompile represents molecules as trees of intact ring systems and individual atoms, making each supported count additive over components. At each step, an autoregressive Transformer scores component and attachment actions, while the compiler masks actions with no target-satisfying completion. Within the fixed component vocabulary and typed attachment rules, constrained decoding guarantees exact equality for supported non-negative, component-additive integer counts. Applied at inference time, these checks let the same trained generator support different targets and count combinations without retraining. Across four benchmarks, TopoCompile achieves 100% Exact-valid yield for Common and Rare four-c…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 分子生成要满足全局计数约束（分子大小、元素组成、环数）而不预设详细结构；属性条件生成器只能引导、不能保证精确满足。</p>
+<p><strong>方法</strong> TopoCompile = 自回归组件树生成器 + 动态规划编译器（面向组件可加整数计数）：分子表示为完整环系与单个原子组成的树，每个受支持计数对组件可加；每步 Transformer 给组件与连接动作打分，编译器屏蔽任何无目标满足补全的动作；在固定组件词表与类型化连接规则下，约束解码保证受支持计数的精确相等，且推理期检查让同一生成器零重训支持不同目标。</p>
+<p><strong>关键数字</strong> 四个基准上 Common 与 Rare 四计数目标组 100% Exact-valid 产出；各数据集最强基线在 Rare 目标上最高仅 44.9%；无条件生成中四数据集全部取得最高有效性或 V.U.N.。</p>
+<p><strong>为什么值得看</strong> 把计数约束"编译"进生成过程的强约束分子生成方法，药物设计工具性强。</p>
+<p><a href="https://arxiv.org/abs/2610.24511">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24511">阅读原文 ↗</a></p>
 </body>
 </html>

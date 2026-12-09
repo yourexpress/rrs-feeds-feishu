@@ -22,9 +22,11 @@
 <h1>RAFT: Redundancy-Aware Input Filtering for Temporal Graph Neural Network Training</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-17 · 论文PDF</p>
 
-<p>Temporal graph neural networks (TGNNs) have shown strong performance on dynamic graph learning tasks by continuously updating node memories from evolving interactions (i.e., events) and leve</p>
-<blockquote><p>Temporal graph neural networks (TGNNs) have shown strong performance on dynamic graph learning tasks by continuously updating node memories from evolving interactions (i.e., events) and leveraging these memories for downstream predictions. As graphs grow rapidly in modern applications, training requires processing an increasing number of events; meanwhile, each event can update node memories used by later events, creating dependencies that constrain parallel execution and limit the benefits of additional computing resources. These costs motivate an upstream question: Are all events, and the dependencies they introduce, necessary for learning? We investigate this question through two roles of temporal events: prediction targets and historical events sampled as inputs. We observe that targets involving stable node memories tend to exhibit lower prediction loss, while filtering historical events associated with stable memories can retain similar training-loss trajectories in several evaluated settings. Together, these observations suggest an opportunity to identify input redundancy through changes in node memories. Building on this opportunity, we propose RAFT, a redundancy-aware inpu…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 时序图神经网络（TGNN）训练需处理快速增长的事件流，而事件间依赖（每个事件更新后续事件使用的节点记忆）限制并行、削弱加算力的收益；是否所有事件及其引入的依赖对学习都必要？</p>
+<p><strong>方法</strong> 观察发现：稳定节点记忆相关的预测目标损失更低，过滤稳定记忆相关历史事件可保持相近训练损失轨迹；RAFT 据此跟踪训练中的记忆变化，驱动两个过滤器——root-event 过滤在训练前剔除选定预测目标，support-event 过滤在采样时排除选定历史上下文。</p>
+<p><strong>关键数字</strong> 三个 TGNN 模型、五个数据集上平均减少训练输入 35.23%、最高 97.11%，记录训练时间最高降低 52.56%，模型精度变化可忽略。</p>
+<p><strong>为什么值得看</strong> 把"输入冗余识别"做进 TGNN 训练流程，直接降低算力与依赖开销。</p>
+<p><a href="https://arxiv.org/abs/2610.24875">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24875">阅读原文 ↗</a></p>
 </body>
 </html>

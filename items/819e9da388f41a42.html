@@ -22,9 +22,11 @@
 <h1>Strong Post-Training from Permissive, Reasoning-Dominant, Web-Scale Pretraining</h1>
 <p class="meta-line">LAION · 2026-12-08 · 论文PDF / 每日精选</p>
 
-<p>宽松、推理主导、网络规模预训练后的强后训练效果对比研究</p>
-<blockquote><p>Can front-loading instruction and reasoning data into pre-training make permissive-first pretraining competitive with traditional non-permissive mixtures after post-training? We compare 1.7B-parameter models pretrained on 300B tokens under a fixed recipe across four pre-training datasets, of which two are permissive. We first look at Tulu3 SFT and DPO, where such enrichment via front-loading improves reasoning and instruction scores in every pre-training dataset. At matched pretraining compute, both enriched permissive mixtures outperform the tested unenriched non-permissive references on the reasoning-and-instruction suite. At 16K context, they also score above both enriched non-permissive references. We then perform further reasoning SFT on the Tulu3 SFT checkpoints using the same 30K samples OpenThoughts3 dataset. Enriched models from both permissive and non-permissive pre-training datasets achieve substantial further gains on math/code/reasoning. Without front-loading, reasoning SFT outcome strongly drops for all pre-training datasets. Additional controls on MixtureVitae as a permissive mixture show that excluding the OpenThoughts3 reasoning traces data from pretraining reduces…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 把指令与推理数据前置进预训练，能否让宽松许可（permissive）预训练在后续训练后与传统非 permissive 混合配方竞争？</p>
+<p><strong>方法</strong> 固定配方下比较 1.7B 模型在 300B token 上的四种预训练数据集（其中两种 permissive）；先评估 Tulu3 SFT 与 DPO，再对 Tulu3 SFT checkpoint 用同一 30K OpenThoughts3 样本做进一步推理 SFT，并以 MixtureVitae 做对照（剔除 OpenThoughts3 推理痕迹数据）。</p>
+<p><strong>关键数字</strong> 匹配预训练算力下，两种富集 permissive 混合在推理+指令套件上超过未富集非 permissive 参照；16K 上下文下也超过富集非 permissive 参照；剔除推理痕迹数据会显著削弱后续后训练收益。</p>
+<p><strong>为什么值得看</strong> 为"permissive 数据也能练出强后训练模型"提供了系统证据，对数据合规与预训练配方选择有指导意义。</p>
+<p><a href="https://arxiv.org/abs/2612.10296">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.10296">阅读原文 ↗</a></p>
 </body>
 </html>

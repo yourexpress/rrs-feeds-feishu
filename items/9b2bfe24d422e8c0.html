@@ -22,9 +22,11 @@
 <h1>Sillage: Fast Serving of Block-Diffusion Mixture-of-Experts Language Models</h1>
 <p class="meta-line">arXiv cs.DC · 2026-12-07 · 论文PDF / 每日精选</p>
 
-<p>面向块扩散 MoE 语言模型（LLaDA 2.x）的快速服务系统 Sillage</p>
-<blockquote><p>Diffusion large language models (dLLMs) have recently emerged as an alternative to autoregressive models, predicting multiple masked tokens at once and refining them over several denoising steps. Models such as LLaDA~2.0 and 2.1 apply this to one block of tokens at a time and combine it with Mixture-of-Experts (MoE) backbones. Although larger batches generally improve serving throughput by raising GPU utilization, increasing the batch size from 32 to 512 yields only a 1.7$\times$ throughput gain for LLaDA~2.0-mini on SGLang. This is mainly due to four costs that every denoising step repeats: host-side batch rebuilding, full-vocabulary logit gathering in the lm-head, recomputation of committed tokens whose KV no longer changes, and a tensor-parallel all-reduce after every attention and MoE layer. We present Sillage, a serving framework for diffusion MoE models that consists of two parts. A freeze-aware asynchronous block-decoding engine keeps the whole denoising step, including the commit decision, on the device in one CUDA-graph, so that the host never rebuilds the batch. In the same graph, the lm-head returns far less information per token than full-vocabulary logits, and committe…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 扩散 LLM（LLaDA 2.0/2.1 类）以块扩散 + MoE 为骨干，但批大小从 32 增至 512 时 LLaDA 2.0-mini 在 SGLang 上吞吐仅提升 1.7x，原因在于每步去噪重复的四种开销：主机端批重建、lm-head 全词表 logit 收集、KV 已稳定 token 的重计算、每层 attention/MoE 后的张量并行 all-reduce。</p>
+<p><strong>方法</strong> Sillage 由两部分组成：freeze-aware 异步块解码引擎把整个去噪步（含提交决策）放进单个 CUDA-graph，主机永不重建批；专家并行 megakernel 每 MoE 层一个持久核，融合 dispatch、专家计算与 combine，消除 all-reduce，并用共享专家填补各 GPU 负载不均。</p>
+<p><strong>关键数字</strong> 8×H100 离线推理下比 SGLang 快 2.8-4.2x（16B LLaDA 模型）、1.9-2.5x（100B 模型）；Poisson 到达在线服务下饱和请求率为 SGLang 的 2.2-7.8x。</p>
+<p><strong>为什么值得看</strong> 扩散 MoE 这一新兴模型族的首个专用服务框架，量化了去噪步的四大开销并逐一消解。</p>
+<p><a href="https://arxiv.org/abs/2612.10463">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.10463">阅读原文 ↗</a></p>
 </body>
 </html>

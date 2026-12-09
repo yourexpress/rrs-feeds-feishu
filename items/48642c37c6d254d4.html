@@ -22,9 +22,11 @@
 <h1>ProbePO: Sparse Probes, Redistributed Credit for Critic-Free LLM Reinforcement Learning</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-17 · 论文PDF</p>
 
-<p>Reinforcement learning from verifiable rewards assigns one terminal reward to an entire reasoning trajectory, obscuring how individual reasoning steps contributed to the outcome. GRPO broadc</p>
-<blockquote><p>Reinforcement learning from verifiable rewards assigns one terminal reward to an entire reasoning trajectory, obscuring how individual reasoning steps contributed to the outcome. GRPO broadcasts a group-normalized advantage to every response token, while finer-grained approaches often rely on dense auxiliary rollouts or branching schemes that can also alter the data used for policy updates. We cast the missing middle as budgeted measurement: with a limited rollout budget, which partial solutions should be evaluated, and how should their value estimates refine credit? ProbePO selects partial-solution states with a reward-free uncertainty score and estimates their expected verifier rewards under a capped continuation budget. ProbePO redistributes, rather than replaces, GRPO's trajectory-level advantage across tokens while preserving each trajectory's mean token-level advantage; probe continuations serve only as measurements. Across three DeepSeekMath and Qwen-family models spanning 1.5B-7B parameters, ProbePO consistently outperforms GRPO and achieves the highest accuracy among the four evaluated methods in 16 of 18 model-benchmark comparisons. Against dense-probing VinePPO on DeepSe…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 可验证奖励 RL 把一个终局奖励分配给整条推理轨迹，模糊了各步骤的贡献；GRPO 把组归一化优势广播给每个 token，而更细粒度的方法常依赖密集辅助 rollout 或分支方案、可能改变策略更新所用数据。</p>
+<p><strong>方法</strong> ProbePO 把缺失的中间层建模为"预算化测量"：用无奖励不确定性分数选择部分解状态，在受限续写预算下估计其期望验证奖励；它重分配而非替换 GRPO 的轨迹级优势，并保持每条轨迹的平均 token 优势不变，probe 续写仅作测量。</p>
+<p><strong>关键数字</strong> DeepSeekMath 与 Qwen 家族三个 1.5B-7B 模型上，18 个模型-基准比较中 16 个取得最高准确率；相对 dense-probing VinePPO（DeepSeekMath-7B）六个基准全部更高，端到端训练时间少 76%。</p>
+<p><strong>为什么值得看</strong> critic-free RL 信用分配的轻量新机制，训练成本优势显著。</p>
+<p><a href="https://arxiv.org/abs/2610.24515">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24515">阅读原文 ↗</a></p>
 </body>
 </html>

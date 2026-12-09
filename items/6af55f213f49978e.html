@@ -22,9 +22,11 @@
 <h1>Taming the Long Tail in Federated Crop Disease Diagnosis: Adaptive-Threshold Semi-Supervised Learning Under Extreme Non-IID Heterogeneity</h1>
 <p class="meta-line">arXiv cs.LG · 2026-07-14 · 论文PDF</p>
 
-<p>Federated learning (FL) offers a privacy-preserving pathway to collaborative crop disease diagnosis across geographicall</p>
-<blockquote><p>Federated learning (FL) offers a privacy-preserving pathway to collaborative crop disease diagnosis across geographically distributed farms, yet real agricultural deployments face a compounding trio of obstacles: severe class imbalance in disease prevalence, extreme non-IID data distributions arising from regional crop specialization, and acute scarcity of expert-annotated labels. We show that state-of-the-art federated semi-supervised learning (FSSL) methods relying on a fixed pseudo-labeling confidence threshold fail catastrophically under these joint conditions. On a 38-class crop disease benchmark partitioned pathologically across ten clients with only 5% labeled data and a 10:1 class-imbalance ratio, a representative fixed-threshold baseline (RSCFed) attains an F1-score of exactly zero on six disease classes. We introduce AgriSSFL, a federated semi-supervised framework built on three interlocking components: (i) an adaptive disease-prevalence threshold that scales each class's pseudo-label acceptance criterion inversely to its locally estimated confidence, requiring no extra communication; (ii) a dual-path consistency objective with a Gaussian ramp-up schedule that suppresses …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 联邦作物病害诊断面临三重合击：病害类别严重失衡、区域作物专业化导致的极端 non-IID 分布、专家标注极度稀缺；依赖固定伪标签置信阈值的 SOTA 联邦半监督方法在此条件下会灾难性失败。</p>
+<p><strong>方法</strong> AgriSSFL 三组件：按病害流行度自适应的伪标签阈值（各类阈值与其局部估计置信度成反比、零额外通信）；双路径一致性目标 + Gaussian ramp-up 调度抑制早期伪标签噪声；余弦相似度加权聚合规则，降权偏离经验共识方向的客户端更新。</p>
+<p><strong>关键数字</strong> 38 类基准、10 客户端、仅 5% 标注、10:1 类别失衡下，固定阈值基线 RSCFed 在 6 个病害类上 F1 恰为 0；AgriSSFL 恢复全部 6 类，macro-F1 提升 +19.79 个百分点（0.8297 vs 0.6318），38 类中 33 类胜出，零额外通信成本。</p>
+<p><strong>为什么值得看</strong> 极难联邦设置（稀疏标注+极端非 IID）下的实用方案，农业场景典型性强。</p>
+<p><a href="https://arxiv.org/abs/2612.07996">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.07996">阅读原文 ↗</a></p>
 </body>
 </html>

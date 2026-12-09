@@ -22,9 +22,11 @@
 <h1>Pair-Aware Optimization: Coordinating Exploration and Refinement for Jailbreaking LLM Agents</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-17 · 论文PDF</p>
 
-<p>Large Language Model (LLM) agents are vulnerable to adversarial inputs that induce attacker-specified malicious behaviors, commonly referred to as jailbreaking. Existing optimization-based j</p>
-<blockquote><p>Large Language Model (LLM) agents are vulnerable to adversarial inputs that induce attacker-specified malicious behaviors, commonly referred to as jailbreaking. Existing optimization-based jailbreak attacks primarily employ first-order (FO) methods that leverage gradient information or zeroth-order (ZO) methods that rely on function-value feedback. However, their complementarity and optimization ordering remain underexplored. We systematically investigate four strategies: pure ZO, pure FO, ZO-&gt;FO, and FO-&gt;ZO, and develop a ZO-FO framework that explores adversarial prefixes through ZO optimization and refines their corresponding suffixes through FO optimization. To coordinate the two processes, we introduce Pair-aware optimization, which retains multiple prefix candidates, conditionally refines their suffixes and selects among the resulting prefix-suffix pairs. We further investigate agent jailbreaking from a more general stochastic-generation perspective, where the same adversarial input can induce diverse reasoning trajectories and actions that a single greedy output cannot capture. Accordingly, we adopt consistent stochastic decoding during both optimization and evaluation. Exper…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM agent 易受诱导恶意行为的对抗输入（越狱）攻击；现有基于优化的攻击分一阶（FO，用梯度信息）与零阶（ZO，用函数值反馈）两类，但二者的互补性与优化顺序未被充分探索。</p>
+<p><strong>方法</strong> 系统比较纯 ZO、纯 FO、ZO→FO、FO→ZO 四种策略，提出 ZO-FO 混合框架：ZO 探索对抗前缀、FO 精化对应后缀；Pair-aware 优化保留多个前缀候选、条件式精化后缀并选出最优前后缀对；从随机生成视角研究 agent 越狱，优化与评估均用一致随机解码。</p>
+<p><strong>关键数字</strong> 摘要未给出具体攻击成功率数值；在恶意指令与恶意环境基准上混合优化超过单一优化器，且优化顺序显著影响攻击效果。</p>
+<p><strong>为什么值得看</strong> 越狱攻击方法论的体系化研究，对 agent 安全评估与防御有参考价值。</p>
+<p><a href="https://arxiv.org/abs/2610.24823">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24823">阅读原文 ↗</a></p>
 </body>
 </html>

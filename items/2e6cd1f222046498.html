@@ -22,9 +22,11 @@
 <h1>Sieve: Adaptive Late Materialization of FP8 KV for Sparse-Attention Prefill</h1>
 <p class="meta-line">arXiv cs.DC · 2026-12-07 · 论文PDF / 每日精选</p>
 
-<p>稀疏注意力 prefill 的 FP8 KV 自适应延迟物化 Sieve，兼顾精度与吞吐</p>
-<blockquote><p>In agentic LLM serving, most prefills append new tokens to a long, mostly cached context. Sparse attention bounds the work per query, and an FP8 KV cache holds nearly twice as many tokens as a BF16 cache. To preserve model accuracy, the attention still computes in BF16, so every entry it reads must first be converted. Serving systems convert either the whole context before the attention, which suits fresh prefills, or each selected entry once per query, which suits decode. Appends fit neither: on each GPU, an append of up to 2K tokens reads only 5-31% of a 64K-208K-token context, and each entry it reads is selected by about 11 of its queries. They call for late materialization, as in column stores: converting only the entries that a request reads, each once, after the indexer has chosen them. Late materialization pays off only when it is chosen per request and hidden under the attention. We present Sieve, a sparse attention operator that reads an FP8 KV cache, computes in BF16, and chooses per request, on the GPU, whether to convert the union of the selections or the whole context. Sieve hides the conversion in a dedicated warp group of a persistent attention kernel, converts into …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> agentic LLM 服务中大多数 prefill 是在长上下文上追加新 token。稀疏注意力限制每查询工作量，FP8 KV 缓存容量接近 BF16 的两倍，但注意力仍需 BF16 计算，读取的每项都要先转换；整段转换适合全新 prefill，逐项转换适合 decode，追加场景两者都不匹配。</p>
+<p><strong>方法</strong> Sieve 是一个稀疏注意力算子：读 FP8 KV 缓存、以 BF16 计算，在 GPU 上按请求决定转换"选中项并集"还是"整个上下文"；转换隐藏于持久注意力核的专用 warp 组，结果与整段转换位级一致。</p>
+<p><strong>关键数字</strong> 单次追加最多 2K token 只读取 64K-208K 上下文的 5-31%，每个被读项约被 11 个查询选中；纯追加步骤上比"整段转换+FlashMLA"快 1.43x，平均 1.32x。</p>
+<p><strong>为什么值得看</strong> 把列存储式"延迟物化"引入 KV 缓存读取，直击长上下文 agent 场景的 prefill 瓶颈。</p>
+<p><a href="https://arxiv.org/abs/2612.11674">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.11674">阅读原文 ↗</a></p>
 </body>
 </html>
