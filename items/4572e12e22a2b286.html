@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DualSize: GPU-Batched Primal-Dual Gate Sizing and Buffering Across All Eight Public ISPD 2026 Benchmarks</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>DualSize: GPU-Batched Primal-Dual Gate Sizing and Buffering Across All Eight Public ISPD 2026 Benchmarks</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-06 · 论文PDF</p>
+
+<p>Post-placement buffering, gate sizing, and threshold-voltage (Vth) assignment remain slow CPU loops in physical synthesi</p>
+<blockquote><p>Post-placement buffering, gate sizing, and threshold-voltage (Vth) assignment remain slow CPU loops in physical synthesis. Across the eight public ISPD 2026 ASAP7 benchmarks (14.6K to 1.38M input instances, with soft blockages and 37 to 220 SRAM macros), OpenROAD Resizer and the top three contest binaries run for 1.59 to 4.44 hours total; single million-gate runs take up to 106 minutes. We present DualSize, a GPU-batched primal-dual Lagrangian relaxation solver paired with SDC-aware buffer insertion and a C++17 site legalizer. By indexing only the 378 unique ASAP7 combinational NLDM templates (28.0 MB in float32) and checkpointing activations past 200K cells, DualSize runs up to 1.51M buffered instances inside one 24 GiB RTX 4090. Every output is checked with unmodified ISPD 2026 OpenROAD global routing and 5/5 formal equivalence scripts. Across all eight public designs, including held-out bsg_chip_v2 (files never fetched before code freeze), DualSize reaches an eight-design mean score of 111.48 in 377.4 s across three RTX 4090 hosts (vs. 111.47 in 15,989.7 s for first-place IRISLab, 104.46 for HLFC, 103.51 for PTSD, and 79.53 for Resizer). Held-out bsg_chip_v2 scores 91.34 in 198.…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.10129">阅读原文 ↗</a></p>
+</body>
+</html>

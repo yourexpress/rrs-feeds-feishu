@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>GPU-Initiated CPU Expert Offload on Intel GPUs: Device-Side Hand-off Pitfalls and the Exposed CPU Step</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-07 · 论文PDF</p>
+
+<p>Hybrid CPU-GPU inference serves a Mixture-of-Experts (MoE) model that does not fit in GPU memory by computing some exper</p>
+<blockquote><p>Hybrid CPU-GPU inference serves a Mixture-of-Experts (MoE) model that does not fit in GPU memory by computing some experts on the host CPU, with one CPU hand-off per MoE layer. Ostinato recently moved this hand-off from host callbacks into GPU kernels on NVIDIA GPUs, through a device-side mailbox in mapped host memory. We bring the mechanism to Intel GPUs, in SGLang with kt-kernel's AMX experts on an Arc Pro B60 and a Xeon 6980P. The B60 does not declare atomic access to host memory shared with the CPU. A kernel that waits on such memory anyway lost 76-84% of the CPU's updates with atomic loads, and with plain loads saw host writes only in runs where another process used, or may have used, the device. With the completion word in device memory mapped into the host, 2,132,000 round trips, fully checked on the device, were correct, and a round trip adds 10 $μ$s to a recorded graph. For Qwen3-30B-A3B (61 GB) on one 24 GB B60, the decode step then records into one device graph, the hand-off's host path of about 8 ms per token is gone, and the CPU expert step it used to hide becomes the critical path. We find two causes on the dual-socket Xeon. Each GPU phase slows the next CPU step by 3…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.10247">阅读原文 ↗</a></p>
+</body>
+</html>

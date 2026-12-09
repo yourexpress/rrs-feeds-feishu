@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emptying Input Columns at a Fixed Weight Count: A Pre-Specified Placebo Test in Pruned Transformer Encoders</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Emptying Input Columns at a Fixed Weight Count: A Pre-Specified Placebo Test in Pruned Transformer Encoders</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-05 · 论文PDF</p>
+
+<p>Recent work treats input columns that a pruner empties, so that no kept weight reads the input ("channel corruption"), a</p>
+<blockquote><p>Recent work treats input columns that a pruner empties, so that no kept weight reads the input ("channel corruption"), as harmful and designs pruning scores to avoid them. We test a narrow form of this claim at a fixed kept-weight count per matrix. One MNLI checkpoint each of DistilBERT, BERT and RoBERTa was pruned to 50-70% sparsity by magnitude or Wanda scores and repaired so that no row or column was empty. An isolate arm then emptied a random 5% of each matrix's input columns, and a placebo removed as many approximately score-matched weights elsewhere; both had a short recovery (96 optimizer steps). Under a rule fixed in a self-timestamped registration (all deviations reported), 8 of 18 model-selector-sparsity configurations had a mean harm above 1 accuracy point with a 95% interval above zero, but no lower bound exceeded 1. An exploratory follow-up showed that the contrast is a bundle: on attention-output and feed-forward-output matrices, emptying a column also strands the upstream row that writes it, about 2% of the kept weights. Reallocating that budget cut the mean harm from 0.98 to 0.17 points, in an arm without its own placebo. A second exploratory follow-up, registered a…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.09092">阅读原文 ↗</a></p>
+</body>
+</html>

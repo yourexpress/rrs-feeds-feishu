@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recovering Accuracy from Completed Fine-Tuning Searches</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Recovering Accuracy from Completed Fine-Tuning Searches</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-06 · 论文PDF</p>
+
+<p>Hyperparameter searches for fine-tuning pretrained models can consume substantial training resources, yet the classifier</p>
+<blockquote><p>Hyperparameter searches for fine-tuning pretrained models can consume substantial training resources, yet the classifier they return is not always the most accurate one they have trained. Rather than repeating a disappointing search, we find that changing the final selection achieves accuracy comparable to that of a new search, even when the online monitor changes which configurations are explored. Across 270 vision and 72 multiple-choice language multi-fidelity searches, re-selecting checkpoints from log-loss-guided searches by the Brier score after temperature scaling reduces mean test error from 13.01% to 11.32% and from 23.22% to 22.01%, respectively, compared with 11.22% and 22.77% for new searches guided by that score. Changing the selection score drives recovery in vision, while access to intermediate checkpoints is particularly valuable in language. We explain how confidence growth affects model rankings, derive conditions for disagreement between scores after temperature scaling, and examine how candidate composition and validation size affect selection. These findings offer an alternative to repeating a search: load a better checkpoint or retrain only the selected configu…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.09948">阅读原文 ↗</a></p>
+</body>
+</html>

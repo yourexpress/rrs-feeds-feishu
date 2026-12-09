@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegGraft: Region-Aware Block Reuse in Diffusion Transformers</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>RegGraft: Region-Aware Block Reuse in Diffusion Transformers</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-07 · 论文PDF</p>
+
+<p>Diffusion Transformers have become a core architecture for high-quality generative modeling, but training them from scra</p>
+<blockquote><p>Diffusion Transformers have become a core architecture for high-quality generative modeling, but training them from scratch remains computationally expensive. Prior representation analyses and our Centered Kernel Alignment (CKA) measurements show that pretrained Diffusion Transformers develop contiguous depth-wise regions with high within-region similarity. Motivated by this observation, we study whether pretrained blocks from these regions can be reused as parameter-level initialization units for a target generative model. We introduce RegGraft, a region-aware block reuse method that supports two transfer settings. When donor and target blocks have compatible parameter shapes, RegGraft directly copies the selected pretrained blocks and provides early-optimization gains on the target task. When their attention-head counts or dimensions differ, RegGraft applies deterministic tensor-subspace mapping, while unmatched parameter entries retain the target-native initialization. After grafting, all parameters are optimized end-to-end with the original generative objective, without auxiliary representation losses, frozen teachers, or inference-time modules. Experiments on image, robot acti…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.10774">阅读原文 ↗</a></p>
+</body>
+</html>

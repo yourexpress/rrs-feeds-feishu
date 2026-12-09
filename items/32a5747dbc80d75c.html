@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs</h1>
+<p class="meta-line">Microsoft Research Asia · 2026-12-05 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 索引型稀疏注意力的索引阶段开销大，固定分块假设每区域可由单一摘要等好表示。
+<strong>方法：</strong> SCALE 训练免分层索引，按 key 分散度自适应分组：高分散区拆块、同质邻居合并。
+<strong>关键数字：</strong> Top-2048 召回提升 0.32~2.37pp；RULER 从 65.6 升至 83.5；128K 负载 TTFT 降 37.4%（20.963s→13.120s）。
+<strong>为什么值得看：</strong> 微软亚研院，提升摘要保真度且训练免，改善长上下文首字延迟。
+<a href="https://arxiv.org/abs/2612.09048">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.09048">阅读原文 ↗</a></p>
+</body>
+</html>

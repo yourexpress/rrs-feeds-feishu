@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preserving Attention Normalization and Atomic Forces in Graph-Parallel Equiformer</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Preserving Attention Normalization and Atomic Forces in Graph-Parallel Equiformer</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-06 · 论文PDF</p>
+
+<p>Each Equiformer attention head normalizes its scores over all edges entering an atom.</p>
+<blockquote><p>Each Equiformer attention head normalizes its scores over all edges entering an atom. The force on that atom also depends on edges where it serves as the source. We partition a single graph by assigning each destination's incoming edges to one GPU and sharing updated atom features between blocks. To recover forces, we differentiate one copy of the predicted energy and sum coordinate derivatives across devices. Across three consecutive FP64 updates on MD17 aspirin, the maximum scaled discrepancies from single-GPU training are below $10^{-12}$ for both forces and parameter gradients. On OC20 IS2RE 100k, with the same structures in each optimizer update, eight-GPU graph parallelism reaches $4.06\times$ the single-GPU median training throughput and cuts median peak allocation from 4.64 to 2.37 GiB per GPU. Whole-structure data parallelism reaches $6.70\times$ the single-GPU rate. The in-distribution validation mean absolute errors of the three selected checkpoints span 0.56 meV. On QM9 polarizability, the graph partition reduces median peak allocation per GPU by 65.1% relative to eight-GPU whole-structure training over the first 48 epochs. Code and numerical checks are available at htt…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.09504">阅读原文 ↗</a></p>
+</body>
+</html>

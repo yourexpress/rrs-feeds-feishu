@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Does the Hardware CRC Unit Pay Off? Cycle-Accurate Comparison with Lookup-Table and Sliced Software CRC on the STM32L432KC</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>When Does the Hardware CRC Unit Pay Off? Cycle-Accurate Comparison with Lookup-Table and Sliced Software CRC on the STM32L432KC</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-05 · 论文PDF</p>
+
+<p>Many STM32 microcontrollers contain a configurable CRC unit, but published comparisons with software implementations are</p>
+<blockquote><p>Many STM32 microcontrollers contain a configurable CRC unit, but published comparisons with software implementations are scarce, often use a bit-by-bit software reference, and cover only CRC-32. We measure CRC-32, CRC-16/MODBUS and CRC-8 on an STM32L432KC (Arm Cortex-M4F running at 80 MHz) with the DWT cycle counter, for block sizes from 4 to 4096 bytes. Each algorithm is implemented in software (bitwise, lookup table, slicing-by-4) and in hardware (CPU access, unrolled CPU access, DMA). With a preconfigured peripheral, the hardware is faster than the fastest software variant from the smallest measured block of 4 bytes on (1.2-1.6x). It exceeds a factor of 2 from 16 bytes for CRC-32 and CRC-16 and from 32 bytes for CRC-8. At 4096 bytes the speedup over slicing-by-4 is 4.6x (CRC-32), 4.8x (CRC-16) and 3.0x (CRC-8); over a plain lookup table it is 7.9x, 8.7x and 4.5x. The smaller gain for the non-reflected CRC-8 results from the missing input bit reversal and from byte-wise DMA transfers. A linear run-time model $T(n)=a+bn$ reproduces all measurements at multiples of four bytes exactly and yields crossover points between variants. All measurements assume a best case (warm cache, data…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.08727">阅读原文 ↗</a></p>
+</body>
+</html>

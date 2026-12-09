@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-06 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 多轮 agent 工作流积累海量 KV 历史，卸载到 SSD 池引入长跨节点读延迟。
+<strong>方法：</strong> 模型-存储协同：2 层 lookahead 直接给出注意力实际选择，索引 HBM 常驻、每缺失块一次 4KiB SSD 读。
+<strong>关键数字：</strong> 3T 参数 MiniMax-M4 保持精度与 HBM 级吞吐；较 Janus 输出吞吐 1.5-1.8×，每输出 token 延迟降 48-52%。
+<strong>为什么值得看：</strong> 把 KV 选择时序变为模型设计选择，省去主机 DRAM。
+<a href="https://arxiv.org/abs/2612.09588">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.09588">阅读原文 ↗</a></p>
+</body>
+</html>

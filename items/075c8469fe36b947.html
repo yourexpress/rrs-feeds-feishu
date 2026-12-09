@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>RegLUT: Register-Blocked Lookup for Batched Ternary LLM Inference on Edge CPUs</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-05 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 边缘 CPU 上三元 LLM prefill 的 LUT 内核优化了错误成本——真正的瓶颈是部分和在哪里累加。
+<strong>方法：</strong> 基于实测指令速率的成本模型，设计 RegLUT：权重直接作为 L1 表索引、向量寄存器保存部分和块，集成进 llama.cpp。
+<strong>关键数字：</strong> prefill 较 Vec-LUT 最高快 1.69×、较 llama.cpp 三元内核快 2.97×，能耗最多低 28%，输出逐位一致。
+<strong>为什么值得看：</strong> 从成本模型到落地内核的完整闭环，代码开源。
+<a href="https://arxiv.org/abs/2612.08817">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.08817">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Throughput optimal batching of tokens for LLM Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Throughput optimal batching of tokens for LLM Inference</h1>
+<p class="meta-line">Moonmoon Mohanty · 2026-12-05 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 同时执行 prefill 与 decode 的批调度中，批次组成难定——GPU 批次执行时间取决于 prefill-decode 划分，现有引擎靠启发式。
+<strong>方法：</strong> 提出测量驱动的分析框架，用线性规划求解最优 prefill-decode 划分以最大化吞吐、最小化资源浪费，并据此构造批感知调度策略。
+<strong>关键数字：</strong> 实验中较基线调度策略吞吐最高提升 50%。
+<strong>为什么值得看：</strong> 把批次组成从启发式变为可求解的最优化问题，简洁且可直接落地。
+<a href="https://arxiv.org/abs/2612.08824">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.08824">阅读原文 ↗</a></p>
+</body>
+</html>
