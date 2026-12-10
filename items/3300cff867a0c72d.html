@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XDOTP16: A Packed-INT16 Dot-Product Custom Instruction for a Five-Stage RISC-V Pipeline on a Zynq UltraScale+ FPGA</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>XDOTP16: A Packed-INT16 Dot-Product Custom Instruction for a Five-Stage RISC-V Pipeline on a Zynq UltraScale+ FPGA</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-08 · 论文PDF</p>
+
+<p>This paper presents XDOTP16, a custom RISC-V instruction that computes the dot product of two packed pairs of signed 16-</p>
+<blockquote><p>This paper presents XDOTP16, a custom RISC-V instruction that computes the dot product of two packed pairs of signed 16-bit integers, and its integration into a five-stage pipelined processor that implements a subset of RV32I on a Zynq UltraScale+ FPGA (PYNQ-ZU). The operation itself matches the existing CORE-V instruction cv.dotsp.h, which we found only after implementation; the contribution is an end-to-end, measured integration into a small core. XDOTP16 is an R-type instruction in the custom-0 opcode space that executes in a single cycle in the EX stage on two DSP48E2 slices; the existing forwarding and hazard logic is reused without modification. The core also supports the Zbb bit-manipulation extension and the MUL instruction of RV32M. It is packaged as an AXI4-Lite IP and controlled from Python on the processing system. Verification combines an independently written Python ISA reference model with 12 directed testbenches, 64 riscv-arch-test cases, mutation testing, and cycle-by-cycle trace comparison on the board, and we report which layer exposed each problem we found. In RTL simulation, XDOTP16 speeds up dot-product, FIR, and 8x8 matrix-multiplication kernels by 1.53-1.81x…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12488">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residual-Aware Sparsification and Pruning: Protecting Principal Subspaces During Sparsification or Pruning</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Residual-Aware Sparsification and Pruning: Protecting Principal Subspaces During Sparsification or Pruning</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 剪枝与激活稀疏化降低 LLM 线性层成本，但通道级掩码可能破坏原始投影的主导奇异方向。</p>
+<p><strong>方法</strong> 免训练包装器：保护低秩主成分、把稀疏化限制在残差子空间；对 W=Lr+Rr 以 Lr+RrM 替代直接掩码 WM，线性近似误差由残差奇异值尾部界定；配套自定义稀疏内核。</p>
+<p><strong>关键数字</strong> 50% 等效稀疏度下生成分数较 GRIFFIN 最高 +7.33、WANDA +7.93、TEAL +2.10；Gemma 2 9B IT 上 TEAL+RASP 四项生成基准超稠密推理；H100 投影基准延迟较稠密降约 40–46%。</p>
+<p><strong>为什么值得看</strong> 免训练即显著提升剪枝/稀疏化质量，且有内核落地。</p>
+<p><a href="https://arxiv.org/abs/2612.12340">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12340">阅读原文 ↗</a></p>
+</body>
+</html>

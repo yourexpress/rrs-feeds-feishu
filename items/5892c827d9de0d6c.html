@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Sense of NCCL: An Operational Semantics for NVIDIA's Collective Communications Library</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Making Sense of NCCL: An Operational Semantics for NVIDIA's Collective Communications Library</h1>
+<p class="meta-line">arXiv cs.PL · 2026-12-07 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> NCCL 广泛使用但其并发语义文档不足：通信调用、CUDA 流与命令组的交互难以推理，存在死锁与未定义行为风险。</p>
+<p><strong>方法</strong> 首个 NCCL 形式语义（操作模型）：描述跨 rank 调用如何匹配成通信操作、操作间排序保证与命令组隐式同步；以 147 个 litmus 测试迭代精化，每个测试最多运行一百万次迭代。</p>
+<p><strong>关键数字</strong> 147 个 litmus 测试、每测试最多 100 万次迭代。</p>
+<p><strong>为什么值得看</strong> 首个形式化 NCCL 语义，帮助分布式训练开发者避坑。</p>
+<p><a href="https://arxiv.org/abs/2612.12035">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12035">阅读原文 ↗</a></p>
+</body>
+</html>

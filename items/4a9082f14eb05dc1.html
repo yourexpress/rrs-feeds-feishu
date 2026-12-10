@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Very Low-Precision Preconditioners for Least Squares on GPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Very Low-Precision Preconditioners for Least Squares on GPUs</h1>
+<p class="meta-line">arXiv cs.PF · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 新 GPU 4/8-bit 矩阵乘快于 16-bit；正规方程法解高瘦正则最小二乘（如大规模科学数据核模型）大部分时间在建 Gram 矩阵，4/8-bit 下该矩阵只能预条件未舍入数据上的迭代求解器，现有舍入误差理论无法判定何时足够精确。</p>
+<p><strong>方法</strong> 以均值、方差与界刻画每个条目的舍入误差，给出跨浮点/块浮点/定点格式的正则 Gram 矩阵误差界；随机舍入把平方舍入误差加到对角并精确测量移除；推导求解前选格式的准则，Cholesky 因子预条件 LSQR。</p>
+<p><strong>关键数字</strong> 舍入部分误差随行数 m 以 m^{-1/2} 收缩；B300/H200 上所有判定合格配置三次数据通过内达标；≥8192 存储特征时较 16-bit Gram 最快基线提速最高 2.3×。</p>
+<p><strong>为什么值得看</strong> 极低精度预条件子有了严格误差理论 + 实用选型准则。</p>
+<p><a href="https://arxiv.org/abs/2612.12467">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12467">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XnYGZip: GPU-Native Spatial Coding for Error-Bounded Point Cloud Compression</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>XnYGZip: GPU-Native Spatial Coding for Error-Bounded Point Cloud Compression</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> GPU 科学模拟产生海量粒子数据，CPU 压缩需把原始坐标传回主机，GPU 原生压缩常用小独立块、碎片化空间冗余。</p>
+<p><strong>方法</strong> GPU 原生误差有界压缩器：分层截断八面体分组共享粗空间键，同时以精确 3k-bit coset 残差保留量化位置；紧凑局部编码、采样引导候选选择，各块按完整位成本选最小表示，设备侧装配输出流。</p>
+<p><strong>关键数字</strong> 六个科学点云、七种严格欧氏误差界下几何平均压缩比提升 2.12×、最高 10.8×；RTX PRO 6000 上解码吞吐为最强竞争者的 1.18–1.32×；LAMMPS 快照输出延迟最多降 2.85×、输出诱导开销最多降 65%。</p>
+<p><strong>为什么值得看</strong> 误差有界 GPU 原生压缩，直接缓解大规模模拟的输出瓶颈。</p>
+<p><a href="https://arxiv.org/abs/2612.12789">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12789">阅读原文 ↗</a></p>
+</body>
+</html>

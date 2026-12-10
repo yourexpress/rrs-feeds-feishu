@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dLLMSlice: Elastic SM Partitioning and Layer-Preemptible Refresh for Diffusion LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>dLLMSlice: Elastic SM Partitioning and Layer-Preemptible Refresh for Diffusion LLM Serving</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 扩散 LLM 逐 token 迭代精炼生成；块级 KV 缓存下推理在昂贵全上下文 Refresh 与轻量 Reuse 间交替，现有系统时间共享 GPU 使 Reuse 被长 Refresh 阻塞，空间隔离又因 Refresh 不可抢占而难回收空闲资源。</p>
+<p><strong>方法</strong> dLLMSlice：Refresh/Reuse 弹性空间共享；LayerRefresh 逐 Transformer 层执行 Refresh，支持抢占与 SM 重分配且不重算已完成层；work-aware 调度器按输出块估计剩余工作排序，等待式优先级提升。</p>
+<p><strong>关键数字</strong> 80% 延迟 SLO 达成下 A100 服务容量较 Sangam 高 7–30%、L40S 高 5–30%（最高 30% 超 work-aware Sangam）；高负载下 goodput 改善 15–45%。</p>
+<p><strong>为什么值得看</strong> 首个面向 dLLM Refresh/Reuse 两相特性的空间共享服务系统。</p>
+<p><a href="https://arxiv.org/abs/2612.13541">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.13541">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-copy interoperability between PETSc device sparse operators and PyTorch autograd</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Zero-copy interoperability between PETSc device sparse operators and PyTorch autograd</h1>
+<p class="meta-line">arXiv cs.DC · 2026-08-14 · 论文PDF</p>
+
+<p><strong>研究问题</strong> 科学计算与深度学习各自维护非结构化稀疏算子生态，互不联通。</p>
+<p><strong>方法</strong> 桥接把 PETSc 设备稀疏矩阵暴露为可微 PyTorch 算子：矩阵不离开 PETSc，仅向量操作数经 DLPack 指针跨界；前向 MatMult、后向 MatMultTranspose 直写 PyTorch 内存；关键是非显而易见的包装器对象必须缓存（构建代价约等于一次小 SpMV）。</p>
+<p><strong>关键数字</strong> A100 上百万未知块稀疏乘积 139.2 vs 139.3μs（与 PETSc 直调持平），较 torch.sparse BSR（块 3）快 2.2×；后向因 PETSc 转置积不可位级复现，以 10^{-14} 相对误差门限。</p>
+<p><strong>为什么值得看</strong> 零拷贝互操作桥接两个稀疏生态，含流排序语义与成本剖析。</p>
+<p><a href="https://arxiv.org/abs/2612.11728">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.11728">阅读原文 ↗</a></p>
+</body>
+</html>

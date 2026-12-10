@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implicit-Euler Value Iteration: Long-Horizon Planning via Stable Integration of the Bellman Residual Flow</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Implicit-Euler Value Iteration: Long-Horizon Planning via Stable Integration of the Bellman Residual Flow</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-07 · 论文PDF</p>
+
+<p>Value Iteration (VI) can be interpreted as the explicit Euler discretization of the continuous-time Bellman residual flo</p>
+<blockquote><p>Value Iteration (VI) can be interpreted as the explicit Euler discretization of the continuous-time Bellman residual flow $\dot V=\mathrm{BR}(V)$ with the unit step size. The linear dependence of its convergence behaviour on the effective horizon $1/(1-γ)$ reflects the step-size restriction that explicit integration method imposes on stiff dynamics. We propose Implicit-Euler Value Iteration (IE-VI), a planning algorithm based on the implicit Euler discretization of the same flow. An exact implicit step is unconditionally contractive for any step size, but requires solving an expensive Bellman equation. IE-VI approximately solves this step by iterated defect correction: a short sequence of cheap planning rounds in an approximate model $\hat{\mathcal{P}} \approx \mathcal{P}$ (a simulator or a learned dynamics model), with the true model queried only once per round to refresh a residual correction term. For both Policy Evaluation and Control problems, with suitable choices of the step size and the number of planning rounds, IE-VI converges to the true value function of $\mathcal{P}$ for every surrogate $\hat{\mathcal{P}}$, however inaccurate. This avoids both the asymptotic bias of pl…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12052">阅读原文 ↗</a></p>
+</body>
+</html>

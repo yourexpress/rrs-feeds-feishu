@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 分离式 LLM 服务把 prefill 与 decode 分开，但需经网络栈传 KV cache；CXL 共享内存可省传输并支持机架级前缀复用，但现设备缺跨主机原子性与缓存一致性。</p>
+<p><strong>方法</strong> TraCT：机架级服务系统——两级锁做节点间互斥、软件管理可见性协议适配非一致内存、共享对象目录支撑免指针结构；实现为通用 CXL 共享内存库 + vLLM 外部 KV cache 插件。</p>
+<p><strong>关键数字</strong> 1P1D ShareGPT 100 并发下较 LMCache：平均 TTFT 低 2.6×、P99 TTFT 低 3.0×、goodput 高 1.9×；2P2D agentic 负载较 MooncakeStore 吞吐 1.4×、平均 TTFT 降 3.1×。</p>
+<p><strong>为什么值得看</strong> CXL 共享内存作为机架级 KV cache 基板的首个系统实证。</p>
+<p><a href="https://arxiv.org/abs/2612.13607">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.13607">阅读原文 ↗</a></p>
+</body>
+</html>

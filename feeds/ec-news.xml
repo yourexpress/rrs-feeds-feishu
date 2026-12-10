@@ -5,7 +5,7 @@
     <link>https://github.com/yourexpress/rrs-feeds-feishu</link>
     <description>模型压缩 / ML 编译 / HPC / 边缘计算 / 低功耗计算方向最新技术博客与官方公告（网页类内容）。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Wed, 09 Dec 2026 23:31:10 +0800</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 11:00:41 +0800</lastBuildDate>
     <atom:link href="https://raw.githubusercontent.com/yourexpress/rrs-feeds-feishu/main/feeds/ec-news.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Beyond the Model: Designing the Physical AI Pipeline</title>
@@ -240,52 +240,6 @@
 <p><strong>关键数字</strong> unzip、ICU、libsignal 三个程序整程序平均提速 1.33×（ICU 编码器端到端 1.28×）；AWS s2n-bignum 的 10 个手写域运算例程全部快于其参考版本，其中 5 个在 AWS 已优化的 _alt 版本上再提速 1.05–1.06× 且证明常数时间。</p>
 <p><strong>为什么值得看</strong> 把形式化验证接入 AI 代码优化闭环，填补"agent 优化不可信"的关键缺口。</p>
 <p><a href="https://tacitresearch.com/blog/proved-faster-machine-code/">阅读原文</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</title>
-      <link>https://yourexpress.github.io/rrs-feeds-feishu/items/a7a57e128edf6834.html</link>
-      <guid isPermaLink="true">https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0800</pubDate>
-    <category>技术博客</category>
-    <category>每日精选</category>
-      <description>&lt;p&gt;&lt;strong&gt;发表方&lt;/strong&gt;：NVIDIA Developer Blog　&lt;strong&gt;发布&lt;/strong&gt;：2026-12-04　&lt;strong&gt;分类&lt;/strong&gt;：技术博客 / 每日精选&lt;/p&gt;&lt;p&gt;&lt;img src="https://developer-blogs.nvidia.com/wp-content/uploads/2024/11/nim-microservices-fine-tuning-featured-660x370.jpg" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;核心话题&lt;/strong&gt; 开源模型上线推理时如何快速高效调优；NVIDIA NIM 用 agentic、measurement-gated 工作流为开源模型产出调好的 serving 配置。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;要点&lt;/strong&gt; 调优覆盖 KV cache 数据类型、batch token 预算、CUDA graph 捕获、kernel 后端与 speculative decoding；对照时固定 checkpoint、精度、TP 与上下文长度，只比较运行时配置；目标最大化每 GPU 平均输出 token 吞吐，约束平均 ITL ≤20ms、TTFT ≤10s，请求错误率 &amp;gt;1% 的运行点被丢弃。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;关键数字&lt;/strong&gt; 调优后最多达默认开源引擎 2 倍输出 token 吞吐/GPU；Gemma 4 26B A4B 在单张 H200 上 2 倍（并发 8，ITL 14.5ms、TTFT 1.2s，基线 vLLM 配方 258 tok/s/GPU）；Llama-3.1-8B-Instruct 在 GB300 NVL72 上 1.96 倍。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;为什么值得看&lt;/strong&gt; NVIDIA 官方发布的推理调优方法与基准方法学，做部署优化的人可直接参考其调参思路与验收门槛。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/"&gt;阅读原文&lt;/a&gt;&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p><strong>发表方</strong>：NVIDIA Developer Blog　<strong>发布</strong>：2026-12-04　<strong>分类</strong>：技术博客 / 每日精选</p><p><img src="https://developer-blogs.nvidia.com/wp-content/uploads/2024/11/nim-microservices-fine-tuning-featured-660x370.jpg" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"></p><p><strong>核心话题</strong> 开源模型上线推理时如何快速高效调优；NVIDIA NIM 用 agentic、measurement-gated 工作流为开源模型产出调好的 serving 配置。</p>
-<p><strong>要点</strong> 调优覆盖 KV cache 数据类型、batch token 预算、CUDA graph 捕获、kernel 后端与 speculative decoding；对照时固定 checkpoint、精度、TP 与上下文长度，只比较运行时配置；目标最大化每 GPU 平均输出 token 吞吐，约束平均 ITL ≤20ms、TTFT ≤10s，请求错误率 &gt;1% 的运行点被丢弃。</p>
-<p><strong>关键数字</strong> 调优后最多达默认开源引擎 2 倍输出 token 吞吐/GPU；Gemma 4 26B A4B 在单张 H200 上 2 倍（并发 8，ITL 14.5ms、TTFT 1.2s，基线 vLLM 配方 258 tok/s/GPU）；Llama-3.1-8B-Instruct 在 GB300 NVL72 上 1.96 倍。</p>
-<p><strong>为什么值得看</strong> NVIDIA 官方发布的推理调优方法与基准方法学，做部署优化的人可直接参考其调参思路与验收门槛。</p>
-<p><a href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models/">阅读原文</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>EwokOS Is Setting CUDA Free</title>
-      <link>https://yourexpress.github.io/rrs-feeds-feishu/items/9ce4f88238ee646d.html</link>
-      <guid isPermaLink="true">https://dev.to/yorkie/ewokos-is-setting-cuda-free-k2l</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0800</pubDate>
-    <category>技术博客</category>
-    <category>每日精选</category>
-      <description>&lt;p&gt;&lt;strong&gt;发表方&lt;/strong&gt;：DEV Community（yorkie）　&lt;strong&gt;发布&lt;/strong&gt;：2026-12-04　&lt;strong&gt;分类&lt;/strong&gt;：技术博客 / 每日精选&lt;/p&gt;&lt;p&gt;&lt;img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcoog6fq472m6koih5itr.png" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"&gt;&lt;/p&gt;&lt;p&gt;&lt;strong&gt;核心话题&lt;/strong&gt; 独立开发的微内核操作系统 EwokOS 开源三套 GPU 驱动与 CUDA 兼容计算框架 KUDA：同一份 CUDA 风格源码与 GGUF 模型可跨 NVIDIA GA10B 与 Qualcomm Adreno 690 运行。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;要点&lt;/strong&gt; 微内核架构把 GPU 驱动与计算服务放用户态、故障可隔离；统一内存让 CPU/GPU 共享单份权重；对比基线为同板双启动的 llama.cpp（CUDA 后端）与 TensorRT Edge-LLM。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;关键数字&lt;/strong&gt; 8 年开发、近 8000 次提交、约 60 万行自研代码；常驻内存约 330MB（Linux 配置约 1.5GB）；4-bit 解码吞吐为 llama.cpp 的 1.46–1.53×、TensorRT Edge-LLM 的 1.10–1.48×；4.6GB 的 Gemma4-E4B 在 Linux/llama.cpp 下加载失败，EwokOS 上跑出 21.95 tok/s（prose），Adreno 690 上 14.29 tok/s。&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;为什么值得看&lt;/strong&gt; 边缘 AI 摆脱 NVIDIA 生态锁定的独立开源路径，性能不落后于商业闭源推理栈。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://dev.to/yorkie/ewokos-is-setting-cuda-free-k2l"&gt;阅读原文&lt;/a&gt;&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p><strong>发表方</strong>：DEV Community（yorkie）　<strong>发布</strong>：2026-12-04　<strong>分类</strong>：技术博客 / 每日精选</p><p><img src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fcoog6fq472m6koih5itr.png" style="max-width:100%;border-radius:8px" referrerpolicy="no-referrer"></p><p><strong>核心话题</strong> 独立开发的微内核操作系统 EwokOS 开源三套 GPU 驱动与 CUDA 兼容计算框架 KUDA：同一份 CUDA 风格源码与 GGUF 模型可跨 NVIDIA GA10B 与 Qualcomm Adreno 690 运行。</p>
-<p><strong>要点</strong> 微内核架构把 GPU 驱动与计算服务放用户态、故障可隔离；统一内存让 CPU/GPU 共享单份权重；对比基线为同板双启动的 llama.cpp（CUDA 后端）与 TensorRT Edge-LLM。</p>
-<p><strong>关键数字</strong> 8 年开发、近 8000 次提交、约 60 万行自研代码；常驻内存约 330MB（Linux 配置约 1.5GB）；4-bit 解码吞吐为 llama.cpp 的 1.46–1.53×、TensorRT Edge-LLM 的 1.10–1.48×；4.6GB 的 Gemma4-E4B 在 Linux/llama.cpp 下加载失败，EwokOS 上跑出 21.95 tok/s（prose），Adreno 690 上 14.29 tok/s。</p>
-<p><strong>为什么值得看</strong> 边缘 AI 摆脱 NVIDIA 生态锁定的独立开源路径，性能不落后于商业闭源推理栈。</p>
-<p><a href="https://dev.to/yorkie/ewokos-is-setting-cuda-free-k2l">阅读原文</a></p>]]></content:encoded>
-    </item>
-    <item>
-      <title>Ash: a compact robot model</title>
-      <link>https://yourexpress.github.io/rrs-feeds-feishu/items/294380d1fa5d8b93.html</link>
-      <guid isPermaLink="true">https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model</guid>
-      <pubDate>Fri, 04 Dec 2026 12:00:00 +0800</pubDate>
-    <category>技术博客</category>
-    <category>每日精选</category>
-      <description>&lt;p&gt;&lt;strong&gt;发表方&lt;/strong&gt;：Hugging Face Blog（Multiverse Computing；本存档为 AI Breaking Wire 转载）　&lt;strong&gt;发布&lt;/strong&gt;：2026-12-04　&lt;strong&gt;分类&lt;/strong&gt;：技术博客 / 每日精选&lt;/p&gt;&lt;p style="font-size:1.05em"&gt;Multiverse CompactifAI 将开源 VLA π0.5 压缩约 60%（Ash-Droid 1.51B / Ash-Libero 1.46B），基准反超原模型，Jetson Orin Nano Super 8GB 上约 230ms/决策、约 5 焦/决策，原模型同板 OOM&lt;/p&gt;&lt;p style="color:#6b7280;font-size:0.9em"&gt;本条为技术博客 / 每日精选，订阅源内提供主题摘要；完整内容请点击下方链接阅读原文。&lt;/p&gt;&lt;p style="color:#0969da;font-size:0.9em"&gt;★ 本条入选当日精选&lt;/p&gt;&lt;p style="margin-top:14px"&gt;&lt;a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"&gt;阅读原文 ↗&lt;/a&gt;&lt;/p&gt;</description>
-      <content:encoded><![CDATA[<p><strong>发表方</strong>：Hugging Face Blog（Multiverse Computing；本存档为 AI Breaking Wire 转载）　<strong>发布</strong>：2026-12-04　<strong>分类</strong>：技术博客 / 每日精选</p><p style="font-size:1.05em">Multiverse CompactifAI 将开源 VLA π0.5 压缩约 60%（Ash-Droid 1.51B / Ash-Libero 1.46B），基准反超原模型，Jetson Orin Nano Super 8GB 上约 230ms/决策、约 5 焦/决策，原模型同板 OOM</p><p style="color:#6b7280;font-size:0.9em">本条为技术博客 / 每日精选，订阅源内提供主题摘要；完整内容请点击下方链接阅读原文。</p><p style="color:#0969da;font-size:0.9em">★ 本条入选当日精选</p><p style="margin-top:14px"><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model">阅读原文 ↗</a></p>]]></content:encoded>
     </item>
   </channel>
 </rss>

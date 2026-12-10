@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spartan: An IO-Aware Block-Sparse Kernel for Transformer MLP Inference on A100 and H100</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Spartan: An IO-Aware Block-Sparse Kernel for Transformer MLP Inference on A100 and H100</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-07 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 稀疏权重矩阵能降低 Transformer MLP 成本，但稠密内核仍存读乘每个零，稀疏模型不比稠密快。</p>
+<p><strong>方法</strong> IO 感知块稀疏矩阵乘 Triton 内核：紧凑打包保留块使访存随保留权重规模增长，gate/up/激活融合为一次 launch。</p>
+<p><strong>关键数字</strong> Qwen3-8B batch-1 decode 在 H100 提速 21–40%、A100 提速 33–57%（50–80% MLP 稀疏度），内存最高减半；decode 超 NVIDIA 2:4、与减宽稠密 MLP 相当。</p>
+<p><strong>为什么值得看</strong> 让稀疏权重真正转化为解码速度，直接可用的内核方案。</p>
+<p><a href="https://arxiv.org/abs/2612.12081">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12081">阅读原文 ↗</a></p>
+</body>
+</html>

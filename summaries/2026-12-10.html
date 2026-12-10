@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日精选 · 2026-12-10</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.5em; border-bottom: 1px solid #e5e7eb; padding-bottom: 12px; }
+  h2 { font-size: 1.2em; margin-top: 1.8em; }
+  a { color: #0969da; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .meta { color: #6b7280; font-size: 0.85em; margin-top: 32px; }
+</style>
+</head>
+<body>
+<h1>每日精选 · 2026-12-10</h1>
+<h1>2026-12-10 文献检索日报</h1>
+<h2>当日检索概况</h2>
+<ul>
+<li>AI 技术报告库：检索 0 条，入选 0 条（当日无按日期入库条目）</li>
+<li>高效计算文献库：检索 93 条，入选 23 条</li>
+<li>合计入选 23 条</li>
+</ul>
+<h2>重点推荐</h2>
+<ul>
+<li><strong>PRQ: Vector Quantization with Pseudo-Random Implicit Codebooks</strong>：证明 2d 维随机码本优于任何 d 维结构化码本，微调后 16 维 PRQ 在 1 bit/参数达到 Pareto 最优，DGX Spark 上 GEMM 提速最高 3.7×。<a href="https://arxiv.org/abs/2612.11878">arXiv</a></li>
+<li><strong>Bicameral: Memory-Efficient Transformer via Latent Tensor Rematerialization</strong>：潜张量重物化（LTR）按需从压缩潜码重建权重矩阵，2B 有效参数模型存储参数减 50%、训练内存最高降 48%，困惑度与 zero-shot 持平未压缩基线。<a href="https://arxiv.org/abs/2612.12167">arXiv</a></li>
+<li><strong>Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations</strong>：认证舍入使 Llama-3.1-8B-Instruct 在 H100 与 MI300X 上跨 batch/并行度逐位一致输出，可检测篡改与实现偏差。<a href="https://arxiv.org/abs/2612.12468">arXiv</a></li>
+<li><strong>TraCT: Disaggregated LLM Serving with CXL Shared Memory KV Cache at Rack Scale</strong>：CXL 共享内存承载机架级 KV cache，1P1D 100 并发下平均 TTFT 较 LMCache 低 2.6×、goodput 高 1.9×，免去网络传输。<a href="https://arxiv.org/abs/2612.13607">arXiv</a></li>
+<li><strong>FacetMoE: Rethinking MoE Training for Fine-Grained Experts</strong>：细粒度 MoE 使稀疏通信近稠密、路由开销上升，FacetMoE 借 AllGather/ReduceScatter 解耦分发与路由，MoE 层最高 2.50× 加速。<a href="https://arxiv.org/abs/2612.12992">arXiv</a></li>
+<li><strong>Architecture-aware Kimi Delta Attention Inference on AMX CPUs</strong>：KDA 线性注意力在 Intel AMX CPU 的首个架构感知实现，64 核上 prefill 内核 2.66–3.21×、decode 1.17–1.59× 超 GPU-flow CPU 基线。<a href="https://arxiv.org/abs/2612.12960">arXiv</a></li>
+<li><strong>Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention</strong>：修正 Fisher 在校准窗口内低估长记忆头的问题，仅 2K token 校准即达到 32K 窗口剪枝的检索性能，30% 保留率下解码提速 2.03×。<a href="https://arxiv.org/abs/2612.12939">arXiv</a></li>
+<li><strong>Blaze: Portable ML Compilation From Plain Loops for Humans and Agents</strong>：类型化循环语言 + 声明式调度 + MLIR 编译栈，覆盖 6 个原生后端并带 22 条 Lean 4 形式验证定理，零厂商库下匹配或超越 torch.compile。<a href="https://arxiv.org/abs/2612.13627">arXiv</a></li>
+</ul>
+<h2>主题速览</h2>
+<p>当日 EC 库集中在 LLM 系统栈的效率主线：内存与精度协同压缩（Bicameral 重物化、PRQ 超低位量化、极低精度预条件子、随机计算混合精度、量化"想太久"修复），稀疏化与剪枝（Spartan 块稀疏内核、RASP 残差感知剪枝、线性注意力状态剪枝），以及推理服务与硬件映射（TraCT 机架级 KV cache、dLLMSlice 扩散 LLM 服务、OverDrive 车载 VLM、AMX/FPGA 架构感知内核、NCCL 形式语义）。整体呈"内存-精度压缩、稀疏内核、服务系统与 CPU/FPGA 落地"多线并进格局。</p>
+<p class="meta">由 RSS 流水线自动生成 · 订阅每日精选 feed 可在阅读器内直接阅读</p>
+</body>
+</html>

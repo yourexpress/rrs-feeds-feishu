@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Predictable Is Expert Routing in MoE Models?</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>How Predictable Is Expert Routing in MoE Models?</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> MoE 系统很多环节（慢内存加载专家、负载均衡、推测）需在路由前预知 token 将用哪些专家；未来计算多大程度由过去决定？</p>
+<p><strong>方法</strong> 统一框架把路由预测从当前 token 扩展到未来解码步，度量层内/层间/步间各信号对预测未来路由的贡献；跨 16 个 MoE 模型测量。</p>
+<p><strong>关键数字</strong> 约 90% 专家激活对下一 token 可预测、64 步后降至约 18%；训练预测器可恢复约一半可预测性；按 token 窗口规划缓存专家可省 12–14% 建模解码时间。</p>
+<p><strong>为什么值得看</strong> 量化路由可预测性，直接支撑专家缓存与推测解码设计。</p>
+<p><a href="https://arxiv.org/abs/2612.13265">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.13265">阅读原文 ↗</a></p>
+</body>
+</html>

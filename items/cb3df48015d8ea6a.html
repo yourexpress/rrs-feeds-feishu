@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blaze: Portable ML Compilation From Plain Loops for Humans and Agents</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Blaze: Portable ML Compilation From Plain Loops for Humans and Agents</h1>
+<p class="meta-line">arXiv cs.PL · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> ML 算子是简单数学循环，但快速执行依赖硬件特定内存层级、矩阵指令与线程同步；现有内核语言把硬件细节混进算子源码，改 tile 大小牵一发动全身。</p>
+<p><strong>方法</strong> Blaze：类型化循环语言 .blz + 声明式调度语言 Lum + MLIR 编译器，面向 6 个原生后端（CUDA/PTX、ROCm、Metal、Arm SME、x86-64/NEON、ANE）；四阶段验证（spec 检查、22 条 hash 锚定 Lean 4 定理、Z3/IR 检查、float64 shadow run）。</p>
+<p><strong>关键数字</strong> 22 条 Lean 4 编译器定理、23 格式量化注册表；零厂商数学库链接下在 Blackwell/Ada/MI350X/Apple Silicon/x86-64 匹配或超越专用推理引擎与 torch.compile。</p>
+<p><strong>为什么值得看</strong> 可移植 + 形式化验证的端到端内核编译栈，覆盖六后端。</p>
+<p><a href="https://arxiv.org/abs/2612.13627">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.13627">阅读原文 ↗</a></p>
+</body>
+</html>

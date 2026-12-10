@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 激进量化（4-bit 权重+激活）在推理模型上的收益被抵消：量化模型在难题上想更久，额外 token 侵蚀更便宜解码的好处。</p>
+<p><strong>方法</strong> 将加速稀释归因于终止延迟——量化使思考终止符在转换点更不易被选中；据此给出免重训、不改权重的部署配方 Think-Budget + No-Rep（TN），控制模型何时切换到作答。</p>
+<p><strong>关键数字</strong> W4A4 Qwen3.6-27B 与 DeepSeek-V4-Flash 上思考长度减 24–43%，估计解码提速 1.31–1.77×，精度持平或更好。</p>
+<p><strong>为什么值得看</strong> 定位"量化模型想太久"根因并提供零重训修复。</p>
+<p><a href="https://arxiv.org/abs/2612.12635">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12635">阅读原文 ↗</a></p>
+</body>
+</html>

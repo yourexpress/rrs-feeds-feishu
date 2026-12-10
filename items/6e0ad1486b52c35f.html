@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FacetMoE: Rethinking MoE Training for Fine-Grained Experts</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>FacetMoE: Rethinking MoE Training for Fine-Grained Experts</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 细粒度 MoE 激活更多更窄专家，FLOPs 不变但执行特性剧变：稀疏通信近乎稠密、大专家池抬高高精度路由成本、更窄专家降低算术强度。</p>
+<p><strong>方法</strong> FacetMoE 训练系统：借硬件 AllGather/ReduceScatter 解耦 token 分发与路由并重叠通信；Tensor Core 上 windowed accumulation + FP32 merging 加速高精度路由；MXFP8 专家计算经内核融合、共享 FP8 表示与片上激活重放减访存。</p>
+<p><strong>关键数字</strong> MoE 层较最快基线最高 2.50× 加速、精度相当；8 GPU 从零训练 FG-OLMoE 端到端验证。</p>
+<p><strong>为什么值得看</strong> 首个按细粒度 MoE 执行特性设计的训练系统。</p>
+<p><a href="https://arxiv.org/abs/2612.12992">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12992">阅读原文 ↗</a></p>
+</body>
+</html>

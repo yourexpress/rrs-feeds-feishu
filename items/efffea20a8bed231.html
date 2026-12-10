@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Beyond the Calibration Window: Memory-Length-Aware State Pruning for Linear Attention</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 线性注意力修剪循环状态通道可省内存与解码成本，但均匀修剪严重伤检索；有限校准窗口内 Fisher 重要性估计低估长记忆头的相对重要性。</p>
+<p><strong>方法</strong> Corrected Fisher：免训练状态修剪，用每头记忆长度与校准窗口长度校正偏差；截断模型估计窗口内观察到的时间贡献比例，跨头校正重要性并保持头内通道排序。</p>
+<p><strong>关键数字</strong> Gated DeltaNet 1.3B 仅用 2K token 校准即达到 32K 窗口 Fisher 的检索性能，并超带恢复微调的 DRRQR；30% 保留率下 A100 batch 256 端到端解码提速 2.03×。</p>
+<p><strong>为什么值得看</strong> 免训练低成本校准修复"校准窗口偏差"，线性注意力部署实用。</p>
+<p><a href="https://arxiv.org/abs/2612.12939">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12939">阅读原文 ↗</a></p>
+</body>
+</html>

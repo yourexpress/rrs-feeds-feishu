@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture-aware Kimi Delta Attention Inference on AMX CPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Architecture-aware Kimi Delta Attention Inference on AMX CPUs</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> KDA（delta-rule 线性注意力）在生产模型快速普及，但现有内核只针对 GPU，直接移植到 AMX CPU 在 prefill 与 decode 均严重延迟。</p>
+<p><strong>方法</strong> 分析建模识别三个 GPU→CPU 架构反转（显式矩阵求逆的 prefill 计算税、片间暂存的 prefill 内存税、头内切片的 decode 障碍税）；为 AMX 重设计内核：整头局部性放每核私有 L2，prefill 用头属块串行递推 + 无同步 value 维并行，decode 融合顺序整头执行。</p>
+<p><strong>关键数字</strong> Kimi Linear 48B-A3B、64 核 Xeon AMX 上 prefill 内核 2.66–3.21×、decode 内核 1.17–1.59× 超 GPU-flow CPU 基线。</p>
+<p><strong>为什么值得看</strong> KDA 在 CPU 上的首个架构感知实现，AMX 推理直接受益。</p>
+<p><a href="https://arxiv.org/abs/2612.12960">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.12960">阅读原文 ↗</a></p>
+</body>
+</html>
