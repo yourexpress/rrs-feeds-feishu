@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Dynamic-USP: Breaking the EP-Aware Compute-Memory-Communication Impossibility in Variable-Length Multimodal DiT Training</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-09 · 论文PDF</p>
+
+<p>Variable-length multimodal Diffusion Transformer (DiT) training has no single notion of "sample size." Joint sequence le</p>
+<blockquote><p>Variable-length multimodal Diffusion Transformer (DiT) training has no single notion of "sample size." Joint sequence lengths in one step span over an order of magnitude across resolutions, frame counts, and modality mixes. Quadratic FlashAttention, subset-routed Mixture-of-Experts (MoE) compute, per-tier piecewise activation memory, and the Ulysses-to-Ring shift in 2D Unified Sequence Parallelism (USP) form a three-way trade-off among equal rank time, bounded memory, and lean communication that cannot be attained simultaneously, tightened by Expert Parallelism (EP) coupling across buckets at every MoE barrier. This study proposes Dynamic-USP, a deterministic three-stage scheduler running in dataloader prefetch on every rank with zero decision broadcasts and zero kernel changes. Its white-box cost engine is calibrated during training to predict layout step time and memory across quadratic attention, chunked SonicMoE saturation, exposed Ulysses/Ring communication under GPU clock skew, EP group synchronization, and piecewise-linear active memory. Stage 1 fixes aligned 2D USP bucket widths; Stage 2 optimizes intra-topology packing under Ring-overlap and memory swap-repair guards; Stag…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15211">阅读原文 ↗</a></p>
+</body>
+</html>

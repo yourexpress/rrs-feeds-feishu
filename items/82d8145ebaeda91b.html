@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>LePallas: Lean-Assisted Formal Verification of TPU Pallas Kernels</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 自定义 TPU Pallas 内核广泛部署支撑大规模 ML 负载，但容易在块切分、输出块回访、异步 DMA 同步与 JAX 参考一致性上出现细微缺陷。</p>
+<p><strong>方法</strong> LePallas 用 Lean 4 直接在 Mosaic MLIR 上验证 Pallas 内核，两条互补工作流：① 独立执行安全——把降级 IR 解析为 AST，对照 TPU 网格、VMEM 内存与异步 DMA 的 Lean 4 执行模型证明分块与片上内存规则及 DMA 无竞争；② 与 JAX 参考功能等价——通过两个独立翻译器把内核 MLIR 与参考程序编码到同一 Lean 4 值模型并证明一致。</p>
+<p><strong>关键数字</strong> 执行安全工作流覆盖 202 个开源内核，认证 138 个可靠，64 个未认证中 26 个确认违规；JAX 等价工作流覆盖 240 个，认证 155 个，85 个未认证中 39 个确认违规。</p>
+<p><strong>为什么值得看</strong> 给 TPU 内核验证提供可落地的形式化框架，缺陷检出率高且开源可复现。</p>
+<p><a href="https://arxiv.org/abs/2612.14168">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14168">阅读原文 ↗</a></p>
+</body>
+</html>

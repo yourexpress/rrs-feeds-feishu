@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Revolta: A Multi-ISA Framework for Verifying Machine Learning Kernels</h1>
+<p class="meta-line">arXiv cs.PL · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> AI agent 擅长生成与优化 ML 内核，自动化内核验证成为规模化部署的瓶颈；现有验证工具对异步执行支持有限、只针对单一加速器，且不支持位操作与数学近似等常见优化模式。</p>
+<p><strong>方法</strong> Revolta 加速器无关内核验证框架：各加速器前端把内核翻译为共享表示（事件图+类型化表达式），事件图支持跨加速器家族的同步与竞争检测；对同步良好的内核恢复高层数学意图（容忍近似与位级操作），快速规范化后端查精确等价，Lean 处理困难证明与误差界；支持 NVIDIA PTX、AMD 汇编与 AWS Trainium NKI.ISA。</p>
+<p><strong>关键数字</strong> 841 个内核上评估，全部 72 个带融合激活的矩阵乘法验证通过；发现 111 个内核有 bug，28 个修复已被维护者接受（涉及 vLLM、CUTLASS、TensorRT-LLM 等，覆盖三种 ISA）。</p>
+<p><strong>为什么值得看</strong> 生产级 AI 内核验证方案，已在真实项目发现并修复 bug，对 AI 生成内核落地是关键一环。</p>
+<p><a href="https://arxiv.org/abs/2612.14258">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14258">阅读原文 ↗</a></p>
+</body>
+</html>

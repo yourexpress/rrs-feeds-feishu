@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flash-GDN2 (Part 1): Fast and Spectrally Bounded Gated DeltaNet-2 on Blackwell</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Flash-GDN2 (Part 1): Fast and Spectrally Bounded Gated DeltaNet-2 on Blackwell</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> Gated DeltaNet-2 通过解耦逐通道擦除/写入门取得强线性注意力质量，但存在非正常瞬态放大（致训练发散）与 Triton 内核在 16K 内落后 FlashAttention-4 的问题。</p>
+<p><strong>方法</strong> Flash-GDN2 两部分：① kkt_frob，warp 寄存器驻留的定维最近点椭球投影求解器，配 BF16 Q_τ 证书与线性时间隐式 VJP；② Blackwell（SM100）Python-JIT 内核套件（CuTe DSL 与 Triton），覆盖稠密 512-128K、varlen、GVA、TP、流式/tiled-16 解码等。</p>
+<p><strong>关键数字</strong> 公开 1.45B（95.1B-tok）GDN-2 checkpoint 上，kkt_frob 的 64K/128K ΔPPL 比 beta_guard 降 1.9-3.4x，保留 91.3% 聚合对比度；B200 上比 NVlabs Triton 快 2.9-4.5x prefill / 3.8-6.0x 训练，解码 T=1 时快 4.2-6.1x（6,484 GB/s）。</p>
+<p><strong>为什么值得看</strong> 线性注意力内核的完整加速方案，含训练稳定性证书与 Blackwell 落地数据。</p>
+<p><a href="https://arxiv.org/abs/2612.14177">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14177">阅读原文 ↗</a></p>
+</body>
+</html>

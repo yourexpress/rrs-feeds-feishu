@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LORE: Learning to Omit Redundant Experts</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>LORE: Learning to Omit Redundant Experts</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 专家剪枝可降低 MoE 模型内存占用，但直接删除专家会因剩余专家未准备好接管而掉性能；现有方法只识别"可删专家"，不先让专家变得可删。</p>
+<p><strong>方法</strong> LORE 在剪枝前先训练模型依赖更少专家：SFT 时给不同专家分配差异化路由成本并按观测激活频率自适应更新，热门专家成本更低，同时把期望路由成本作为辅助训练损失；与任务损失联合优化，使可替代专家把 token 转给适应接管的流行专家，保留不可替代功能。</p>
+<p><strong>关键数字</strong> OLMoE-7B 与 Qwen3-30B 上跨 4 域 7 基准，25% 与 50% 剪枝比下平均分最高；50% 剪枝时比最强基线高 3.7（OLMoE-7B）/1.4（Qwen3-30B）个百分点，Qwen3-30B 保留未剪枝基线 96% 以上性能。</p>
+<p><strong>为什么值得看</strong> "先适应再剪枝"的 MoE 压缩思路，比单纯识别冗余专家更符合压缩本质。</p>
+<p><a href="https://arxiv.org/abs/2612.15200">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15200">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Techniques to Accelerate Sparse Layers in Very Large Embedding Models</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Software Techniques to Accelerate Sparse Layers in Very Large Embedding Models</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 大规模嵌入模型（LEM）的嵌入表可达数 TB，通用扩展技术（分片、缓存、容量增强）无法解决底层的计算、内存与通信瓶颈；Google TPU 的 SparseCore 等专用硬件仍常被生产负载的杂乱动态访问模式击穿。</p>
+<p><strong>方法</strong> 面向 TPU SparseCore 架构做生产规模编译优化：动态窗口流水线与向量拆分优化 scratchpad 与高带宽内存利用；mod 分片与 LEM 感知调度避免单芯片"热"向量聚集；tile 共享工作队列避免尾延迟。</p>
+<p><strong>关键数字</strong> 在多样化的 Google 生产 LEM 负载上，step 时间提升 2.3x。</p>
+<p><strong>为什么值得看</strong> 稀疏嵌入生产负载的一手工程经验与 SparseCore 感知编译优化，工业推荐系统参考。</p>
+<p><a href="https://arxiv.org/abs/2612.15081">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15081">阅读原文 ↗</a></p>
+</body>
+</html>

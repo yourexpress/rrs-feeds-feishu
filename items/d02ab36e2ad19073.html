@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armint: Efficient INT8 Transformer Training on LineShine's Many-Core Armv9 CPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Armint: Efficient INT8 Transformer Training on LineShine's Many-Core Armv9 CPUs</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-09 · 论文PDF</p>
+
+<p>The Armv9-based LX2 CPUs in the LineShine supercomputer accelerate INT8 matrix operations, but system support for coordi</p>
+<blockquote><p>The Armv9-based LX2 CPUs in the LineShine supercomputer accelerate INT8 matrix operations, but system support for coordinating quantized computation, hierarchical memory, and distributed updates remains limited. We present Armint, an INT8 Transformer training system for Armv9 CPUs. It fuses matrix multiplication on the Scalable Matrix Extension (SME) with blockwise dequantization. Its runtime dynamically places tensors across HBM and DDR based on tensor lifetimes and access patterns. It pipelines gradient synchronization, parameter updates, and INT8 weight distribution across parameter groups. Across three Transformer models, Armint achieves single-die training speedups of 4.37--5.17$\times$ over FP32 and 1.98--2.55$\times$ over BF16 and maintains training quality comparable to FP32.</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14517">阅读原文 ↗</a></p>
+</body>
+</html>

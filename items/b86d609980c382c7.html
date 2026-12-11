@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jumpin' Jack Flash: Enabling Long-context Decoding at Scale with ASU</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Jumpin' Jack Flash: Enabling Long-context Decoding at Scale with ASU</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 长上下文 LLM serving 的 KV 缓存容量需求巨大，SSD 是 HBM/DRAM 之外有吸引力的存储层；但数据中心规模下现有方案受 SSD IOPS 不足、高尾延迟与扩展性差制约。</p>
+<p><strong>方法</strong> ASU（AI Storage Unit）与配套运行时面向数据中心规模稀疏 KV serving 协同设计：硬件侧高吞吐控制器+flash 后端，用设备内复制与竞争感知路由支撑数百万 IOPS 并压低尾延迟；软件侧 ASU Runtime 的连接器直接提交批量 KV 请求，调度器用双微批流水线把 KV 检索与解码计算重叠。</p>
+<p><strong>关键数字</strong> ASU 维持最高 8 MIOPS，P99.99 读延迟低于 289 μs；端到端长上下文负载下吞吐最高为纯 HBM serving 的 6.25x。</p>
+<p><strong>为什么值得看</strong> 为稀疏注意力长上下文专门设计的存储设备，硬件+运行时协同思路完整。</p>
+<p><a href="https://arxiv.org/abs/2612.14543">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14543">阅读原文 ↗</a></p>
+</body>
+</html>

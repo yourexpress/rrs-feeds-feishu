@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> LLM 进入安全关键场景后，对内存、能耗与可靠性要求严苛；FP4 量化省内存省能耗，但其故障韧性几乎未被探索，ECC 等缓解手段的存储与能耗开销又抵消量化收益。</p>
+<p><strong>方法</strong> 对多种 FP4 量化方案做系统性比特翻转故障注入，刻画故障敏感性；据此提出 FR-FP4 容错 FP4 格式，在精度、数值保真与故障韧性间取得平衡。</p>
+<p><strong>关键数字</strong> LLaMA-3.1-8B 上，3% scale 值受故障时 FR-FP4 的 R_ppl 比仅 E4M3 scale 的 FP4 低至 1.39x；3% 权重受故障时，FR-FP4 的 R_ppl 比 NVFP4 低 3.96x。</p>
+<p><strong>为什么值得看</strong> 首个针对 FP4 量化 LLM 的容错格式设计，安全关键部署的可靠性参考。</p>
+<p><a href="https://arxiv.org/abs/2612.15379">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15379">阅读原文 ↗</a></p>
+</body>
+</html>

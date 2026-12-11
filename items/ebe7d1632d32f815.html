@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Do Activation Lookups Accelerate Verifiable Inference?</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>When Do Activation Lookups Accelerate Verifiable Inference?</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-09 · 论文PDF</p>
+
+<p>An activation lookup can slow down a verifiable transformer when constructing its address or retrying an out-of-range re</p>
+<blockquote><p>An activation lookup can slow down a verifiable transformer when constructing its address or retrying an out-of-range request, outweighing the saved arithmetic. We fuse projection rescaling with address generation, pair exact lookups with finite-sample document-level risk calibration, and isolate three costs in full proofs: address certification, document-level fallback and tensor padding. On in-domain vectors of 32,768 GPT-Neo activations, an exact GELU lookup that derives and certifies its address gives a 1.85x warm BitZ speedup. On Stories15M at 128 tokens, fusion preserves the unfused 15-bit SiLU logits and gives 1.12x first-request and 1.13x warm speedups over native Atlas on 24 articles. On GPT-Neo at 16 tokens, exact GELU lookups on an identical graph layout yield paired warm speedups of 1.231x with BitZ and 1.048x with Akita on four articles. On DistilGPT2, 1,664 calibration-covered channels together trigger retries on all 24 held-out articles. Document-level risk calibration selects 368 channels that hit on all 24 fresh articles, but both matched timing intervals include parity. Holding GELU native and splitting padded projections instead yields 1.147x first and 1.150x war…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15055">阅读原文 ↗</a></p>
+</body>
+</html>

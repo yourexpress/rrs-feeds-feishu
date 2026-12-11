@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WattDelta: Power-Aware Speedup Prediction for GPU Kernels and Schedules</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>WattDelta: Power-Aware Speedup Prediction for GPU Kernels and Schedules</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 大规模 ML 的算子级工程（自定义内核、epilogue 融合、细粒度调度）仍依赖把内核时间视为独立可加的孤立微基准；但数据中心 GPU 受板级功耗上限约束，固件会按近期功耗周期性调频，使相邻算子通过共享功耗预算耦合。</p>
+<p><strong>方法</strong> WattDelta 功耗感知建模框架：用锁定时钟运行时间与板级功耗曲线替代标量孤立计时，从曲线解释并预测候选内核、融合与调度如何通过共享功耗预算相互作用。</p>
+<p><strong>关键数字</strong> 两代数据中心 GPU 上，对真实 Transformer 内核设计排序的方向准确率 92.2%-99.3%；未见短窗组合预测中位误差 0.5%；1,392 个留出调度预测中位误差 0.4%。</p>
+<p><strong>为什么值得看</strong> 把"功耗墙"纳入内核评测与调度预测，纠正孤立微基准的三大错误假设。</p>
+<p><a href="https://arxiv.org/abs/2612.14635">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14635">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>pqc-mlir: Performance-Portable Compilation of Post-Quantum Cryptography Across CPU Architectures</h1>
+<p class="meta-line">arXiv cs.PL · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 标准化后量子密码的快速实现高度依赖架构特定优化，性能可移植性难达成。</p>
+<p><strong>方法</strong> pqc-mlir 基于 MLIR 的编译器，从统一算法描述为 RISC-V、x86-64、AArch64 生成 ML-KEM 与 ML-DSA 高性能实现：四个领域专用 dialect 在算法展开、模格采样、多项式运算与 SHA-3 计算间保持密码语义，支持边界感知模运算、向量化拒绝采样、成本驱动 Keccak 批处理、逐行哈希与稀疏多项式乘法；共享向量降低框架面向 RVV/AVX2/AVX-512/NEON。</p>
+<p><strong>关键数字</strong> 5 个平台配置、90 个基准用例中，相对 liboqs 0.16.0 中位执行时间全部更低（0.25-0.97x）；相对原生实现 86/90 更低；几何平均比标量+LLVM 自动向量化快 2.0-4.9x；差分测试确认 6 个参数集输出一致。</p>
+<p><strong>为什么值得看</strong> 领域专用编译实现后量子密码性能可移植的完整案例，兼有正确性验证。</p>
+<p><a href="https://arxiv.org/abs/2612.14665">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14665">阅读原文 ↗</a></p>
+</body>
+</html>

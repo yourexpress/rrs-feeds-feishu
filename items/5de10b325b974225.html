@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KFC: A Language and Compiler for Overlapping Compute and I/O on Hybrid HBM-HBF GPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>KFC: A Language and Compiler for Overlapping Compute and I/O on Hybrid HBM-HBF GPUs</h1>
+<p class="meta-line">arXiv cs.PL · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 高带宽闪存（HBF）把 TB 级 3D NAND 放进 GPU 封装，LLM serving 可把权重与溢出 KV 留在片上；但权重与 KV 共享 flash bank 时，一次 KV 写可能让整段权重扫描停滞数毫秒。</p>
+<p><strong>方法</strong> KFC 把算子逻辑 I/O 调度与 GPU 缓冲、flash bank 放置解耦：算子在 Python 内嵌 DSL 声明 tile 传输与其消费者，编译器把调度降为共享内存或 HBM 中的有界环，由 GPU SM 或基片 DMA 填充并保留 tile 到最后消费者完成；调度器按页到 bank 映射交错可交换读，并在目标 bank 所需最后 tile 到达暂存后释放写。</p>
+<p><strong>关键数字</strong> 物理 A100 测量+校准 HBF 仿真下，擦除场景保留写空闲读吞吐的 98.3%；六栈 H100 serving 229GB MiniMax-M2.5 时，p99 TPOT 比顺序执行降 2.69x，p99 TTFT 比 SlipStream 降 2.84x。</p>
+<p><strong>为什么值得看</strong> 针对 HBM-HBF 混合 GPU 的编译+调度方案，直接解决"写锁读"的 bank 竞争问题。</p>
+<p><a href="https://arxiv.org/abs/2612.15049">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15049">阅读原文 ↗</a></p>
+</body>
+</html>

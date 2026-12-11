@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TESS: Template-Enhanced Speculative Sampling for High-Performance LLM Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>TESS: Template-Enhanced Speculative Sampling for High-Performance LLM Inference</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> LLM 自回归解码成本高、速度慢；投机采样是常用加速手段，但多数方法需训练独立草稿模型并占用额外 GPU 内存，难以在特定行业快速部署。</p>
+<p><strong>方法</strong> TESS 模板增强投机采样：观察到金融、医疗等领域大量输出是固定的模板内容，用这些固定段作草稿 token，目标模型单次前向验证；匹配式设计还允许用户自定义建议 token；已在 vLLM 引擎内实现。</p>
+<p><strong>关键数字</strong> Llama-3.1、DeepSeek R1、Qwen3 上加速 1.1x-4.6x，模板固定内容越多加速越大；通用基准 SOB 上约 50% 基础提速；固定内容占比低时略逊 EAGLE-3 但接近，固定字段增多后显著超越。</p>
+<p><strong>为什么值得看</strong> 零训练零内存开销的投机采样，模板化场景（金融/医疗）的即插即用加速。</p>
+<p><a href="https://arxiv.org/abs/2612.14213">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14213">阅读原文 ↗</a></p>
+</body>
+</html>

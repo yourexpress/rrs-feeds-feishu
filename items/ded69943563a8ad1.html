@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 现代基础模型混合 MoE、多种注意力、多模态编码器与百万 token 上下文，训练需高集群吞吐；通信暴露会拖慢计算，重叠集合通信又会与计算争抢 SM。</p>
+<p><strong>方法</strong> DModel 联合调度数据、专家、上下文并行下的通信与内存搬运：FSDP2 加预取 SM-free all-gather、低 SM 多缓冲 reduce-scatter、流水线与 megakernel 专家并行、依赖感知异步上下文并行、竞争感知 offload 与选择性激活检查点；并行布局外部配置，模型定义与后端优化解耦。</p>
+<p><strong>关键数字</strong> Nex N3-266B 上 256→1,024 GPU 弱扩展效率 97.7%、强扩展 94.8%；256 GPU 可训练 744B 参数模型至 1M token 序列并保留 8K 吞吐的 74.9%-85.6%；吞吐为 TorchTitan 的 2.13-2.14 倍、Megatron-LM 的 2.58-2.64 倍。</p>
+<p><strong>为什么值得看</strong> 生产级混合并行训练框架，已支撑 Nex N3-30B/N3-266B 预训练，规模数据完整。</p>
+<p><a href="https://arxiv.org/abs/2612.15224">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15224">阅读原文 ↗</a></p>
+</body>
+</html>

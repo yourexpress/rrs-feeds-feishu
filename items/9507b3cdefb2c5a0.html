@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-LoRA Training: Synchronization Is All Devices Don't Need</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Multi-LoRA Training: Synchronization Is All Devices Don't Need</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 并发 LoRA 微调在共享模型上复用多个租户会话，但现有跨 GPU 多 LoRA 系统在在线负载下卡顿：流水线并行留气泡、分片数据并行在层屏障处阻塞快 GPU。</p>
+<p><strong>方法</strong> MintZero 异步多 LoRA 系统消除跨 GPU 集合通信：骨干冻结、租户适配器独立，每 GPU 无需与对端同步即可跑 batch；从对端读基座分片、每微批后把紧凑适配器梯度 offload 到主机共享内存，主机 CPU 异步跑优化器更新；支持变长请求打包与尾 batch 窃取。</p>
+<p><strong>关键数字</strong> Qwen3.5-9B/Qwen3.8-27B 上单会话达 FSDP2 吞吐的 1.00x-1.06x；并发训练比 FSDP2 最高快 1.90x（每 GPU 单样本）与 5.58x（样本少于 GPU 数）；突发到达时比静态 GPU 绑定快 1.63x-1.67x，活跃 GPU 利用率 98.2%。</p>
+<p><strong>为什么值得看</strong> 论证多 LoRA 场景"同步并非必需"，异步化+主机优化器的工程收益显著。</p>
+<p><a href="https://arxiv.org/abs/2612.15016">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15016">阅读原文 ↗</a></p>
+</body>
+</html>

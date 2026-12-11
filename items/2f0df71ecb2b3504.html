@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaferSim: Exploiting Wafer-Scale Spatial Architectures for Massively Parallel RTL Simulation</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>WaferSim: Exploiting Wafer-Scale Spatial Architectures for Massively Parallel RTL Simulation</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-08 · 论文PDF</p>
+
+<p>Cycle-accurate RTL simulation is indispensable for hardware development, yet growing design complexity drives simulation</p>
+<blockquote><p>Cycle-accurate RTL simulation is indispensable for hardware development, yet growing design complexity drives simulation runtimes ever higher, forcing verification engineers to either tolerate long turnaround times or cut back coverage. Stagnant single-core performance leaves single-threaded simulators unable to keep pace, and multicore CPUs struggle to exploit the abundant fine-grained parallelism inherent in RTL simulation. We present WaferSim, which targets this fine-grained parallelism by mapping RTL simulation onto the second generation Cerebras Wafer-Scale Engine (WSE-2), a spatial architecture with hundreds of thousands of simple cores laid out in a grid and connected by an on-wafer communication fabric. WaferSim partitions the circuit at sequential element boundaries (registers and memory blocks) and assigns each state holder to a single processing element (PE) that computes its next value: the PE receives the state values it depends on, evaluates the intervening combinational logic, and multicasts the updated value over the mesh NoC to every PE that consumes it. Compiling this mapping requires placement of these PEs across the wafer and routing of their data dependencies o…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14096">阅读原文 ↗</a></p>
+</body>
+</html>

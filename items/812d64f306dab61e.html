@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>UnifiedKV: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 常规 prefill-decode 分离解耦了阶段计算，却把所有 KV 缓存限制在 decode 侧 HBM；原生稀疏注意力使容量成为主要瓶颈——每步 KV 读少了，但完整 KV 历史必须常驻以便未来选择，先于计算饱和 decode HBM。</p>
+<p><strong>方法</strong> UnifiedKV 跨阶段 KV 管理系统：观察到 prefill 与 decode 内存需求互补——prefill GPU 活动提示占 HBM 少，可把 prefix 缓存卸载到主机 DRAM，腾出 HBM 存 decode KV 经节点内 NVLink 低延迟访问；把配对 prefill/decode GPU 放同一 NVLink 域，热稀疏 KV 页留 decode GPU、冷页池化到 prefill HBM，逐层 KV 块管理与容量感知调度加双粒度缓存与重叠 NVLink Switch 检索内核。</p>
+<p><strong>关键数字</strong> 三个前沿稀疏注意力 MoE 模型、长上下文 agent 负载下，SLO 约束 goodput 比纯 HBM vLLM 高 1.49x-1.77x、比主机卸载 HiSparse 高 1.51x-1.70x；更严延迟 SLO 下最高超 HiSparse 5.30x。</p>
+<p><strong>为什么值得看</strong> 把"KV 放哪"从 decode 单侧扩展到跨阶段池化，稀疏长上下文 serving 的容量解。</p>
+<p><a href="https://arxiv.org/abs/2612.15197">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15197">阅读原文 ↗</a></p>
+</body>
+</html>

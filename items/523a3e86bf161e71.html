@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimelyRT: Compiling LLM Serving Engines with Explicit Time</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>TimelyRT: Compiling LLM Serving Engines with Explicit Time</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> LLM serving 性能由模型架构、推理方法与硬件共同决定；通用框架把主机调度器与模型执行器隔在固定边界后，带来跨层移植成本、混合状态浪费与 GPU 资源冲突，而编译器/内核语言只优化单步或单内核。</p>
+<p><strong>方法</strong> TimelyRT 编译器从模块化模型、方法与硬件规格生成定制 serving 引擎：Timely 语言在算子之上为单请求数学与逐轴状态格式配显式逻辑时间 t，静态检查就绪性、切片安全与无死锁；统一 IR 上把调度器-执行器分裂合并为单表主机运行时与融合内核，从 t 与硬件规则派生缓冲生命周期与流事件。</p>
+<p><strong>关键数字</strong> 稠密/MoE/混合模型上，113-150 行 Timely 在 13-23 秒内编译出引擎（移植代码量少 23-55x），吞吐最高比 vLLM/SGLang 高 1.85x，p95 延迟低 7.6x。</p>
+<p><strong>为什么值得看</strong> 用显式时间语义"编译"掉调度器-执行器边界，为定制 serving 引擎提供新范式。</p>
+<p><a href="https://arxiv.org/abs/2612.14413">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14413">阅读原文 ↗</a></p>
+</body>
+</html>

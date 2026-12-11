@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 批处理能摊薄稠密 LLM offload 的权重传输，但对 MoE 可能适得其反：批内请求激活不同专家，更大 batch 需要更多专家，超出 GPU 缓存与 PCIe 传输可隐藏的范围。</p>
+<p><strong>方法</strong> Ferry 无损 MoE offload 系统协调专家搬运：基于专家激活预测器与共享 GPU frame pool，集成前瞻缓存（衰减访问历史+下一步预测）、窗口感知预取器（在线测量重叠窗口调整预取深度）与专家传输流水线（无损压缩权重传输与 GPU 解压重叠）。</p>
+<p><strong>关键数字</strong> Switch-large-128、Qwen3-30B-A3B、Mixtral-8x7B 在 RTX 4090D/A40、batch 1-32 上，解码吞吐为 vLLM、llama.cpp、DeepSpeed、MoE-Infinity、Diff-MoE 中最快基线的 1.18-2.95x，TTFT 相对最低延迟基线平均降低 34.0%。</p>
+<p><strong>为什么值得看</strong> 针对"批处理反噬 MoE offload"的机制性优化，缓存+预取+传输三件套设计清晰。</p>
+<p><a href="https://arxiv.org/abs/2612.14885">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14885">阅读原文 ↗</a></p>
+</body>
+</html>

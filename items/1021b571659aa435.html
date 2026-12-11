@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 循环架构（loop 同一层栈多次后生成 token）把计算量与参数量解耦，不同循环深度提供不同精度-延迟权衡，但服务异构计算预算的请求需要同时改进目标深度模型质量与系统效率。</p>
+<p><strong>方法</strong> MixLoop 做循环语言模型（LoopLM）混合深度服务：核心是深度特定低秩适配（为每个目标总循环深度在共享循环骨干上独立训练适配器），系统侧采用循环级调度与深度感知内存管理，并给出深度特定适配降低固定深度交叉熵的充分条件。</p>
+<p><strong>关键数字</strong> 相对基于 SOTA serving 系统的既有方法，异构计算预算请求下吞吐最高提升 2.36x，且延迟更低。</p>
+<p><strong>为什么值得看</strong> 模型-系统协同设计做"按计算预算付费"的循环模型服务，思路新颖。</p>
+<p><a href="https://arxiv.org/abs/2612.15467">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15467">阅读原文 ↗</a></p>
+</body>
+</html>

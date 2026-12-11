@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoPE: Correcting Propagated and Coupled Compression Errors for Post-Training LLM Pruning</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>CoPE: Correcting Propagated and Coupled Compression Errors for Post-Training LLM Pruning</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 后训练剪枝大多逐层孤立地剪每个线性层，忽略了前序层传播来的误差，以及同一注意力操作中被独立剪枝的投影之间的耦合误差。</p>
+<p><strong>方法</strong> CoPE 把后训练剪枝形式化为一系列相关稀疏投影：每个投影由修正目标和两个曲率矩阵定义；对传播误差，用配对的稠密/渐进剪枝流估计继承的输出残差来平移投影目标；对耦合误差，先剪一个投影，再以其为基准设置配对投影的目标与曲率。</p>
+<p><strong>关键数字</strong> 在 OPT 与 LLaMA 上，把 CoPE 集成进 Wanda、SparseGPT、OBR，非结构化与半结构化稀疏度下困惑度最高降低 46%，且保持后训练效率。</p>
+<p><strong>为什么值得看</strong> 把逐层剪枝扩展到跨步骤误差修正与注意力耦合校正，直接改进主流剪枝工具。</p>
+<p><a href="https://arxiv.org/abs/2612.14972">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14972">阅读原文 ↗</a></p>
+</body>
+</html>
