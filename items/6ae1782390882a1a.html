@@ -22,9 +22,11 @@
 <h1>Conformal Prediction-Enabled Sequence-level Policy Optimization for Reasoning Language Models</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-18 · 论文PDF</p>
 
-<p>Reinforcement learning improves the reasoning capability of large language models through verifiable rewards for mathematical and coding tasks. In token-level methods such as GRPO, clipping</p>
-<blockquote><p>Reinforcement learning improves the reasoning capability of large language models through verifiable rewards for mathematical and coding tasks. In token-level methods such as GRPO, clipping acts on individual token ratios while the reward and advantage apply to a complete response. Recent sequence-level methods align these units but still use fixed clipping bands, whose tail probabilities change as the score distribution evolves. We propose Conformal Prediction-Enabled Sequence-level Policy Optimization (CSPO), which adaptively calibrates sequence-level clipping bounds using recent training statistics. The resulting band targets a specified marginal tail budget and adapts to policy drift; calibration conditional on response length requires additional assumptions. We bound the probability that a fresh score falls outside the band by the target miscoverage level plus explicit CDF discrepancy and drift terms. Under additional moment conditions, this bound also controls the objective and gradient error relative to the unclipped GSPO power surrogate. Experiments with the Qwen3-1.7B series show improvements over GSPO on difficult mathematical reasoning benchmarks and ALFWorld, with clipp…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> GRPO 等 token 级方法中奖励与优势作用于整条响应而裁剪作用在单个 token 比率上；序列级方法对齐了单位，但仍用固定裁剪带，分数分布演化时尾部概率随之漂移。</p>
+<p><strong>方法</strong> CSPO 用近期训练统计自适应校准序列级裁剪界，使带宽对准指定的边际尾部预算并适配策略漂移；给出新分数落带外的概率上界：目标误覆盖率加显式 CDF 差异项与漂移项，并在附加矩条件下同时控制相对未裁剪 GSPO 替代目标的客观与梯度误差。</p>
+<p><strong>关键数字</strong> Qwen3-1.7B 系列上，困难数学推理基准与 ALFWorld 均优于 GSPO，且裁剪端点在训练中自适应；摘要未给具体数值。</p>
+<p><strong>为什么值得看</strong> 用 conformal 预测思路让 RL 裁剪带宽自适应，推理模型 RL 训练稳定性的新工具。</p>
+<p><a href="https://arxiv.org/abs/2610.25092">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.25092">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>ATEST: Adaptive Resource-Aware Test-Time Scaling for LLM Inference</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-18 · 论文PDF</p>
 
-<p>Test-time scaling (TTS) improves large language model (LLM) reasoning by sampling multiple answers, but fixed sampling budgets ignore both query difficulty and the changing energy cost of in</p>
-<blockquote><p>Test-time scaling (TTS) improves large language model (LLM) reasoning by sampling multiple answers, but fixed sampling budgets ignore both query difficulty and the changing energy cost of inference under GPU contention. We measure up to a 4.1-fold increase in energy for the same four-sample query as GPU load rises. We present ATEST, a resource-aware TTS framework that jointly considers the expected value of additional samples and their current GPU cost. ATEST-Online, its default mode, requires no offline calibration: it incrementally generates samples, estimates the stability of the plurality answer, monitors live GPU conditions, and learns step energy cost online to decide when to stop. ATEST-Calibrated instead selects a per-query budget using offline accuracy and cost models, favoring deployments with stable loads. We evaluate both modes on four reasoning and question-answering datasets using Phi-3-mini on an NVIDIA A100 under controlled varying load, and test transfer to an NVIDIA L40S and Qwen2.5-3B. Across the four A100 datasets, ATEST-Online answers every query without exceeding the energy budget, while achieving the highest or statistically tied accuracy and reducing samplin…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 测试时扩展（TTS）固定采样预算，既忽略查询难度差异，也忽略 GPU 争抢下推理能耗的实时变化。</p>
+<p><strong>方法</strong> ATEST 联合考虑额外采样的期望价值与当前 GPU 成本。Online 模式无需离线校准：增量采样、估计多数答案稳定性、监控 GPU 状态并在线学习单步能耗以决定何时停止；Calibrated 模式用离线精度与成本模型为每查询选预算，适合负载稳定的部署。</p>
+<p><strong>关键数字</strong> 相同四样本查询在 GPU 负载升高时能耗最高增至 4.1 倍；GSM8K 高负载下 ATEST-Online 达 60.0% 准确率且零 deferral，ATEST-Calibrated 为 44.0% 与 42.4% deferrals；含离线剖析在内，Online 比 Calibrated 少用 42 倍 GPU 时间、48 倍能耗。</p>
+<p><strong>为什么值得看</strong> 把"资源成本感知"放进 TTS 停止决策，对推理调度与能耗优化有实际意义。</p>
+<p><a href="https://arxiv.org/abs/2610.25519">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.25519">阅读原文 ↗</a></p>
 </body>
 </html>

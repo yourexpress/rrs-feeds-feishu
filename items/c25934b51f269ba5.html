@@ -22,9 +22,11 @@
 <h1>Consistent LLM Call Handling Across Java Frameworks: A Reference Implementation and Benchmark</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-18 · 论文PDF</p>
 
-<p>Java applications reach large language models (LLMs) through an integration framework, and rely on it to handle a failing provider: to retry what can be retried and nothing else, to wait as</p>
-<blockquote><p>Java applications reach large language models (LLMs) through an integration framework, and rely on it to handle a failing provider: to retry what can be retried and nothing else, to wait as long as the provider asks, never to present a truncated answer as complete, and to record each failure in the application's metrics. We state these expectations as a six-clause reliability contract and measure Spring AI 2.0.1 and LangChain4j 1.21.0 against it with a scripted OpenAI-compatible provider: fifteen failure scenarios, synchronous and streaming, three repetitions. LangChain4j meets it in 47 of 77 applicable cases with its defaults and in 51 of 83 when configured explicitly, Spring AI in 72 of 77 and 76 of 83; both deliver a stream that ended without its terminator as a complete answer. We then place one implementation of the contract beneath both frameworks, at the HTTP boundary - an OkHttp interceptor for Spring AI, an HttpClient for LangChain4j, and a this http URL transport for code without a framework - sharing a 725-line core that depends only on the JDK and the Micrometer Observation API. With it, all three clients behave identically and meet the contract in 90 of 91 cases; the r…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> Java 应用经集成框架调用 LLM，需要可靠处理供应商故障：只重试可重试的、按供应商要求等待、绝不把截断答案当完整答案、并记录每次失败到指标。</p>
+<p><strong>方法</strong> 把上述期望写成六条款可靠性契约，用脚本化的 OpenAI 兼容供应商测试 Spring AI 2.0.1 与 LangChain4j 1.21.0（15 个故障场景、同步+流式、3 次重复）；随后在 HTTP 边界放置一份共享契约实现（OkHttp 拦截器 / HttpClient / 无框架 transport），核心 725 行、只依赖 JDK 与 Micrometer Observation API。</p>
+<p><strong>关键数字</strong> LangChain4j 默认 47/77、显式配置 51/83 达标，Spring AI 为 72/77 与 76/83；统一实现后三个客户端 90/91 达标；本地模型服务器 700 次调用零拒绝，单次调用中位延迟增加 32-217 微秒。</p>
+<p><strong>为什么值得看</strong> 把"LLM 调用可靠性"变成可测量契约，Java 集成层的工程化模板。</p>
+<p><a href="https://arxiv.org/abs/2610.25480">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.25480">阅读原文 ↗</a></p>
 </body>
 </html>

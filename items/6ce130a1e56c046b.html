@@ -22,9 +22,11 @@
 <h1>Beyond the Teacher: Understanding and Preserving Distillation Overshoot in Agentic On-Policy Distillation</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-18 · 论文PDF</p>
 
-<p>On-policy distillation (OPD) trains agents on their own trajectories using supervision from a stronger teacher. We uncover a counterintuitive phenomenon in multi-turn agentic tasks: a smalle</p>
-<blockquote><p>On-policy distillation (OPD) trains agents on their own trajectories using supervision from a stronger teacher. We uncover a counterintuitive phenomenon in multi-turn agentic tasks: a smaller, initially weaker student can substantially outperform its teacher during training, only to regress as distillation continues. We term this phenomenon distillation overshoot. Through decision- and task-level analyses, we trace overshoot to two competing effects of OPD: repairing weak student decisions and eroding successful student choices that the teacher disfavors. Early in training, repair outpaces erosion, allowing the student to combine the teacher's corrections with its own strengths and surpass the teacher. As training continues, erosion overtakes repair, causing these gains to vanish. Motivated by this finding, we propose Success-Preserving On-Policy Distillation (SPOD), which selectively masks conflicting teacher supervision on successful student choices and introduces a soft probability floor to counteract their erosion, while retaining teacher guidance elsewhere. SPOD requires only binary episode success and model probabilities already available during OPD. Across two model families…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 多轮智能体任务中发现反直觉现象：更小、初始更弱的学生训练中一度大幅超过教师，继续蒸馏反而回退——作者称之为"蒸馏过冲"。</p>
+<p><strong>方法</strong> 归因于 OPD 的两个竞争效应：修复弱学生决策 vs 侵蚀教师不赞成的成功学生选择。SPOD 选择性掩码成功学生选择上的冲突教师监督，并加软概率下限抵消侵蚀，其余位置保留教师指导；只依赖二值 episode 成功与 OPD 中已有的模型概率。</p>
+<p><strong>关键数字</strong> 两个模型族、三个智能体基准上，SPOD 最终成功率最多提升 15.2 个百分点，超教师最多 20.0 分；全部 6 个设置中其最终 checkpoint 都优于普通 OPD 的最佳中间 checkpoint。</p>
+<p><strong>为什么值得看</strong> 揭示"学生超教师又回退"的机制并给出修复，对智能体蒸馏训练有直接指导。</p>
+<p><a href="https://arxiv.org/abs/2610.25034">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.25034">阅读原文 ↗</a></p>
 </body>
 </html>

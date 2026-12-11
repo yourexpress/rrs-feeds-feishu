@@ -22,9 +22,11 @@
 <h1>Block Recursive Transformers for Structured Parameter Sharing</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-18 · 论文PDF</p>
 
-<p>Recursive Transformers depend not only on how many parameters are shared, but also on how shared parameters are organized across depth. Existing static schemes adopt two extreme reuse topolo</p>
-<blockquote><p>Recursive Transformers depend not only on how many parameters are shared, but also on how shared parameters are organized across depth. Existing static schemes adopt two extreme reuse topologies: layer-wise repetition, where each layer is reused independently, and global cyclic reuse, where the entire stack is repeatedly applied as a single shared function. We argue that sharing granularity is an important factor in recursive parameter sharing. This study proposes Block Recursive Transformers (BRT), which partition layers into contiguous blocks and recursively reuse each block before moving to the next. This intermediate topology enables local refinement within blocks while preserving depth-wise transitions, without adding routing modules, auxiliary states, or extra training objectives. Across decoder-only models up to 1.7B parameters, with additional encoder-decoder and encoder-only studies, BRT improves validation negative log-likelihood and downstream accuracy over static recursive sharing baselines. Ablations and representation analyses further show that intermediate block granularity better balances local refinement and depth-wise differentiation. Project website: this https U…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 递归 Transformer 的效果不只取决于共享多少参数，还取决于共享参数如何跨深度组织；现有静态方案只有逐层重复与全局循环两个极端。</p>
+<p><strong>方法</strong> BRT（Block Recursive Transformers）把层划分为连续块，逐块递归复用后再进入下一块，在块内局部细化与跨深度转换之间取中间粒度，无需路由模块、辅助状态或额外训练目标。</p>
+<p><strong>关键数字</strong> 解码器模型最大 1.7B 参数（另有 encoder-decoder 与 encoder-only 实验），BRT 在验证负对数似然与下游准确率上优于静态递归共享基线。</p>
+<p><strong>为什么值得看</strong> 参数共享粒度是被忽视的设计维度，对高效 Transformer 架构有借鉴。</p>
+<p><a href="https://arxiv.org/abs/2610.24998">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24998">阅读原文 ↗</a></p>
 </body>
 </html>

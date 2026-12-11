@@ -22,9 +22,11 @@
 <h1>What Actually Matters in Parameter-Efficient Fine-Tuning? Scale and Placement Dominate Method and Precision Under a Consumer-GPU Budget</h1>
 <p class="meta-line">arXiv cs.LG · 2026-09-11 · 论文PDF</p>
 
-<p>A practitioner with one consumer GPU and a specialized task faces four decisions: how large a base model to use, where t</p>
-<blockquote><p>A practitioner with one consumer GPU and a specialized task faces four decisions: how large a base model to use, where to put adapters, which parameter-efficient fine-tuning (PEFT) method to use, and at what precision to hold the frozen weights. The literature answers the third at length and the others barely at all. We run the full cross-product of six PEFT methods (LoRA, QLoRA, DoRA, PiSSA, LoftQ, AdaLoRA), three base models (Qwen2.5-1.5B/7B, Llama-3-8B) and two math benchmarks (GSM8K, MATH) under one budget, three seeds per cell, with Holm-Bonferroni-corrected significance tests and matched RTX 4060/4090 profiling. The four decisions differ in value by over an order of magnitude. Ordered by effect on GSM8K accuracy: base-model scale (+12.10 points, 1.5B to 7B at fixed 4-bit precision), adapter placement (+5.80, attention-only to all-linear), adapter method (+2.20, LoRA to PiSSA), rank (+1.70, r=16 to 64) and weight precision (+0.80, 4-bit to BF16); the scale row spans 1.5B to 7B and the rest are measured at 1.5B. Normalized by the VRAM each decision costs, scale returns 3.56 points/GB against precision's 0.29, a factor of 12.5, so 4-bit quantization is better understood as the e…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 单张消费级 GPU 上做专项微调有四个决策：基座模型多大、适配器放哪、用哪种 PEFT 方法、冻结权重保持什么精度。文献对方法讲得多，其余几乎不讲。</p>
+<p><strong>方法</strong> 跑 6 种 PEFT 方法（LoRA/QLoRA/DoRA/PiSSA/LoftQ/AdaLoRA）× 3 个基座模型（Qwen2.5-1.5B/7B、Llama-3-8B）× 2 个数学基准的完整交叉，每格 3 个种子，Holm-Bonferroni 校正显著性检验，并做 RTX 4060/4090 匹配剖析。</p>
+<p><strong>关键数字</strong> 对 GSM8K 准确率的效应排序：基座规模 +12.10 分（1.5B→7B）、适配器位置 +5.80、方法 +2.20、rank +1.70、权重精度 +0.80；按 VRAM 归一化后，规模每 GB 回报 3.56 分，精度仅 0.29 分，相差 12.5 倍。适配过的 1.5B 模型胜过未适配 7B（71.40 vs 68.50，p=0.001），但仍输给适配过的 7B 11.90 分。</p>
+<p><strong>为什么值得看</strong> 给消费级 GPU 微调的资源分配优先级给出量化结论：先选大基座，再谈方法与精度。</p>
+<p><a href="https://arxiv.org/abs/2612.11733">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.11733">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>BatchParScale: Sparse Batch-Mixing for Sequence Models</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-18 · 论文PDF</p>
 
-<p>Recent test-time scaling methods improve model performance by increasing inference-time compute. One practical form of this is parallel scaling, where a model samples multiple independent re</p>
-<blockquote><p>Recent test-time scaling methods improve model performance by increasing inference-time compute. One practical form of this is parallel scaling, where a model samples multiple independent reasoning streams and aggregates their answers using methods like voting, reranking, or verification. While effective, this approach leaves the streams uncoordinated, and a discovery made in one rollout cannot influence any other. Multi-Sequence Verifiers jointly score candidate answers after generation, but the reasoning streams remain independent during inference. ParScale takes a step toward model-internal parallel scaling by learning to aggregate multiple forward passes, but its streams still do not exchange information while processing a sequence. We introduce BatchParScale, an attention mechanism that allows parallel streams to exchange information through a small set of communication positions. We evaluate BatchParScale on a new Parallel Needle-in-a-Haystack retrieval benchmark and in pretraining, fine-tuning, and cooperative multi-agent reinforcement learning. Across these settings, BatchParScale outperforms ParScale on language-model loss and remains competitive on coordination-sensitive …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 并行缩放（多流采样+投票/重排/验证）各推理流互不协调，一个流路的发现无法影响其他流。</p>
+<p><strong>方法</strong> BatchParScale 提出一种注意力机制，让并行流通过少量通信位置交换信息；在新建的 Parallel Needle-in-a-Haystack 检索基准以及预训练、微调、多智能体协作 RL 中评估。</p>
+<p><strong>关键数字</strong> 各设置下 BatchParScale 的 LM loss 均优于 ParScale；掩码预训练在局部序列损坏下仍胜过未掩码单序列基线；LoRA 微调证明该机制可加进预训练 Transformer；但事实检索性能"仍不清楚"（原文表述）。</p>
+<p><strong>为什么值得看</strong> 模型内部并行扩展的新机制，是测试时计算方向的前沿尝试。</p>
+<p><a href="https://arxiv.org/abs/2610.25254">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.25254">阅读原文 ↗</a></p>
 </body>
 </html>

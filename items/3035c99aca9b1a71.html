@@ -22,9 +22,11 @@
 <h1>CHSM8: A Chess Transformer that Follows Natural-Language Style Prompts</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-18 · 论文PDF</p>
 
-<p>We present CHSM8, a 210M-parameter chess transformer that plays moves conditioned on a free-text description of a playing style, e.g. "go for the Sicilian Defense", "solid, safe, risk-free c</p>
-<blockquote><p>We present CHSM8, a 210M-parameter chess transformer that plays moves conditioned on a free-text description of a playing style, e.g. "go for the Sicilian Defense", "solid, safe, risk-free chess" or "You are Magnus Carlsen in his prime". The model is pretrained without search on 1.07B filtered Lichess games, using a factorized move representation and legal-move masking. It reaches 1837 Elo against a strength-limited Stockfish and, in 1,000-game matches, beat every other public model we tested that was likewise trained without preference tuning, rewards or search, including one with 13 times as many parameters. We then fine-tune it to follow text on a synthetic dataset: Gemma-4-31B describes the playing style of 3M game sides, a 1B Gemma-3 model distilled from the 2.4M of those descriptions that contradict nothing on the board labels the rest, and every one of 30M selected game sides gets five descriptions. Supervised fine-tuning attaches a frozen text encoder through gated cross-attention, and direct preference optimization (DPO) uses the same moves under a mismatched description as the rejected sample. After DPO, style adherence rises on every prompt we test (for example, queens t…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 让下棋模型遵循自然语言风格指令（如"走西西里防御""稳健无风险"），并保持无搜索条件下的棋力。</p>
+<p><strong>方法</strong> 210M 参数国际象棋 Transformer，在 1.07B 过滤 Lichess 棋局上无搜索预训练（分解走子表示+合法走子掩码）；用 Gemma-4-31B 为 3M 局生成风格描述、1B Gemma-3 蒸馏模型标注其余 2.4M 局，30M 选中局每局配 5 条描述；冻结文本编码器经门控交叉注意力接入，DPO 用错配描述下的相同走子作负样本。</p>
+<p><strong>关键数字</strong> 对限强 Stockfish 达 1837 Elo；1,000 局对抗中击败所有同条件公开模型（含 13 倍参数者）；DPO 后风格遵循全面上升（女王早兑 53%→67%、王车易位 97.3%→99.7%），无提示棋力 SFT 1792 vs 1797 Elo 在噪声内；全流程开源可复现。</p>
+<p><strong>为什么值得看</strong> 风格条件化决策建模的完整开源案例：权重、数据、prompt、推理代码全部公开。</p>
+<p><a href="https://arxiv.org/abs/2610.25356">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.25356">阅读原文 ↗</a></p>
 </body>
 </html>

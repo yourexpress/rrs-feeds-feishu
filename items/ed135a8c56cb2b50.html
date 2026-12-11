@@ -22,9 +22,11 @@
 <h1>Certified Sparse Attention via Perturbed Retrieval</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-18 · 论文PDF</p>
 
-<p>Sparse attention speeds up long-context decoding by reading few keys of the KV cache, but existing methods do not control the error of a query, and on real KV caches their errors have heavy</p>
-<blockquote><p>Sparse attention speeds up long-context decoding by reading few keys of the KV cache, but existing methods do not control the error of a query, and on real KV caches their errors have heavy tails. We show that perturbing the score of every key with an independent Exp(1) variable turns threshold retrieval into sampling keys with probability proportional to their attention weights. Lowering the threshold along a geometric grid gives nested samples, a Horvitz--Thompson estimate of the output at every level, and confidence bounds that hold simultaneously over all levels, so each head stops at the first level whose certificate meets the target error $\varepsilon$. With fresh perturbations at every decoding step, each certificate fails with probability at most $\delta$ during generation. At a suitable threshold, the estimator reads $O(\varepsilon^{-2}\log(1/\delta))$ values regardless of the context length, and no adaptive method reads fewer, up to constants. A 4-bit scan with deterministic bounds, shared across a grouped-query-attention group, generates the candidates exactly but reads every key. On three LLMs and ten settings at 16K--128K tokens, no certificate is violated, and at equa…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 稀疏注意力通过只读少量 KV cache 键加速长上下文解码，但现有方法不控制单查询误差，真实 KV 缓存上误差呈重尾分布。</p>
+<p><strong>方法</strong> 用独立 Exp(1) 扰动每个键的分数，把阈值检索变成按注意力权重概率采样；沿几何网格降低阈值得到嵌套样本与 Horvitz-Thompson 估计，各级置信界同时成立，每个注意力头在证书达到目标误差 ε 的第一级停止，每步解码用新扰动，单次证书失败概率至多 δ。</p>
+<p><strong>关键数字</strong> 合适阈值下估计器只读 O(ε^-2 log(1/δ)) 个值、与上下文长度无关，且常数意义下无自适应方法读更少；三个 LLM、10 个设置、16K-128K token 下无证书违约；相同键数下 90 分位误差比 15 个基线族最优者低 4.6-7.9x；CPU 上 32K-128K 解码比稠密注意力快 1.1-1.4x，PG-19 困惑度差在 0.1% 内。</p>
+<p><strong>为什么值得看</strong> 带概率证书的稀疏注意力，给长上下文推理的可靠性-速度权衡提供新解。</p>
+<p><a href="https://arxiv.org/abs/2610.24991">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24991">阅读原文 ↗</a></p>
 </body>
 </html>

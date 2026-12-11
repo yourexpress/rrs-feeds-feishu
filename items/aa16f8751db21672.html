@@ -22,9 +22,11 @@
 <h1>Beyond Policy Discrepancy: Capability-Aware Multi-Teacher On-Policy Distillation</h1>
 <p class="meta-line">arXiv · 2026-10-18 · 论文PDF</p>
 
-<p>Multi-teacher on-policy distillation (MOPD) integrates domain specialists into a shared student, but determining how strongly each teacher should supervise remains challenging.</p>
-<blockquote><p>Multi-teacher on-policy distillation (MOPD) integrates domain specialists into a shared student, but determining how strongly each teacher should supervise remains challenging. Existing discrepancy-based allocation can assign strong supervision even when the student already matches or exceeds the teacher's task performance, since behavioral mismatch does not necessarily imply a remaining capability deficit. We propose Capability-Aware Multi-Teacher On-Policy Distillation (CA-MOPD), which combines specialist merging with capability-guided allocation to account for what the student has already learned. CA-MOPD first merges reinforcement-learning specialists into a strong student initialization, then uses verifier-estimated teacher--student capability gaps to adjust domain-level distillation strength. Supervision decreases as capability gaps close and increases when estimated student capability regresses, while dense token-level guidance remains provided by the teachers. Across six benchmarks spanning mathematics, code generation, and instruction following, CA-MOPD achieves an average score of 32.22, outperforming naive MOPD, Open-MOPD, and the merged initialization by 0.86, 0.83, and…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 多教师 on-policy 蒸馏（MOPD）按行为差异分配监督强度，但学生已追平甚至超过某教师时仍会被强监督——行为不匹配不代表能力仍有缺口。</p>
+<p><strong>方法</strong> CA-MOPD 先合并 RL 专家得到强学生初始化，再用 verifier 估计师生能力差距来调整各领域蒸馏强度：差距缩小监督减弱、能力回退监督加强，教师仍提供密集 token 级指导。</p>
+<p><strong>关键数字</strong> 数学、代码生成、指令跟随 6 个基准上平均得分 32.22，分别比 naive MOPD、Open-MOPD 与合并初始化高 0.86、0.83、0.74 分；匹配训练预算下的受控对比支持合并初始化与能力差距引导的收益。</p>
+<p><strong>为什么值得看</strong> 用"能力差距"替代"行为差异"分配蒸馏强度，多教师蒸馏的实践参考。</p>
+<p><a href="https://arxiv.org/abs/2610.26950">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.26950">阅读原文 ↗</a></p>
 </body>
 </html>

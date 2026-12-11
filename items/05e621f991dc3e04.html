@@ -22,9 +22,11 @@
 <h1>BitPCE: Batched Multi-Dimensional PolicyResolution with GPU Bitmap Algebra</h1>
 <p class="meta-line">arXiv/cs.DC · 2026-10-18 · 论文PDF</p>
 
-<p>Policy controllers must determine which workloads match rules spanning several label dimensions. Hash sets, compressed bitmaps, and GPU set-processing primitives address the underlying set o</p>
-<blockquote><p>Policy controllers must determine which workloads match rules spanning several label dimensions. Hash sets, compressed bitmaps, and GPU set-processing primitives address the underlying set operations. However, intermediate results, repeated scope evaluations, dependent policy updates, and host transfers can dominate the cost of a heterogeneous batch. We study this problem as batched intersection-of-unions (IoU). Our design exploits independent scope--word tasks, reusable endpoint expressions, and policy dependencies. The challenges are preserving wildcard, empty-group, and exclusion semantics, recognizing equal scopes, and retaining unchanged recipients affected by source edits. BitPCE addresses them with register-resident GPU evaluation, canonical scope compilation, and dependency-complete candidate selection under a stated rendering contract. IP-only changes reuse cached memberships. We establish correctness and word-work bounds. On a four-vCPU A10G host, resident GPU execution is 3.46--36.60$\times$ faster than the best tested native CPU path, including CRoaring, and 1.14--2.22$\times$ faster than an adapted operand-parallel GPU reduction. Gains narrow at the host-output boundar…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 策略控制器需按覆盖多维标签的规则匹配工作负载；批处理中，中间结果、重复作用域求值、依赖更新与主机传输会主导异构批处理成本。</p>
+<p><strong>方法</strong> 把问题形式化为批处理交集并集（IoU）：利用独立作用域-词任务、可复用端点表达式与策略依赖，实现寄存器驻留 GPU 求值、规范作用域编译与依赖完整的候选选择；IP-only 变更复用缓存成员。</p>
+<p><strong>关键数字</strong> 四 vCPU A10G 主机上，驻留 GPU 执行比最优原生 CPU 路径（含 CRoaring）快 3.46-36.60x，比操作数并行 GPU 归约快 1.14-2.22x；八 vCPU 主机含上传与紧凑 ID 输出时，100K 对象/500 作用域解析 16.3 ms vs CPU 19.3 ms；稀疏标签与小批量下 CPU 反而占优。</p>
+<p><strong>为什么值得看</strong> GPU 位图代数做批量策略求值，云基础设施与网络策略引擎的性能参考。</p>
+<p><a href="https://arxiv.org/abs/2610.24974">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.24974">阅读原文 ↗</a></p>
 </body>
 </html>

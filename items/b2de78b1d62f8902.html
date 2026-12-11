@@ -22,9 +22,11 @@
 <h1>ClinSDT: LLM-Encoded Clinical Semantic Guidance for Sepsis Treatment via Decision Transformer</h1>
 <p class="meta-line">arXiv/cs.LG · 2026-10-18 · 论文PDF</p>
 
-<p>Offline sepsis treatment aims to learn treatment policies from retrospective ICU trajectories. Decision Transformer-based methods provide a natural sequence modeling framework for this task,</p>
-<blockquote><p>Offline sepsis treatment aims to learn treatment policies from retrospective ICU trajectories. Decision Transformer-based methods provide a natural sequence modeling framework for this task, but they mainly rely on raw physiological states and historical clinician actions. Such raw trajectory tokens may not explicitly capture clinical semantics that clinicians use in practice, such as patient severity, recent treatment response, and current risk priorities. To address this limitation, we propose ClinSDT, an LLM-assisted Decision Transformer framework for offline sepsis treatment. ClinSDT uses a frozen LLM as a semantic bridge rather than a treatment decision maker. It constructs three clinical semantic views from ICU trajectories, namely Profile, Context, and Advisory, and inserts their encoded representations as independent tokens into a Decision Transformer policy. To support policy refinement and rollout, ClinSDT further trains a Treatment-Response Forecaster to estimate the next physiological state, SAPS-II change, and predictive uncertainty from state-action inputs. In the second training stage, the forecaster screens local counterfactual treatment candidates, and only low-unc…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 离线脓毒症治疗策略学习中，Decision Transformer 主要依赖原始生理状态与历史医生动作，未显式捕获临床语义（患者严重度、近期治疗响应、当前风险优先级）。</p>
+<p><strong>方法</strong> ClinSDT 用冻结 LLM 作语义桥而非决策者：从 ICU 轨迹构造 Profile、Context、Advisory 三个临床语义视图，编码为独立 token 插入 DT 策略；训练 Treatment-Response Forecaster 预测下一生理状态、SAPS-II 变化与预测不确定性，二阶段只把低不确定性且预测 SAPS-II 增幅更小的反事实候选在语义重建后蒸馏进策略。</p>
+<p><strong>关键数字</strong> MIMIC-III 与 MIMIC-IV 上，相同 rollout 协议下相对模仿学习、离线 RL 与 Decision Transformer 基线取得一致的相对提升；摘要未给具体数值。</p>
+<p><strong>为什么值得看</strong> LLM 语义注入离线医疗决策的端到端案例，医学强化学习方向参考。</p>
+<p><a href="https://arxiv.org/abs/2610.25121">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2610.25121">阅读原文 ↗</a></p>
 </body>
 </html>
