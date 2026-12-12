@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alcor: CPU-Assisted Hot-Expert Load Balancing for Distributed MoE Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Alcor: CPU-Assisted Hot-Expert Load Balancing for Distributed MoE Inference</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 专家并行（EP）MoE 解码路由倾斜，少量热点专家使所在 GPU rank 过载成为拖慢每步解码的 straggler；现有 EPLB 复制热点专家会增活跃专家组、消耗稀缺 HBM。</p>
+<p><strong>方法：</strong> Alcor 利用闲置 CPU 算力与主机内存吸收热点专家超额负载，不改 GPU 专家布局、不增加 HBM 常驻权重；容量约束快速路径调度 + 共享内存异步交接（保持单一可重放 GPU 执行图）+ CPU 缓存预热重叠。</p>
+<p><strong>关键数字：</strong> 最高 32 GPU 上每 GPU 吞吐提升 4.2~13.7%；CPU 卸载处理 5.77~8.89% 的路由分支，最忙 rank 路由负载降 12.4~20.3%。</p>
+<p><strong>为什么值得看：</strong> 不占 HBM 的 MoE 负载均衡新思路，让闲置 CPU 资源参与解码。</p>
+<p><a href="https://arxiv.org/abs/2612.16088">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.16088">阅读原文 ↗</a></p>
+</body>
+</html>

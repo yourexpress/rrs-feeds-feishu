@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FuseFlow: Mega Kernel system for General and Efficient Computation and Communication Overlapping</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>FuseFlow: Mega Kernel system for General and Efficient Computation and Communication Overlapping</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 张量并行（TP）即使有 NVLink 仍带来最高 20% 通信开销；现有分解/融合方法只重叠相邻通信与 GEMM，短 GEMM 或中间算子（如 MoE topk）阻断融合时通信暴露，归一化也仍在关键路径。</p>
+<p><strong>方法：</strong> FuseFlow 通用 mega kernel，对稠密与 MoE 模型联合融合 GEMM、通信与归一化：生产者-消费者流水线 + rank 交错 swizzling + chunk 级通信；识别关键 chunk 剪枝搜索空间，内核时长模拟器在 O(s) 级选配置。</p>
+<p><strong>关键数字：</strong> 重叠最高 1.84x 加速，端到端推理吞吐最高 1.31x。</p>
+<p><strong>为什么值得看：</strong> 稠密与 MoE 通吃、把通信和归一化一起藏进计算的大 kernel 方案。</p>
+<p><a href="https://arxiv.org/abs/2612.16414">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.16414">阅读原文 ↗</a></p>
+</body>
+</html>

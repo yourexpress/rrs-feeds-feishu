@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwiftReboot: Fast LLM Inference Engine Restart through Fine-Grained Resource Reuse</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>SwiftReboot: Fast LLM Inference Engine Restart through Fine-Grained Resource Reuse</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p>通过资源接口虚拟化外部化资源所有权，实现细粒度资源复用的 LLM 推理引擎快速重启</p>
+<blockquote><p>Emerging workflows such as recursive self-improvement are driving increasingly frequent restarts of large language model (LLM) serving engines, making initialization a recurring performance bottleneck. Existing techniques accelerate initialization or offer reuse confined to specific configurations or resources. At the root of these limitations is an architectural mismatch: resources are tied to the lifetime of the engine, even though reconfiguration affect only a subset of them. We present SwiftReboot, a system for fast and flexible LLM serving engine restarts through fine-grained resource reuse. By virtualizing resource interfaces, SwiftReboot externalizes resource ownership, allowing resources to outlive individual engine processes. SwiftReboot manages resources independently according to their attribute-level dependencies, selectively reusing, repairing, and rebuilding them under reconfiguration. Through layered residency, SwiftReboot preserves data and live execution resources and reuses compilation and tuning results. A pre-initialized standby process further reduces host-side overhead during restart. Integrated with SGLang, SwiftReboot achieves up to 7.1-8.3$\times$ restart s…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.16000">阅读原文 ↗</a></p>
+</body>
+</html>

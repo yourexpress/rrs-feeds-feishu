@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vCheck: Formally Verified Checkpointing for LLM Training</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>vCheck: Formally Verified Checkpointing for LLM Training</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 大规模 LLM 训练运行数周，异步检查点与训练并发运行处藏着 bug——错误检查点会静默恢复，训练悄悄用上错误权重；常规测试无法穷尽所有交错与崩溃点。</p>
+<p><strong>方法：</strong> vCheck 首个经形式化验证的 LLM 训练检查点器：通过窄字节级接口隔离训练栈，Lean 机器可证证明覆盖实际运行的 Go 代码，保证崩溃恢复后的输出与无崩溃运行一致；证明还发现了测试漏掉的 bug。</p>
+<p><strong>关键数字：</strong> 4 个模型（最高 13B 参数）每迭代检查点，稠密模型吞吐损失控制在 2% 内，匹配或超越 3 个未验证的 SOTA 检查点器。</p>
+<p><strong>为什么值得看：</strong> 用机器可证明的保证替代"测试碰运气"，提升大模型训练可靠性。</p>
+<p><a href="https://arxiv.org/abs/2612.15803">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15803">阅读原文 ↗</a></p>
+</body>
+</html>

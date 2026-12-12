@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>LoopBit: Low-Bit Looped LLMs Whose Loops Learn to Refine</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 低于 2 bit/权重时蒸馏语言模型保留知识却丢长链推理——1.30GB 三元 Qwen3.5-4B 保留 86% 的 bf16 核心分，AIME 分却只剩 29%；循环层加算力不加比特，但强循环模型此前须从零预训练。</p>
+<p><strong>方法：</strong> LoopBit 用蒸馏把稠密 checkpoint 转成低比特循环模型：每轮共享一个三元核心，每轮精化附带自己的 16 位低秩修正（由上一轮量化误差初始化），让循环学习"精化"而非重复；仅 16 位参数参与 RL 训练，核心、单轮模型与文件大小不变。</p>
+<p><strong>关键数字：</strong> 1.42GB LoopBit（比 bf16 小 5.9x）在三元模型上核心平均 +1.9、AIME +3.8；循环 RL 再提核心 +2.1、AIME +6.5，领先自身单轮从 3.4/7.1 扩到 4.8/11.5 分。</p>
+<p><strong>为什么值得看：</strong> 免循环预训练的低比特循环 LLM，量化与推理能力兼得。</p>
+<p><a href="https://arxiv.org/abs/2612.15928">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15928">阅读原文 ↗</a></p>
+</body>
+</html>

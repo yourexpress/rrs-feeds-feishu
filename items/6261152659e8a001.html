@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual-Column Tensor Parallelism for MoE Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Dual-Column Tensor Parallelism for MoE Inference</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> MoE 层占 LLM 推理延迟的相当部分并分布在多 GPU；现有 TP（小批）与 EP（大批）各在 GEMM 效率、负载均衡、通信重叠上做出取舍。</p>
+<p><strong>方法：</strong> DualCol TP 张量并行布局：沿输出（列）维同时切分 up 与 down 投影，保留两投影全收缩维以维持 GEMM 效率，把通信放在可重叠处，天然负载均衡。</p>
+<p><strong>关键数字：</strong> HY4 配置（FP4 权重与激活）下 MoE 层比参考 EP 快最高 1.4x、比经典 TP 快 2.0x，端到端解码吞吐比 EP 基线高最高 1.11x。</p>
+<p><strong>为什么值得看：</strong> 一种免策略切换、跨批大小稳定强的 MoE 推理并行新选项。</p>
+<p><a href="https://arxiv.org/abs/2612.16928">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.16928">阅读原文 ↗</a></p>
+</body>
+</html>

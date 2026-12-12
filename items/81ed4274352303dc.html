@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>SparseHBF: Efficient KV Management for Native Sparse Attention on High-Bandwidth Flash</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-09 · 论文PDF</p>
+
+<p>Native sparse attention has emerged as a mainstream approach to reduce computation and memory traffic in long-context la</p>
+<blockquote><p>Native sparse attention has emerged as a mainstream approach to reduce computation and memory traffic in long-context large language model (LLM) inference, yet it creates substantial key-value (KV) cache capacity demands under high concurrency. High-bandwidth flash (HBF) offers terabyte-scale near-GPU storage, but deploying sparse attention models on HBF faces three critical challenges: slow HBF writes block concurrent reads and cannot be amortized by sparse accesses; fine-grained indexer key pages create severe load imbalance across flash planes; and dynamic sparse selection produces skewed read patterns that leave most planes idle. We present SparseHBF, a KV management system for native sparse attention models on HBF-backed decode nodes. SparseHBF introduces three techniques. First, Prefill-Guided Selective KV Write uses selection statistics from prefill to write only frequently selected KV entries to HBF, reducing write-induced blocking. Second, Request-Aware Indexer Striping allocates dedicated stripes to each request so that its indexer keys spread evenly across planes and are read in parallel. Third, Opportunistic Layer-Lookahead KV Prefetching exploits the locality of KV sel…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15728">阅读原文 ↗</a></p>
+</body>
+</html>

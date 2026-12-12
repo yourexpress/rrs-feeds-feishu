@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVCC: Compiling KV Cache Optimizations into Production Inference Engines</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>KVCC: Compiling KV Cache Optimizations into Production Inference Engines</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> KV 缓存优化在研究原型中吞吐/延迟增益显著，却很少进入生产引擎（vLLM/SGLang）：研究者需重写引擎内部、每项优化注入的额外逻辑带来维护负担与减速。</p>
+<p><strong>方法：</strong> 关键洞察——多样 KV 优化可由一小撮基本操作组合而成，每个引擎实现一次插件即可；KVCC 是首个完整系统（DSL+编译器+运行时），把 PyTorch 风格 KV 优化代码编译进不改源码的生产引擎。</p>
+<p><strong>关键数字：</strong> 在 vLLM 与 SGLang 上评估 14 种方法，吞吐匹配或超越手写集成、代码量少 22~631x；无手写先例的优化最高获得 3.3x 输出吞吐。</p>
+<p><strong>为什么值得看：</strong> 为 KV 缓存优化论文到生产落地架桥，分离算法探索与引擎工程。</p>
+<p><a href="https://arxiv.org/abs/2612.16243">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.16243">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APRO-MoE: Adaptive Precision Offloading for Efficient SSD-backed MoE Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>APRO-MoE: Adaptive Precision Offloading for Efficient SSD-backed MoE Serving</h1>
+<p class="meta-line">arXiv cs.LG · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> MoE 专家权重超出 CPU+GPU 内存总和时，统一降精度损伤模型质量，按需从 SSD 整专家加载又会卡顿——prefill 与并发解码单次前向激活的专家数可能超过内存容量。</p>
+<p><strong>方法：</strong> APRO-MoE 自适应精度卸载：嵌套权重表示让每个专家在内存中保留可执行的低精度基座，只有精度升级数据需从 SSD 读取；策略按累积门控权重选择高精度专家。</p>
+<p><strong>关键数字：</strong> Qwen3.5-122B-A10B 与 397B-A17B 上，prefill 吞吐为最快 SSD 卸载基线的 10.0~20.9x、单请求解码 2.1~2.6x；16 并发时聚合输出吞吐达 19.75x/9.86x；MMLU/HellaSwag 与高精度基线差距在 0.3 个百分点内。</p>
+<p><strong>为什么值得看：</strong> 在精度与延迟间找到新平衡点，SSD 支撑大 MoE 本地推理。</p>
+<p><a href="https://arxiv.org/abs/2612.16084">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.16084">阅读原文 ↗</a></p>
+</body>
+</html>

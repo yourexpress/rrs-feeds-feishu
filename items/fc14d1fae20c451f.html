@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GC-ECO: Breaking the Latency Wall in Large-Scale MoE Decoding</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>GC-ECO: Breaking the Latency Wall in Large-Scale MoE Decoding</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 专家并行 MoE 解码受 HBM 权重读取与最慢 GPU 流水线停顿双重限制；共享 SM（MegaMoE）压低 HBM 带宽，均匀拆分热点专家（EPLB）又引发额外权重读取与固定 tile 填充。</p>
+<p><strong>方法：</strong> GC-ECO 基于空间 SM 划分的 MoE 解码执行方案：专用通信 SM 消除分发停顿与 tile 失衡；两段式 push-then-pull 协议先广播紧凑路由再按需拉激活；计算 SM 跑本地共享/单副本专家，通信 SM 在线把多副本专家打包成整 tile。</p>
+<p><strong>关键数字：</strong> 8~32 GB200 上 MoE 层延迟最高降 29.1%（对比 MegaMoE+EPLB）；32-GPU 实机 SGLang 中 TPOT 降 10.8~11.7%（32K 上下文，516.7k tok/s）。</p>
+<p><strong>为什么值得看：</strong> 同时解决 HBM 读取与流水线停顿两大 MoE 解码瓶颈。</p>
+<p><a href="https://arxiv.org/abs/2612.16465">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.16465">阅读原文 ↗</a></p>
+</body>
+</html>

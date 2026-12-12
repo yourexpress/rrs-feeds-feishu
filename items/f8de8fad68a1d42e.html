@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAM: Accelerating Out-of-Core GNN Training by Co-Optimizing Feature Access Shaping and NVMe Command Formation</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>DAM: Accelerating Out-of-Core GNN Training by Co-Optimizing Feature Access Shaping and NVMe Command Formation</h1>
+<p class="meta-line">arXiv cs.DC · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> 把节点特征表卸载到 SSD 可实现单服务器亿级 OOC GNN 训练，但稀疏的逐行 SSD 读取是首要瓶颈。</p>
+<p><strong>方法：</strong> DAM 基于实测 SSD 带宽画像协同优化 NVMe 命令形成与特征访问整形：设备感知读策略把连续 SSD 读划分为高吞吐 NVMe 命令；应用于离线特征放置与在线窗口式采样；流水线执行引擎重叠 GPU-SSD 与 CPU-GPU 传输。</p>
+<p><strong>关键数字：</strong> SSD 读带宽提升 22.4~152.7%，epoch 时间降 26.5~73.8%，模型精度保持。</p>
+<p><strong>为什么值得看：</strong> 不加 SSD 只改读路径编排就能大幅提速，单机亿级 GNN 训练的实用方案。</p>
+<p><a href="https://arxiv.org/abs/2612.16987">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.16987">阅读原文 ↗</a></p>
+</body>
+</html>

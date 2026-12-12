@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Latency Tolerant Integration of High-Bandwidth Flash for Capacity-Intensive LLM Inference on a Single GPU</h1>
+<p class="meta-line">arXiv cs.AR · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题：</strong> MoE 模型容量达最新 GPU 内存的 5.8x；高带宽闪存（HBF）密度为 HBM 16x 但读延迟高 100~1000x，预取后 GPU 核仍受 HBF 低带宽限制。</p>
+<p><strong>方法：</strong> HBFetch 异构内存架构：MoE 专家存 HBF、写密集的 KV 缓存留 HBM，按层在使用前把专家迁入 HBM；copy lists 让 GPU 自主触发数据依赖迁移（不经过主机）并维持 HBF 满带宽，干扰感知内存调度最小化迁移写与核请求的冲突。</p>
+<p><strong>关键数字：</strong> 单 GPU 可服务大 5.8x 的模型，达 15~52 tok/s；解码吞吐比后端预取高 1.21x、比朴素 copy engine 高 1.17x、比 PCIe 专家卸载高 7.96x。</p>
+<p><strong>为什么值得看：</strong> 让 GPU 核只读 HBM、把 HBF 当容量层的务实落地方案。</p>
+<p><a href="https://arxiv.org/abs/2612.17137">原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17137">阅读原文 ↗</a></p>
+</body>
+</html>

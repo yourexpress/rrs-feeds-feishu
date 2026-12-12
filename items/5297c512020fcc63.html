@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ServiceDebt:Request-Shape-Aware Routing for Prefix-Cached Distributed LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>ServiceDebt:Request-Shape-Aware Routing for Prefix-Cached Distributed LLM Serving</h1>
+<p class="meta-line">arXiv cs.DC · 2026-08-25 · 论文PDF</p>
+
+<p>Prefix caching reduces the prefill cost of large language model (LLM) serving, but distributed routers must still balanc</p>
+<blockquote><p>Prefix caching reduces the prefill cost of large language model (LLM) serving, but distributed routers must still balance cache locality against interference from in-flight requests. Existing policies commonly summarize worker load using scalar quantities such as queue length or aggregate remaining-token pressure. We show that such summaries can cause load-state aliasing: under nearly identical remaining-token pressure, changing the background workload from one to four active requests increases probe time-to-first-token (TTFT) from 176.3 to 295.8 ms. We introduce ServiceDebt, a request-shape-aware routing framework that separates the cache-dependent base cost of an incoming request from the service debt induced by a worker's current in-flight workload. ServiceDebt summarizes this workload using aggregate pressure, active-set cardinality, unfinished-work shape, and request age. On a controlled Qwen3-8B dataset, ServiceDebt reduces held-out scenario MAE from 175.0 to 27.3 ms and increases Spearman correlation from 0.562 to 0.981 relative to scalar pressure. In closed-loop serving at 6 requests/s, it reduces p95/p99 TTFT by 8.7/8.6% and p95 end-to-end latency by 14.0% while maintainin…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15521">阅读原文 ↗</a></p>
+</body>
+</html>

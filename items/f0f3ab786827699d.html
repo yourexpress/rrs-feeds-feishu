@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdicts, Not Traces: Cross-Layer Profiling of Language-Model Training with an In-Process Rules Engine</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Verdicts, Not Traces: Cross-Layer Profiling of Language-Model Training with an In-Process Rules Engine</h1>
+<p class="meta-line">arXiv cs.DC · 2026-09-01 · 论文PDF</p>
+
+<p>Profiling large-model training forces a choice between heavyweight trace capture, impractical to leave enabled, and node</p>
+<blockquote><p>Profiling large-model training forces a choice between heavyweight trace capture, impractical to leave enabled, and node-level telemetry that cannot see inside the training loop. We present torchguard, an in-process PyTorch profiler that evaluates operator-authored YAML rules against always-on per-step signals and emits verdicts, diagnoses with evidence, rather than traces, integrated into a cross-layer stack with stallscope, a node-level GPU/RDMA telemetry agent, and nccl-doctor, a post-hoc NCCL log analyzer. Training three structurally different 125M-parameter language-model architectures (autoregressive transformer, masked diffusion LM, and Mamba) under one shared rule file on an 8-GPU node, the verdict stream alone cleanly separates all three with no per-model tuning, at a wall-clock cost indistinguishable from an unprofiled run in a 125M A/B comparison; a 1.3B run checks the stack holds at realistic step times. Controlled fault injection validates the detectors on injected faults, including rank-level localization of a throttled GPU. Moving the same model to commodity 2-node fabrics, over both RoCE and TCP against a single-GPU control on identical hardware, then yields the sha…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15542">阅读原文 ↗</a></p>
+</body>
+</html>
