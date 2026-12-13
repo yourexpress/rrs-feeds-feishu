@@ -22,9 +22,11 @@
 <h1>Refit: Model- and Workload-Driven Reconfiguration of Cross-Vendor Clusters for Cost-Efficient LLM Serving</h1>
 <p class="meta-line">arXiv cs.DC · 2026-12-10 · 论文PDF / 每日精选</p>
 
-<p>跨厂商集群的模型与负载驱动重构（增减加速芯片/升降级互联）以提升 LLM serving 成本效率</p>
-<blockquote><p>Large language model (LLM) serving increasingly runs on cross-vendor clusters. Existing work focuses on optimizing the model deployment on these clusters to maximize LLM serving performance. However, existing clusters are rarely configured for the model and workload they serve, which makes it hard to maximize serving cost-efficiency even with an optimized model deployment. There are two investment paths to reconfigure an existing cross-vendor cluster: (i) adding or removing accelerator chips and (ii) upgrading or downgrading the interconnect links connecting existing accelerator chips. We characterize both paths on cross-vendor clusters, demonstrating how the benefit of each path varies across models and workloads and how the two paths interact. This motivates model- and workload-driven reconfiguration of existing cross-vendor clusters, jointly adjusting accelerator chips and interconnect links to maximize serving cost-efficiency, and informs the configuration of future cross-vendor clusters. We therefore introduce Refit, a cluster reconfiguration framework that takes a target model, its workload, an existing cross-vendor cluster, and an investment budget, and returns the reconfigu…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM serving 越来越多跑在跨厂商（NVIDIA/AMD 等）集群上，但现有集群很少按所服务的模型与负载配置，即使模型部署已优化，也难以最大化 serving 成本效率。</p>
+<p><strong>方法</strong> Refit 刻画两条重构投资路径——增删加速芯片、升级/降级互联——并用统一成本模型给两条路径定价；对每个候选重构做模拟，用两层调度算法联合选出重构方案与其上的模型部署。</p>
+<p><strong>关键数字</strong> 在两个跨厂商集群、两模型、三负载上，相对现有集群上的优化部署，serving 成本效率平均提升 45%（最高 70%）；比只调芯片 +12%（最高 38%），比只调互联 +34%（最高 64%）。</p>
+<p><strong>为什么值得看</strong> 对"加卡还是升级互联"给出可量化的答案，直接指导跨厂商集群的采购与改造预算分配。</p>
+<p><a href="https://arxiv.org/abs/2612.15982">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.15982">阅读原文 ↗</a></p>
 </body>
 </html>

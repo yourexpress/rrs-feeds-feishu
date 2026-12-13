@@ -22,9 +22,11 @@
 <h1>Tree-MSA: Eliminating Prefix Recomputation in Production-Scale Agent RL with MiniMax Sparse Attention</h1>
 <p class="meta-line">arXiv cs.LG · 2026-12-10 · 论文PDF / 每日精选</p>
 
-<p>生产级 agent RL 的共享前缀树训练系统（Tree-MSA），与 MiniMax 稀疏注意力/上下文并行兼容，消除前缀重算</p>
-<blockquote><p>In agentic reinforcement learning (agent RL), multi-turn trajectories frequently branch from shared interaction histories rather than strictly extending prior turns, forcing training updates to recompute common prefixes. Organizing shared prefixes into a tree avoids this redundancy, but flattening trees into training batches breaks the contiguous causal structure assumed by context parallelism (CP) and block-sparse attention kernels. We introduce Tree-MSA, a prefix-sharing training system for long-context models with MiniMax Sparse Attention (MSA), where an indexer scans each query's visible history to select TopK KV blocks for main attention. Tree-MSA packs block-aligned prefix trees into self-contained, fixed-capacity inputs with low prefix replication, recovering per-call losses and mathematically equivalent gradients from a single forward and backward pass. Because branch-visibility masks are derived ahead of execution, Tree-MSA balances the indexer scan across GPUs, exchanges shared history hierarchically across nodes, and overlaps communication with sparse block selection. It also precompiles reusable tile masks for the indexer kernel and passes the selected blocks directly t…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> agent RL 中多轮轨迹常从共享历史分支，训练被迫重算公共前缀；把前缀树摊平进 batch 会破坏上下文并行与块稀疏注意力的因果结构假设。</p>
+<p><strong>方法</strong> Tree-MSA 把块对齐前缀树打包成自包含固定容量输入，单次前向反向恢复逐调用损失与等价梯度；执行前导出分支可见性掩码，平衡 indexer 扫描、分层交换共享历史、重叠通信与稀疏块选择；预编译 tile 掩码复用现有稀疏注意力 kernel。</p>
+<p><strong>关键数字</strong> 前缀共享减少训练 token 25%-83%；192K 上下文 agent RL 训练加速 1.31x（单步最高 1.77x）且奖励持平；MiniMax-M4 百万上下文后训练单步提速 1.4x-2.5x。</p>
+<p><strong>为什么值得看</strong> 生产级 agent RL"前缀重算"痛点的系统级解法，数字显著。</p>
+<p><a href="https://arxiv.org/abs/2612.16864">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.16864">阅读原文 ↗</a></p>
 </body>
 </html>

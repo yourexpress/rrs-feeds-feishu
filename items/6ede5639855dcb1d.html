@@ -22,9 +22,11 @@
 <h1>Stand Alone, Improve Together: Distributed Error-Aware Collaborative Inference for Edge Large Language Models</h1>
 <p class="meta-line">arXiv cs.LG · 2026-12-10 · 论文PDF / 每日精选</p>
 
-<p>边缘 LLM 的分布式误差感知协同推理（DEAC），把低比特量化的误差恢复计算分担到外部设备</p>
-<blockquote><p>Large language models are increasingly expected to run on edge and personal devices, where low-bit quantization enables local inference under constrained resource budgets. However, aggressive quantization degrades accuracy, and recovering this loss often places extra compensation computation back on the same constrained device. Collaborative inference with external devices offers a promising auxiliary path, but existing methods typically split the critical forward path or keep quantization-error recovery on the constrained device. To address such blocking and overhead limitations, we propose Distributed Error-Aware Collaborative Inference (DEAC), a collaborative inference framework that derives asynchronous auxiliary compensation from quantization errors to recover accuracy. The main device runs the quantized model without waiting, while auxiliary devices compute correction signals for later-layer injection. Concretely, DEAC builds first-order MLP corrections from quantization errors, selects layers with large error impact under auxiliary resource budgets, and learns cross-layer mappings that adapt asynchronous corrections to later injection points. Experiments on low-bit quantized…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 边缘与个人设备上低比特量化推理精度下降，而恢复精度的补偿计算往往又压回同一台受限设备，负担很重。</p>
+<p><strong>方法</strong> 分布式误差感知协同推理（DEAC）：主设备无等待地运行量化模型，外部辅助设备根据量化误差异步计算修正信号并注入到后层；用一阶 MLP 从量化误差构造修正，按辅助资源预算挑选误差影响大的层，并学习跨层映射把异步修正适配到更靠后的注入点。</p>
+<p><strong>关键数字</strong> 低比特量化语言模型上，WikiText-2 困惑度降 33.9%、C4 降 34.6%；零样本平均准确率较原始量化模型提升 6.49%。</p>
+<p><strong>为什么值得看</strong> 把量化误差恢复卸载到外部设备的协同推理思路，兼顾本地部署的隐私与精度。</p>
+<p><a href="https://arxiv.org/abs/2612.16026">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.16026">阅读原文 ↗</a></p>
 </body>
 </html>

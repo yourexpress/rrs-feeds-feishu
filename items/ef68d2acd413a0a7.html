@@ -22,9 +22,11 @@
 <h1>Trans-KV: Geometry-Decoupled Dual-Regime Streaming Quantization for Heterogeneous Long-Context KV Caches</h1>
 <p class="meta-line">arXiv cs.LG · 2026-12-10 · 论文PDF / 每日精选</p>
 
-<p>几何解耦双机制流式量化（Trans-KV），面向异构长上下文 KV 缓存，保留全局缓存位置且无需外部校准</p>
-<blockquote><p>A model that compresses a document's key-value (KV) cache before users ask questions must preserve passages whose relevance is still unknown. In a fixed-width comparison on Gemma-4, rotating keys and values raises attention error on a dense model with separate projections and lowers it on a sparse mixture-of-experts (MoE) model with shared projections. We introduce Trans-KV, a streaming quantizer that retains every global cache position. Blockwise key-value alignment selects the candidate representations, and observed prefix queries guide bit allocation across key channels and value positions without external calibration. At a nominal 384 bytes per token per KV head, Trans-KV reduces geometric-mean full-context attention-output normalized mean-squared error (NMSE) by 64.8% on the dense model and 81.2% on the sparse model relative to a two-bit KIVI-style baseline. For inputs up to 16,384 tokens, the 448-byte configuration meets a prespecified 0.02 non-inferiority margin against bfloat16 (BF16) on scores pooled across six task groups, using the mean paired difference on the dense model and the 10% trimmed mean on the sparse model. At 128K tokens, the two configurations use 19.6%-27.6…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 在用户提问前压缩文档 KV 缓存，必须保留相关性尚不可知的片段；固定宽度对比显示，旋转键值对稠密模型（分离投影）与稀疏 MoE 模型（共享投影）的注意误差影响方向相反。</p>
+<p><strong>方法</strong> Trans-KV 流式量化器保留每一个全局缓存位置：块级键值对齐选出候选表征，用观察到的前缀查询引导键通道与值位置上的比特分配，无需外部校准。</p>
+<p><strong>关键数字</strong> 384 字节/token/KV 头下，全上下文注意输出 NMSE 相对两比特 KIVI 风格基线降 64.8%（稠密）/ 81.2%（稀疏）；448 字节配置在 16K token 内对 BF16 满足 0.02 非劣性边界；128K token 时仅用 BF16 逻辑 KV 存储的 19.6%-27.6%。</p>
+<p><strong>为什么值得看</strong> 几何解耦的双机制流式量化，为异构长上下文 KV 缓存提供免校准、保留全局位置的压缩方案。</p>
+<p><a href="https://arxiv.org/abs/2612.16389">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.16389">阅读原文 ↗</a></p>
 </body>
 </html>

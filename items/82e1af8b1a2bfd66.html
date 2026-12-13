@@ -22,9 +22,11 @@
 <h1>Marc: Compressing Residuals While Preserving Weighted Residual Energy</h1>
 <p class="meta-line">arXiv cs.LG · 2026-12-10 · 论文PDF / 每日精选</p>
 
-<p>压缩 AdamW 二阶矩残差（仅保留行列均值）以保持加权残差能量，大幅削减优化器状态内存</p>
-<blockquote><p>AdamW stores full-resolution first and second moments for every parameter, creating a major memory bottleneck at scale. Factorized optimizers shrink this footprint by compressing the entire second moment, but discard fine-grained coordinatewise scale information. Building on the common-decay decomposition of the second moment into squared momentum and accumulated prediction-error variance, retaining dense momentum and factoring only this residual error requires just $mn+m+n$ state entries for an $m\times n$ matrix. We further prove that a weighted residual energy is uniquely determined by row and column means if and only if its weights are additive across axes. This yields Marc (Marginally additive residual correction), which pairs a dense historical direction with a clipped innovation scaled by an additive squared gain whose historical energy budget is provably bounded. Across Pythia-1B continued pretraining, 550M and 225M WSD language pretraining, 8-task downstream benchmarks, and Vision Transformers (ViT-S/16 and ViT-S/4), Marc matches or outperforms AdamW at half the optimizer state while running $2.18\times$--$2.49\times$ faster per optimizer step in single-pass Triton executi…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> AdamW 为每个参数存全分辨率一阶、二阶矩，是大规模训练的内存瓶颈；已有因子化优化器压缩整个二阶矩，却丢失逐坐标尺度信息。</p>
+<p><strong>方法</strong> 基于二阶矩分解（动量平方 + 预测误差方差），只对残差误差做因子化，m×n 矩阵仅需 mn+m+n 个状态；证明加权残差能量由行列均值唯一确定当且仅当权重可加，得到 Marc：稠密历史方向 + 加性平方增益裁剪。</p>
+<p><strong>关键数字</strong> 优化器状态减半；Pythia-1B 续训、WSD 预训练、8 任务下游与 ViT 上匹配或超越 AdamW；单步快 2.18x-2.49x；机制可迁移到 Adam-mini、Adafactor、Muon。</p>
+<p><strong>为什么值得看</strong> 用行列均值保住残差能量有理论保证，半内存加两倍以上单步加速是明确落地价值。</p>
+<p><a href="https://arxiv.org/abs/2612.16710">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.16710">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers</h1>
 <p class="meta-line">arXiv cs.LG · 2026-12-10 · 论文PDF / 每日精选</p>
 
-<p>循环 Transformer 的 prefill 提前退出+缓存共享（LoopExit），prefill 中途退出而解码保留全部 R 轮</p>
-<blockquote><p>Looped Transformers deepen computation without adding parameters by iterating a shared block of layers across $R$ rounds, yet running every prompt token through all $R$ rounds inflates time to first token while per-round KV caches limit multi-turn concurrency. Existing remedies either share KV without accelerating prefill or rely on two-stage causal encoder-decoder rewrites rather than the standard Prelude-Core-Coda structure of looped models. We introduce LoopExit, which cuts prefill compute and persistent KV nearly in half without rewriting the three-stage backbone or adding parameters, exiting prefill midway while keeping all $R$ rounds during decoding. During prefill, only the final $w$ prompt tokens enter the remaining Core rounds, attending jointly to each layer's shared midpoint KV and a local window of width $w$, while Coda pairs with Prelude layers in reverse order and processes only the final prompt position without storing a KV cache. Across 144M-770M eight-round dense models, LoopExit lowers decode perplexity by 1.1%-1.4% over standard loops and retrofits pretrained checkpoints within 2%-10% extra tokens. Under matched budgets, it occupies a balanced, lossless operating…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 循环 Transformer（Looped Transformer）通过迭代共享层 R 轮来加深计算而不增加参数，但让每个 prompt token 跑满全部 R 轮会拉高首 token 延迟，逐轮 KV 缓存也限制多轮并发。</p>
+<p><strong>方法</strong> LoopExit 在 prefill 中途提前退出：仅最后 w 个 prompt token 进入剩余 Core 轮，与每层共享中点 KV 及宽度 w 的局部窗口联合注意力；Coda 与 Prelude 层逆序配对，只处理末位置且不存 KV，不改三阶段骨干、不加参数。</p>
+<p><strong>关键数字</strong> prefill 计算与持久 KV 近乎减半；144M-770M 八轮稠密模型困惑度较标准循环降 1.1%-1.4%；128K 上下文 TTFT 提速 1.92x-1.98x；51B KDA / 69B MLA 循环 MoE 上四基准平均 +2.78 / +1.33 分。</p>
+<p><strong>为什么值得看</strong> 不改架构即可把 prefill 开销砍半，且能直接改造已训练 checkpoint（仅需 2%-10% 额外 token），对长上下文循环模型部署实用性强。</p>
+<p><a href="https://arxiv.org/abs/2612.17080">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.17080">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>MoEWeaver: Efficient and Accurate MoE Inference on Resource-Constrained Devices</h1>
 <p class="meta-line">arXiv cs.DC · 2026-08-06 · 论文PDF</p>
 
-<p>Deploying Mixture-of-Experts (MoE) models on resource-constrained devices is challenging due to their massive expert par</p>
-<blockquote><p>Deploying Mixture-of-Experts (MoE) models on resource-constrained devices is challenging due to their massive expert parameter footprint. Existing systems either offload experts to CPU memory, significantly reducing throughput due to slow I/O, or compress the model to fit GPU memory, causing substantial accuracy loss. We find that compressing experts into shared Bases and expert-specific Deltas offers an opportunity to overcome this trade-off: dense shared Bases favor GPU execution, while compact and sparsely activated Deltas are better suited to the CPU. This retains larger Deltas for accuracy without sacrificing throughput. Motivated by this, MoEWeaver jointly redesigns hardware-aware model representation, execution pipelining, and runtime scheduling to enable high-throughput, high-accuracy inference. Experiments across different models and hardware platforms show that MoEWeaver improves accuracy by 13.1%--57.1% over compression baselines, and achieves up to 2.1x speedup over offloading baselines.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 在资源受限设备上部署 MoE 模型很困难：专家参数足迹巨大，卸载到 CPU 内存会因慢 I/O 大幅降吞吐，压缩进 GPU 内存则精度损失严重。</p>
+<p><strong>方法</strong> MoEWeaver 发现"共享 Base + 专家专属 Delta"的压缩结构可打破这一权衡：稠密共享 Base 适合 GPU 执行，紧凑且稀疏激活的 Delta 更适合 CPU，从而保留更大 Delta 保精度、同时不牺牲吞吐；据此联合重设计硬件感知的模型表征、执行流水化与运行时调度。</p>
+<p><strong>关键数字</strong> 在多个模型与硬件平台上，相比压缩基线准确率提升 13.1%-57.1%，相比卸载基线最高 2.1x 加速。</p>
+<p><strong>为什么值得看</strong> 用 Base+Delta 结构同时吃 GPU/CPU 两种存储特性，为端侧 MoE 推理提供了新的设计权衡点。</p>
+<p><a href="https://arxiv.org/abs/2612.13719">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.13719">阅读原文 ↗</a></p>
 </body>
 </html>

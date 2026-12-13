@@ -22,9 +22,11 @@
 <h1>SwiftReboot: Fast LLM Inference Engine Restart through Fine-Grained Resource Reuse</h1>
 <p class="meta-line">arXiv cs.DC · 2026-12-10 · 论文PDF / 每日精选</p>
 
-<p>通过资源接口虚拟化外部化资源所有权，实现细粒度资源复用的 LLM 推理引擎快速重启</p>
-<blockquote><p>Emerging workflows such as recursive self-improvement are driving increasingly frequent restarts of large language model (LLM) serving engines, making initialization a recurring performance bottleneck. Existing techniques accelerate initialization or offer reuse confined to specific configurations or resources. At the root of these limitations is an architectural mismatch: resources are tied to the lifetime of the engine, even though reconfiguration affect only a subset of them. We present SwiftReboot, a system for fast and flexible LLM serving engine restarts through fine-grained resource reuse. By virtualizing resource interfaces, SwiftReboot externalizes resource ownership, allowing resources to outlive individual engine processes. SwiftReboot manages resources independently according to their attribute-level dependencies, selectively reusing, repairing, and rebuilding them under reconfiguration. Through layered residency, SwiftReboot preserves data and live execution resources and reuses compilation and tuning results. A pre-initialized standby process further reduces host-side overhead during restart. Integrated with SGLang, SwiftReboot achieves up to 7.1-8.3$\times$ restart s…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 递归自改进等工作流让 LLM serving 引擎重启频繁，初始化成重复出现的性能瓶颈；根源是资源与引擎生命周期绑定，复用受限。</p>
+<p><strong>方法</strong> SwiftReboot 虚拟化资源接口、外部化资源所有权，让资源存活超过单个引擎进程；按属性级依赖独立管理资源，重构时选择性复用、修复、重建；分层驻留保留数据与实时执行资源，复用编译与调优结果，预初始化备用进程降低重启开销；集成于 SGLang。</p>
+<p><strong>关键数字</strong> 最高 7.1-8.3x 重启加速；重构下首 token 响应提前 6.8-8.3x；不损害 serving 性能与正确性。</p>
+<p><strong>为什么值得看</strong> 面向"频繁重启"新工作负载的系统设计，把初始化从瓶颈变成可复用资源。</p>
+<p><a href="https://arxiv.org/abs/2612.16000">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.16000">阅读原文 ↗</a></p>
 </body>
 </html>

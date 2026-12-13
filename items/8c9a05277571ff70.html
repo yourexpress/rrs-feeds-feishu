@@ -22,9 +22,11 @@
 <h1>LigerMoE: Efficient Expert Parallelism via Warp-Specialized Communication-Compute Fusion</h1>
 <p class="meta-line">arXiv cs.DC · 2026-08-06 · 论文PDF</p>
 
-<p>State-of-the-art large language models rely on Mixture-of-Experts (MoE) layers to scale model capacity while maintaining</p>
-<blockquote><p>State-of-the-art large language models rely on Mixture-of-Experts (MoE) layers to scale model capacity while maintaining computational efficiency. At scale, MoE models rely on expert parallelism, whose efficiency is limited by many small expert matrix multiplications and expensive all-to-all communication. To address these bottlenecks, we present persistent, fused MoE kernels for both the forward and backward passes that leverage warp specialization to overlap communication with computation. The kernels use remote direct memory access (RDMA) to access data on remote GPUs without bidirectional sender-receiver coordination, while preallocated symmetric buffers support CUDA Graph execution without requiring a predefined per-expert token capacity. On the Qwen3-30B-A3B MoE model, our forward kernel achieves 35% and 129% higher throughput than the strongest available baselines on 8xH200 and 8xB200 GPUs, respectively. For the backward pass, our method improves throughput by 4% and 58% on the same systems. In end-to-end BF16 training on 8xH100 GPUs, our implementation reduces training step time by 57% while retaining higher-precision intermediate computations than Megatron's default MoE im…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 前沿 LLM 靠 MoE 层扩展容量并维持算力效率，但专家并行受大量小矩阵乘与昂贵的 all-to-all 通信拖累。</p>
+<p><strong>方法</strong> 前向与反向都用持久化、融合的 MoE kernel，靠 warp 专用化把通信与计算重叠；用 RDMA 免双向收发协调直接访问远端 GPU 数据；预分配对称缓冲区支持 CUDA Graph 执行，且无需预定义每专家 token 容量。</p>
+<p><strong>关键数字</strong> Qwen3-30B-A3B 上，前向吞吐比最强基线高 35%（8xH200）/ 129%（8xB200），反向高 4% / 58%；8xH100 端到端 BF16 训练步骤时间减少 57%，且中间计算保持比 Megatron 默认 MoE 实现更高精度。</p>
+<p><strong>为什么值得看</strong> 专家并行通信-计算融合的 kernel 级方案，数字提升显著且向后兼容现有 MoE 训练栈。</p>
+<p><a href="https://arxiv.org/abs/2612.13720">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.13720">阅读原文 ↗</a></p>
 </body>
 </html>
