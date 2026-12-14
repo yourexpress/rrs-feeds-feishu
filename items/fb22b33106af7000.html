@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MGraph: A Multi-Level Graph-Based System for Observing, Diagnosing, and Simulating Large-Scale LLM Training</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>MGraph: A Multi-Level Graph-Based System for Observing, Diagnosing, and Simulating Large-Scale LLM Training</h1>
+<p class="meta-line">arXiv · 2026-12-07 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 大规模 LLM 训练中，分布式同步与并发流让端到端性能瓶颈难以定位：局部加速往往不缩短 step 时间，工作负载、框架与硬件测量彼此割裂。</p>
+<p><strong>方法</strong> MGraph 把轻量运行时观测与多层级依赖图建模统一起来：利用同步训练的静态调度，将作业配置与框架语义编译为全 rank 依赖图（PipelineIR/OperationIR），运行时采集工作负载、操作轨迹、内核/调用栈（KernelIR）与硬件遥测并对齐到图上，用单一关键路径时序模型区分执行时间、主机启动延迟与等待延迟。</p>
+<p><strong>关键数字</strong> 生产部署中指导优化使单 GPU 有效 TFLOPs 累计提升超 15%；预部署仿真的 5 次评估全部正确预测改动是否有帮助；两次线上慢速故障均定位到单台机器。</p>
+<p><strong>为什么值得看</strong> 提供从观测到诊断再到 what-if 仿真的一体化方案，是训练系统可观测性方向的扎实工程实践。</p>
+<p><a href="https://arxiv.org/abs/2612.11421">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.11421">阅读原文 ↗</a></p>
+</body>
+</html>

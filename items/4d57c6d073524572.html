@@ -22,9 +22,11 @@
 <h1>A Consolidated Cost-Latency Decision Framework for LLM Deployments</h1>
 <p class="meta-line">arXiv cs.PF · 2026-08-11 · 论文PDF</p>
 
-<p>Organizations deploying large language models face a recurring decision: whether to acquire inference capacity on demand</p>
-<blockquote><p>Organizations deploying large language models face a recurring decision: whether to acquire inference capacity on demand or as reserved throughput. In practice, teams argue this decision through a scattered vocabulary of cost-per-token, utilization, throughput guarantees, throttling, and break-even analysis; they evaluate most of it in isolation and mostly default to cost. Two things stand out. Most of the properties people use to justify a deployment choice aren't separate objectives at all: their real effect always comes down to cost or latency. And because the cost savings reserved capacity promises are often smaller than assumed, sometimes disappearing even at full utilization, latency, not savings, is usually what justifies reserving capacity. Building on these two observations, we propose a consolidated decision framework that combines a normalized cost term and a normalized latency term into a single deterministic score, where the latency term is itself a weighted blend across latency percentiles and, when more than one is in play, across latency metrics. One weight decides how much latency matters relative to cost. A second, nested pair of weights decides which latency matt…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 组织部署 LLM 时反复面对按需推理容量与预留吞吐的选择，但论证语言零散（每 token 成本、利用率、节流、盈亏平衡），多数被孤立评估且默认选成本。</p>
+<p><strong>方法</strong> 提出统一决策框架：归一化成本项与归一化延迟项合成单一确定性分数；延迟项本身是按延迟百分位（典型/忙时/尾部）与多延迟指标的加权混合。一个权重决定延迟相对成本的重要度，一组嵌套权重决定关注哪种延迟；延迟权重设零即退化为纯成本盈亏平衡。</p>
+<p><strong>关键数字</strong> 关键观察：预留容量承诺的成本节省常小于假设、满利用率下也可能消失，因此真正为预留买单的往往是延迟而非省钱。</p>
+<p><strong>为什么值得看</strong> 把散落的部署决策词汇收拢为一个可调框架，直接指导容量采购决策，工程团队可用性高。</p>
+<p><a href="https://arxiv.org/abs/2612.15495">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.15495">阅读原文 ↗</a></p>
 </body>
 </html>

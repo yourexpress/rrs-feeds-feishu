@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics</h1>
+<p class="meta-line">arXiv · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> VLA（视觉-语言-动作）策略需要在机器人旁的小型设备上实时推理，而 AMD APU 上缺少融合内核与低比特路径，VLA 推理优化远落后于 NVIDIA。</p>
+<p><strong>方法</strong> vla-hip 是单一 HIP 推理引擎，在 Ryzen AI Max+ 395 的 Radeon 8060S 集成 GPU（gfx1151）上运行 11 个开源策略；每个模型与独立 CPU 参考做数值门控（动作余弦≥0.9999），版本间逐位校验，并在模拟闭环中验证任务成功率。</p>
+<p><strong>关键数字</strong> 比 CPU 参考引擎快 7.9–22.7x、比 vla.cpp 的 ROCm 后端快 2.4–8.1x、比同 GPU 最佳 PyTorch 配置快 1.7–3.7x，单次推理能耗低 3–13x；GR00T N1.7 在模拟 Unitree G1 上观测到动作延迟约 65ms（对比 PyTorch ROCm 的 123ms）。</p>
+<p><strong>为什么值得看</strong> 首个覆盖 AMD APU 的 VLA 推理引擎，数值门控与闭环验证的做法值得嵌入式部署团队借鉴。</p>
+<p><a href="https://arxiv.org/abs/2612.13120">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.13120">阅读原文 ↗</a></p>
+</body>
+</html>

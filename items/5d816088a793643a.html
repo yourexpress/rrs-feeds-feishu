@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHARP: Sparse Hardware for Accurate Recurrent Processing</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>SHARP: Sparse Hardware for Accurate Recurrent Processing</h1>
+<p class="meta-line">arXiv · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 脉冲神经网络（SNN）靠「静默神经元不触发突触计算」承诺能效，但 GPU 上每个神经元每步都要更新；树突神经元精度更高却给每个神经元增加状态，此前无 FPGA 加速器支持循环 SNN 中的它们。</p>
+<p><strong>方法</strong> SHARP 是面向含树突神经元的循环 SNN 的事件驱动 FPGA 加速器：一次脉冲无论分支多少每神经元只耗一次乘加，形式化验证的原语保证与 FP32 参考逐位一致。</p>
+<p><strong>关键数字</strong> 在 AMD Alveo U55C 上，batch 1 时吞吐最高比编译的 GPU 高 19x、能耗低 45x，batch 64 时高 1.9x/4.3x；树突平均带来 15.1 个精度点提升，更宽的点神经元模型达不到。</p>
+<p><strong>为什么值得看</strong> 首次让循环 SNN 的树突神经元在 FPGA 上高效落地，精度与能效数据扎实。</p>
+<p><a href="https://arxiv.org/abs/2612.15178">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.15178">阅读原文 ↗</a></p>
+</body>
+</html>

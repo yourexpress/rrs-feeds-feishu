@@ -22,9 +22,11 @@
 <h1>Workload-Dependent Latency Benefits of Heterogeneous E/PD Disaggregation in Dynamo for Multimodal Inference</h1>
 <p class="meta-line">arXiv cs.DC · 2026-08-24 · 论文PDF</p>
 
-<p>We propose an encoder/prefill-decode (E/PD) disaggregation strategy for multimodal vision language model inference withi</p>
-<blockquote><p>We propose an encoder/prefill-decode (E/PD) disaggregation strategy for multimodal vision language model inference within the NVIDIA Dynamo framework. While recent research and industry deployments have explored disaggregated serving, the workload-dependent conditions under which heterogeneous multimodal disaggregation is beneficial remain insufficiently characterized. We analyze the end-to-end control and data flow of E/PD serving, quantify the overhead of visual embedding transfer across TCP and RDMA backends, and study how time-to-first-token (TTFT) behaves under light, moderate, and heavy workloads. Our results show that E/PD disaggregation does not primarily reduce TTFT under light load, but significantly improves scalability by delaying the onset of queue-driven latency growth, enabling cost-efficient heterogeneous deployments that place vision encoding on lower-cost accelerators.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 多模态推理中编码器/预填充-解码（E/PD）分离何时真正有益？此前对工作负载相关条件的刻画不足。</p>
+<p><strong>方法</strong> 在 NVIDIA Dynamo 框架内提出异构 E/PD 分离策略，分析端到端控制与数据流、量化视觉嵌入在 TCP 与 RDMA 后端上的传输开销，研究轻/中/重负载下 TTFT 的行为。</p>
+<p><strong>关键数字</strong> 轻负载下 E/PD 分离并不主要降低 TTFT，而是显著改善可扩展性——推迟队列驱动延迟增长的起点，从而允许把视觉编码放到更便宜的加速器上做低成本异构部署。</p>
+<p><strong>为什么值得看</strong> 澄清了一个被想当然的优化「何时才有效」，异构部署的成本收益判断更准确。</p>
+<p><a href="https://arxiv.org/abs/2612.15515">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.15515">阅读原文 ↗</a></p>
 </body>
 </html>

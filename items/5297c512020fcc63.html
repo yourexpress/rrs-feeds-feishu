@@ -22,9 +22,11 @@
 <h1>ServiceDebt:Request-Shape-Aware Routing for Prefix-Cached Distributed LLM Serving</h1>
 <p class="meta-line">arXiv cs.DC · 2026-08-25 · 论文PDF</p>
 
-<p>Prefix caching reduces the prefill cost of large language model (LLM) serving, but distributed routers must still balanc</p>
-<blockquote><p>Prefix caching reduces the prefill cost of large language model (LLM) serving, but distributed routers must still balance cache locality against interference from in-flight requests. Existing policies commonly summarize worker load using scalar quantities such as queue length or aggregate remaining-token pressure. We show that such summaries can cause load-state aliasing: under nearly identical remaining-token pressure, changing the background workload from one to four active requests increases probe time-to-first-token (TTFT) from 176.3 to 295.8 ms. We introduce ServiceDebt, a request-shape-aware routing framework that separates the cache-dependent base cost of an incoming request from the service debt induced by a worker's current in-flight workload. ServiceDebt summarizes this workload using aggregate pressure, active-set cardinality, unfinished-work shape, and request age. On a controlled Qwen3-8B dataset, ServiceDebt reduces held-out scenario MAE from 175.0 to 27.3 ms and increases Spearman correlation from 0.562 to 0.981 relative to scalar pressure. In closed-loop serving at 6 requests/s, it reduces p95/p99 TTFT by 8.7/8.6% and p95 end-to-end latency by 14.0% while maintainin…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 前缀缓存降低 LLM 预填充成本，但分布式路由器必须在缓存局部性与在途请求干扰间权衡；现有策略用队列长度等标量汇总负载，会引发「负载状态别名」。</p>
+<p><strong>方法</strong> ServiceDebt 把请求的缓存相关基础成本与 worker 在途负载引起的服务债务分离，用聚合压力、活跃集基数、未完成工作形状与请求年龄汇总负载状态，实现请求形状感知路由。</p>
+<p><strong>关键数字</strong> 负载别名示例：剩余 token 压力几乎相同但活跃请求从 1 变 4，probe TTFT 从 176.3ms 升到 295.8ms；Qwen3-8B 受控实验 MAE 从 175.0 降到 27.3ms、Spearman 相关从 0.562 升到 0.981；6 req/s 闭环下 p95/p99 TTFT 降 8.7%/8.6%、p95 端到端延迟降 14.0%。</p>
+<p><strong>为什么值得看</strong> 指出标量负载汇总的根本缺陷并给出结构化替代，与 Preble-E2 可组合，对分布式 LLM 服务路由设计有直接价值。</p>
+<p><a href="https://arxiv.org/abs/2612.15521">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.15521">阅读原文 ↗</a></p>
 </body>
 </html>

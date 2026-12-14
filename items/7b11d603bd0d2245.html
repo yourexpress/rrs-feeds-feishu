@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluating Vector Search at Fixed Retrieval Quality: A Cross-Architecture CPU Benchmark of ANN Libraries</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Evaluating Vector Search at Fixed Retrieval Quality: A Cross-Architecture CPU Benchmark of ANN Libraries</h1>
+<p class="meta-line">arXiv · 2026-12-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> ANN 向量检索库的常规评测只看 recall 目标，但应用真正关心的是最终排序质量——在固定检索质量下比较各库延迟才更贴近实际。</p>
+<p><strong>方法</strong> 将每个系统约束到「在开发查询上保持精确搜索 MRR@10/nDCG@10 的 99%（bootstrap 下界）」的最快配置，与 FAISS、USearch、hnswlib、ScaNN、DiskANN、Intel SVS 六库在 5 种 x86/ARM CPU 上单核逐查询对比；用两套全新 0.5M/1M 向量做预注册复现。</p>
+<p><strong>关键数字</strong> 复现中 sweet-ANN 在 6 项延迟测试全部快于开发集最快库（1.45–2.83x）；「更快且不劣」在 MS MARCO 上 3/6 成立；CQADupStack 上无系统守住 99% 阈值。</p>
+<p><strong>为什么值得看</strong> 提出「固定质量比延迟」的评测范式并预注册复现，评测设计严谨，对检索库选型方法有方法论价值。</p>
+<p><a href="https://arxiv.org/abs/2612.14076">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.14076">阅读原文 ↗</a></p>
+</body>
+</html>

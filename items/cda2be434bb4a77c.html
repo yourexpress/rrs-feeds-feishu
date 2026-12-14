@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HESTIA: Storage-Centric Algorithm-Hardware Co-Design for Efficient Query Processing on Homomorphically Encrypted Databases</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>HESTIA: Storage-Centric Algorithm-Hardware Co-Design for Efficient Query Processing on Homomorphically Encrypted Databases</h1>
+<p class="meta-line">arXiv · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 同态加密（HE）数据库查询两大瓶颈：列的操作数宽度在加密时固定，等值与范围比较不可兼得；加密使数据库膨胀 100–1000x，存储 I/O 主导执行时间。</p>
+<p><strong>方法</strong> HESTIA 采用存储中心化的软硬件协同：宽列加密前切成小固定宽度数字，用一个深层同态比较换成多个浅层比较，运行时按成本模型合并等值测试；因浅谓词让密文与求值密钥变小，加速器可塞进 NAND SSD 的功耗与热预算内，直接从闪存流式读取密文。</p>
+<p><strong>关键数字</strong> 在 9 个 TPC-H/TPC-DS 过滤-聚合查询上完成评估（软件版与硬件版均有结果）。</p>
+<p><strong>为什么值得看</strong> 把 HE 查询处理下沉到 SSD 内部，算法-硬件协同设计思路对加密数据库的落地瓶颈有针对性。</p>
+<p><a href="https://arxiv.org/abs/2612.16627">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.16627">阅读原文 ↗</a></p>
+</body>
+</html>

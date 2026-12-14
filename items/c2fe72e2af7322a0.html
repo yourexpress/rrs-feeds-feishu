@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detecting Database Migration Non-equivalence through LLM-Assisted Mutation-Score-Guided Testing</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Detecting Database Migration Non-equivalence through LLM-Assisted Mutation-Score-Guided Testing</h1>
+<p class="meta-line">arXiv · 2026-08-25 · 论文PDF</p>
+
+<p><strong>研究问题</strong> 数据库迁移中的 SQL 方言语义差异会造成静默数据损坏，而 LLM 辅助迁移的查询缺乏等价性验证；形式化验证覆盖不了全部方言特性，差分测试全过时又给不出置信度。</p>
+<p><strong>方法</strong> LAMT 以对抗循环做变异评分引导测试：LLM 表生成器生成旨在杀死查询变异体（暴露行为差异）的测试数据，LLM 查询生成器生成试图逃过当前测试套件的变异体；把变异分数标定为估计未检出不等价风险的置信阈值。</p>
+<p><strong>关键数字</strong> 在 1,035 对跨方言迁移对上评估：查询感知的表生成把平均假阴率从 58.3% 降到 20.0%（多生成 4 张表）；标定提供方向性置信估计，但与真实 FNR 仍有差距（弱模型尤甚）。</p>
+<p><strong>为什么值得看</strong> 直击 LLM 迁移 SQL 无等价性保障的痛点，变异评分引导是差分测试的可操作升级。</p>
+<p><a href="https://arxiv.org/abs/2612.13742">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.13742">阅读原文 ↗</a></p>
+</body>
+</html>

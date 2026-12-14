@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Differentiation-Fourier Duality:Frequency-Resident Training for Fourier Neural Operators</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Differentiation-Fourier Duality:Frequency-Resident Training for Fourier Neural Operators</h1>
+<p class="meta-line">arXiv · 2026-12-03 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 傅里叶神经算子（FNO）训练受限于 GPU 内存与带宽而非算力：每个谱层都要搬运多个全分辨率张量，自动微分还会保留每层激活。</p>
+<p><strong>方法</strong> 观察到截断谱层的梯度本身也是截断谱计算（截断 DFT 的伴随是截断逆 DFT），据此构建 DFD：融合 GPU 核内用 Tensor Core 上的 FP16 矩阵乘做截断变换，前后向共享分块变换，只存截断谱与层输入，空间预激活按块在片上重算。</p>
+<p><strong>关键数字</strong> The Well 的 9 个 2D 数据集上（A100/H200）比 neuraloperator 库快 2.4–3.5x；4 层堆叠 Fourier 层 1024² 分辨率下训练步比 FP32 PyTorch 快 16x、内存少 22x；反向所需激活存储从 7.1 降至 4.2 个 activation size。</p>
+<p><strong>为什么值得看</strong> 把「频域驻留」思想落到系统实现，直击 FNO 训练的内存墙，对算子学习类模型训练加速有直接参考价值。</p>
+<p><a href="https://arxiv.org/abs/2612.06640">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.06640">阅读原文 ↗</a></p>
+</body>
+</html>
