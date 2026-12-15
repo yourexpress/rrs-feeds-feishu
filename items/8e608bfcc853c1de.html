@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrete Weight Updates for Extreme Low-Bit Training without Master Weights</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Discrete Weight Updates for Extreme Low-Bit Training without Master Weights</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 二值/三值权重推理省内存，但训练更新仍依赖全精度 master weights；随机舍入可免去 master weights，但极端低比特下舍入方差会损害期望的损失下降。</p>
+<p><strong>方法</strong> DUET 直接在二值/三值权重空间优化：最小化离散更新与目标连续更新的期望平方误差，同时只匹配目标更新量级的期望；该约束决定期望离散转移数，随机舍入决定更新多少个权重，再把这些转移分配给目标更新量级最大的权重；并压缩引导转移的优化器状态。</p>
+<p><strong>关键数字</strong> 在极端低比特模型上持续优于 ECO、与 STE 基线相当；235B 规模微调中相对 STE 每 GPU 峰值内存减少 8.8x，内存节省随模型规模增大。</p>
+<p><strong>为什么值得看</strong> 免 master weights 的极低比特训练框架，内存收益随规模放大。</p>
+<p><a href="https://arxiv.org/abs/2612.18371">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18371">阅读原文 ↗</a></p>
+</body>
+</html>

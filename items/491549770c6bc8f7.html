@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KCert: A Verified Optimizing Compiler for GPU Kernels</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>KCert: A Verified Optimizing Compiler for GPU Kernels</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> AI agent 越来越多地生成并优化 GPU kernel，但正确性仅靠采样输入上的数值测试（错误 kernel 常能通过）；现有等价检查器逐个验证成品 kernel 且只针对固定问题尺寸。</p>
+<p><strong>方法</strong> KCert 是经验证的 MLIR-to-MLIR GPU 编译器：不可信 agent 通过组合已验证 pass 搜索高性能 kernel，每个 pass 在 Rocq 中针对形式化 GPU 执行模型证明一次；KCert 毫秒级检查 pass 是否可应用，无需编译或运行 kernel，接受的 kernel 保证内存安全、无数据竞争且逐位或按证明误差界匹配参考。</p>
+<p><strong>关键数字</strong> 用 KernelBench 250 个 kernel 引导出 96 个验证 pass；生成 kernel 较 PyTorch Eager gmean 提速最高 2.10x、较 torch.compile 1.42x；agent 框架改搜 KCert pass 计划后 25 个任务全过 held-out 正确性检查，LLM API 成本降 30-41%。</p>
+<p><strong>为什么值得看</strong> 把「agent 写 kernel」纳入形式化验证框架，正确性与性能双保障。</p>
+<p><a href="https://arxiv.org/abs/2612.18795">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18795">阅读原文 ↗</a></p>
+</body>
+</html>

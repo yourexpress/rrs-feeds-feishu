@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAME: Training-Free Approximate Multiplier Error Compensation for Transformer Accelerators</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>TAME: Training-Free Approximate Multiplier Error Compensation for Transformer Accelerators</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF</p>
+
+<p>Transformer 加速器免训练近似乘法器误差补偿</p>
+<blockquote><p>Approximate multipliers (AxMs) offer a promising way to reduce power consumption and latency in AI accelerators. When AxMs are used in transformer models such as large language models (LLMs) and vision transformers (ViTs), AxM errors accumulate across layers and degrade model accuracy. Existing methods recover accuracy in ViTs through AxM-aware retraining, but retraining LLMs is prohibitively expensive. To address this, we propose TAME, a training-free AxM error compensation technique. TAME introduces scale and bias parameters for each approximate general matrix multiplication (GEMM) so that its output closely matches the exact GEMM output. We fit these parameters from a small calibration set using regularized closed-form regression, without gradient computation or weight updates. TAME is the first training-free error compensation method for integer AxMs in transformers and the first to enable integer AxMs in billion-parameter LLMs. On ViTs, TAME is 11.1x faster in average runtime than the state-of-the-art retraining method TransAxx, while achieving slightly higher average accuracy. On LLMs, TAME calibrates Llama-2-7B in 1.4 hours on an RTX 4090 GPU with almost no accuracy loss. Th…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18973">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking the Wall: Unifying Heterogeneous Edge Accelerators into Pipeline Parallelism for Collaborative LLMs Fine-tuning</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Breaking the Wall: Unifying Heterogeneous Edge Accelerators into Pipeline Parallelism for Collaborative LLMs Fine-tuning</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 端侧协作微调 LLM 需兼顾任务定制与数据隐私，但异构边缘加速器算力差异大，部分 e-NPU 的反向性能仅为前向的 1/10，流水线并行难以协调。</p>
+<p><strong>方法</strong> HybridOP 混合优化流水线并行：e-NPU 用零阶优化免去反向传播估算梯度，e-GPU 用常规一阶优化保证梯度准确；成本模型刻画无扰动前向/反向与重复扰动前向的差异成本，配合异构感知层划分规划器（拆成两个动态规划子问题）求最小延迟分配；另引入零阶早退微调利用 e-NPU 空闲时间。</p>
+<p><strong>关键数字</strong> 4 e-NPU + 6 e-GPU 测试台、LLaMA-3.2-3B 与 3.1-8B 上，吞吐最高提升 1.8x，达到目标性能时间最多缩短 46.9%，计算利用率最高提升 27.7%（对照 Asteroid），任务性能相当。</p>
+<p><strong>为什么值得看</strong> 端侧异构设备协作微调的完整系统方案，隐私保护场景直接可用。</p>
+<p><a href="https://arxiv.org/abs/2612.17900">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17900">阅读原文 ↗</a></p>
+</body>
+</html>

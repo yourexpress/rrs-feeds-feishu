@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> LLM 服务引擎启动时固定 KV 数据类型并据此特化解码 kernel 与 CUDA graph，突发到达或不可预测生成长度会在解码中途填满 KV 缓存，只能抢占运行中的请求。</p>
+<p><strong>方法</strong> Downshift 把 KV 数据类型当作可对运行中请求改变的系统原语：嵌套 INT8 格式在一个解码步内就地丢弃低位释放内存块，混合精度注意力 kernel 让整批保持同一 CUDA graph；压力消退后按更高精度写新 KV 页；可选延迟验证用空闲算力核对临时 token。</p>
+<p><strong>关键数字</strong> 五模型三负载（RTX PRO 6000/H100/H200）下 SLO miss 率较静态 FP8 KV 降 54%、较 BF16 KV 降 89%；Qwen3-8B agentic 负载同主机内存预算下 SLO miss 从 27% 降到 1%；延迟验证下 99.6% 请求满足 SLO 且保持 INT8 输出。</p>
+<p><strong>为什么值得看</strong> 把 KV 精度从「启动时定死」变成「运行中动态适应」的突发负载应对方案。</p>
+<p><a href="https://arxiv.org/abs/2612.18060">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18060">阅读原文 ↗</a></p>
+</body>
+</html>

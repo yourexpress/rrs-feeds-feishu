@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boosting FP64 Linear Algebra on Apple Silicon with GPU Neural Accelerators via the Ozaki-II Scheme</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Boosting FP64 Linear Algebra on Apple Silicon with GPU Neural Accelerators via the Ozaki-II Scheme</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> Apple Pro/Max CPU 内存带宽远高于多数消费级 x86，但稠密 FP64 线性代数受算力限制：M5 Pro 的 SME FP64 上限仅 1.68 TFLOPS，Accelerate 库 DGEMM 仅 0.52 TFLOPS。</p>
+<p><strong>方法</strong> Metal-Ozaki-FP64 走 Ozaki-II 方案：把 FP64 矩阵积拆成 s 个模互质整数的 INT8 矩阵积，利用 M5 代 GPU 神经加速器远超窄操作数预期的吞吐（INT8 达 60.4 TOPS，为 GPU FP32 向量率的 7.6x），编码与重构在大矩阵上开销占比很小。</p>
+<p><strong>关键数字</strong> s=16、阶 8192 时 DGEMM 达 3.57 TFLOPS（理论界的 95%），为 Accelerate 的 6.9x、CPU FP64 上限的 2.1x；Strassen-Winograd/Smirnov 在 12k-16k 阶再提 13-19%；16k 阶求解器 LU 9.1 / Cholesky 10.9 TFLOPS。</p>
+<p><strong>为什么值得看</strong> 消费级硬件上用整数矩阵单元跑 FP64 科学计算的开源路径。</p>
+<p><a href="https://arxiv.org/abs/2612.18788">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18788">阅读原文 ↗</a></p>
+</body>
+</html>

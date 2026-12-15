@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSALT: Sparse Attention with Adaptive Windows and Content-Selected Landmarks</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>DSALT: Sparse Attention with Adaptive Windows and Content-Selected Landmarks</h1>
+<p class="meta-line">arXiv · 2026-10-25 · 论文PDF</p>
+
+<p>Softmax attention never assigns an exact zero, so every token mixes with every e…</p>
+<blockquote><p>Softmax attention never assigns an exact zero, so every token mixes with every earlier one and each layer pulls representations toward a common average. We measure this pull with the Dobrushin coefficient $ρ$ of each attention matrix ($ρ&lt;1$ means the layer contracts): dense attention contracts in every model we trained, most in the deepest (mean $ρ=0.766\pm0.004$ over 48 layers). To reduce this overlap without losing the distant context, we propose DSALT (Dynamic Sparse Attention with Landmark Tokens): each token attends to a local window whose size it predicts, plus a few distant landmark tokens chosen by a norm-based score, at a cost per token of $O((w+k)d)$ instead of $O(Ld)$. Distant tokens overlap only on the landmarks, and DSALT keeps $ρ\ge0.955$ in every layer of every model. A high $ρ$ alone proves little: a sliding window has $ρ=1$ because it never looks far. We thus replace the distant context with unrelated text: DSALT's predictions change and the sliding window's do not. We compare dense attention, DSALT, a sliding window, and a fixed-stride sparse Transformer in models trained from scratch at 4096 tokens (up to 48 layers, the deepest with three seeds) and grafted into …</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17467">阅读原文 ↗</a></p>
+</body>
+</html>

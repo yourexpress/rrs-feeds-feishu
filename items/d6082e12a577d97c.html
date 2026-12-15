@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRACE: Distortion-Budgeted KV-Cache Communication and Repair for Efficient Multi-Agent LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>BRACE: Distortion-Budgeted KV-Cache Communication and Repair for Efficient Multi-Agent LLM Serving</h1>
+<p class="meta-line">arXiv · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 多智能体 LLM 反复对消息做 prefill，而发送方已算好 KV 缓存；直接复用可省算力，但在不同上下文下可能改变接收方答案，如何权衡复用与修复成为难题。</p>
+<p><strong>方法</strong> BRACE 基于读级失真模型（度量跨上下文 KV 复用的归一化注意力加权值误差）：离线用发送方统计训练 token scorer、按上下文签名与修复 profile 拟合失真预测器；运行时对每条消息读选择文本传输或选择性 KV 修复，在每读与平均失真预算内最小化通信与重算成本。</p>
+<p><strong>关键数字</strong> Llama-3.1-8B 辩论中仅修复 10% 消息 token 即达 77.3% 准确率（文本 prefill 为 77.7%）；满载 A100 prefill 池中峰值 SLO goodput 提升 1.73x，p95 TTFT 从 341ms 降至 117ms（-66%）。</p>
+<p><strong>为什么值得看</strong> 首个把「失真预算」显式纳入多智能体 KV 复用决策的服务系统。</p>
+<p><a href="https://arxiv.org/abs/2612.17590">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17590">阅读原文 ↗</a></p>
+</body>
+</html>

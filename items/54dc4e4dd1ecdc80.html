@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARE-PIC: Context-Adaptive Reuse Engine for Position-Independent KV Caching</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>CARE-PIC: Context-Adaptive Reuse Engine for Position-Independent KV Caching</h1>
+<p class="meta-line">arXiv · 2026-09-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 位置无关缓存（PIC）通过按需组装 KV 缓存加速 RAG 场景的 LLM 服务，但独立编译的块编码局部位置，导致位置错位与位置零注意力沉没；且现有引擎装配所有缓存块，而工作负载中 74-94% 的块与查询无关。</p>
+<p><strong>方法</strong> CARE-PIC 在修复前先决策复用哪些块：粗粒度用轻量编码器按 token 预算保留与查询最相关的高排名整块，细粒度只对幸存块重算前导 token 的全局位置，使驻留 KV 与注意力随保留块而非全上下文缩放。</p>
+<p><strong>关键数字</strong> 保留全重算 QA-F1 的 94.6%，TTFT 提速 4.25x，KV 降至全上下文的 40.5%；相对最强修复基线 EPIC-128，TTFT 降 25%、驻留 KV 不到一半；对照实验表明 +9.18 QA-F1 来自相关性排序本身。</p>
+<p><strong>为什么值得看</strong> RAG 场景 KV 复用从「全装配」走向「按需装配」，收益量化完整。</p>
+<p><a href="https://arxiv.org/abs/2612.17357">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17357">阅读原文 ↗</a></p>
+</body>
+</html>

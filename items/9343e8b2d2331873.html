@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accelerating Tiled Programs with Lazy Hardware (De)compression</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Accelerating Tiled Programs with Lazy Hardware (De)compression</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> tiled 程序性能取决于片外带宽利用与数据复用（保持本地内存驻留并跨 NoC 共享），而带宽墙与互连/SRAM 扩展停滞形成数据搬移与驻留的双重瓶颈；传统无损压缩集成在内存控制器/末级缓存，不适合 tiled 程序的结构化访问模式。</p>
+<p><strong>方法</strong> Decompresso 提出消费者中心的压缩存储：在程序访问粒度惰性恢复压缩内存的可寻址性，用按消费者定制的轻量解码器；L1 写路径上的 Misra-Gries heavy-hitter 计数器在运行时构建输出 tile 编码，压缩感知编译器把释放的资源变成此前不可行的调度。</p>
+<p><strong>关键数字</strong> 每核仅 1.6% 面积开销，24 个 kernel 五域 gmean 提速 25%、最高节能 28%；GPU（H100 仿真）最高提速 42%；SRAM 加速器 Groq LPUv1 上承载 GLM-5.3 所需芯片数减少 25%。</p>
+<p><strong>为什么值得看</strong> 把解压从存储层挪到消费者侧、几乎零成本的提速思路，含编译器协同。</p>
+<p><a href="https://arxiv.org/abs/2612.18027">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18027">阅读原文 ↗</a></p>
+</body>
+</html>

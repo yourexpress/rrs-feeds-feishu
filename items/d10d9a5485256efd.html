@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 现有推理引擎依赖模型特定实现，难以跟上快速演进的模型架构，许多模型虽有定义与训练权重却没有高效推理支持，需要「ad hoc 推理」能力。</p>
+<p><strong>方法</strong> InferGen 编译器+运行时：分析算子语义与依赖，自动把训练用前向计算转换为增量执行、派生状态管理语义，并把结果程序降级到 vLLM、SGLang、HuggingFace Transformers 或独立原生运行时；无需修改原始模型实现。</p>
+<p><strong>关键数字</strong> 9 个多样模型均在 30 秒内生成高效推理实现；无原生引擎支持时吞吐较编译全前缀执行最高提升 789.1x；vLLM 已支持模型上 gmean 达原生 vLLM 吞吐的 1.00x，同一计划迁移到 SGLang 后混合架构 LFM2-2.6B 达原生 1.09x-1.18x。</p>
+<p><strong>为什么值得看</strong> 模型无关的 ad hoc 推理编译，让新架构开箱即用，工程价值高。</p>
+<p><a href="https://arxiv.org/abs/2612.18018">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18018">阅读原文 ↗</a></p>
+</body>
+</html>

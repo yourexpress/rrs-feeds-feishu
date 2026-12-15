@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Gate: Contribution-Aware Expert Skipping for MoE LLMs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Beyond the Gate: Contribution-Aware Expert Skipping for MoE LLMs</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> MoE 的固定 Top-K 路由过度供给算力，多个被选专家贡献可忽略；现有免训练丢弃方法只看门控分数，而该分数为负载均衡与稳定性优化，不反映专家对输出的真实贡献。</p>
+<p><strong>方法</strong> CASE（贡献感知专家跳过）用轻量局部近似估计跳过某专家引起的输出边际变化，只用前向中已有的量加一个轻量专家代理，得到逐激活专家的重要性排序；实现为融合 Triton kernel，无需训练、校准或改模型。</p>
+<p><strong>关键数字</strong> 仅增加约 2% Full-K 专家投影 FLOPs；在 10 个数学/代码/推理基准上跳过 50% 的精确专家评估，多数模型保留 99% 的全模型精度，端到端吞吐最高提升 1.5x。</p>
+<p><strong>为什么值得看</strong> 以「边际输出贡献」替代门控分数做专家跳过的即插即用方案，兼顾精度与吞吐。</p>
+<p><a href="https://arxiv.org/abs/2612.18209">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18209">阅读原文 ↗</a></p>
+</body>
+</html>

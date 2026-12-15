@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premix: Towards Optimal Caching for Hybrid LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Premix: Towards Optimal Caching for Hybrid LLM Serving</h1>
+<p class="meta-line">arXiv · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 前缀缓存对 agentic 负载至关重要，但混合 LLM（标准注意力+线性/滑窗注意力）下 KV 缓存与循环状态被分开管理，大量内存存着无请求可复用的数据；两者协同调度的难点在于每个缓存对象的价值依赖其他对象是否被缓存。</p>
+<p><strong>方法</strong> Premix 在 RadixGraph 上协同调度混合 LLM 的全部缓存：RadixGraph 建模缓存间依赖与各自的恢复成本，实现可证明近最优的缓存逐出；并扩展到分层内存、请求调度与数据并行副本，弥合理论与工程的差距。</p>
+<p><strong>关键数字</strong> 三种混合 LLM 与真实 agentic 负载上，吞吐较 SOTA 服务系统高 2.8-7.1x，平均 TTFT 低 1.9-2.0x，P99 TTFT 低 2.2-3.5x；缓存未命中惩罚收窄了 vLLM 与离线最优缓存差距的 59-99%。</p>
+<p><strong>为什么值得看</strong> 混合注意力架构下的缓存协同，近最优理论+工程落地（RadixGraph 扩展）兼备。</p>
+<p><a href="https://arxiv.org/abs/2612.17776">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17776">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAssembler: Customized Machine Learning Compilation and Whole-Model Execution</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>OpenAssembler: Customized Machine Learning Compilation and Whole-Model Execution</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> TorchInductor 与 Triton 等 GPU 深度学习编译器发射 PTX 中间码，把寄存器分配、指令调度与机器码生成交给 NVIDIA 闭源 ptxas，形成无法审计的依赖。</p>
+<p><strong>方法</strong> OpenAssembler 开源原生编译器（当前支持 SM80/A100）与运行时，消除 ptxas、Triton、TorchInductor 与 cuBLAS 回退：GPU 上每条指令都由它生成、调度并编码为 128 位 SM80 SASS，拼入 donor ELF cubin 容器并经所有权审计；通过 13,800 条指令记录（627 模板）与 136 个位翻转种子做系统化黑盒恢复。</p>
+<p><strong>关键数字</strong> 设计目标较 Triton/Inductor 至少提速 20%；42 个审计 shape 策略产生 1.033-2.460x 提速（对照自身参考）；causal decoder small 前向 host enqueue 从 429μs 降至 52μs。</p>
+<p><strong>为什么值得看</strong> 绕开闭源 ptxas 的完整开源编译栈，为编译器与系统研究者提供独立参照系。</p>
+<p><a href="https://arxiv.org/abs/2612.18701">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18701">阅读原文 ↗</a></p>
+</body>
+</html>

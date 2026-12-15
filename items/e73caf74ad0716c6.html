@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reducing Verification and Drafting Costs in Lossless Speculative Decoding</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Reducing Verification and Drafting Costs in Lossless Speculative Decoding</h1>
+<p class="meta-line">arXiv · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> SGLang DSpark 中用于选择验证预算的成本模型忽略了 CUDA Graph 边界，且草稿器即使只有部分位置被验证仍计算完整块，验证与草稿成本都偏高。</p>
+<p><strong>方法</strong> BudgetSpec（基于 DSpark）组合三项改进：预算感知稀疏草稿——在提议采样前按可用验证预算选择草稿前缀，只对选中位置做 packed 词汇投影与草稿 token 采样且保持目标分布；CUDA Graph 感知成本估计；位置校准。</p>
+<p><strong>关键数字</strong> 解码时间预测 MAPE 较 SGLang 加法模型降低 49%；Qwen3-8B 单卡 A100 并发 64 下吞吐较 raw-confidence 基线提升 6.07%、较 STS 基线提升 7.90%；拆解显示图感知成本估计贡献 +5.46%，稀疏草稿贡献 +1.62%。</p>
+<p><strong>为什么值得看</strong> 针对生产引擎的工程化微改进，逐项量化每个组件的独立贡献。</p>
+<p><a href="https://arxiv.org/abs/2612.17739">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17739">阅读原文 ↗</a></p>
+</body>
+</html>

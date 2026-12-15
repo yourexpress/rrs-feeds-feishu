@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Starved by Attention: Mitigating Silent Expert Death in Sparse MoEs via Transient Language-Modeling Auxiliary Loss</h1>
+<p class="meta-line">arXiv · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 稀疏 MoE 语言模型预训练中，底层路由专家库可能整体失去功能（静默专家死亡），且发生在平滑损失曲线与平衡稳态路由背后，难以被常规监控发现。</p>
+<p><strong>方法</strong> 提出 LLAL（语言建模损失作辅助损失）：训练初期在首个 MoE 层附加临时 next-token 预测损失（复用主输出头），之后完全移除；不增加永久参数与推理成本。机制上把静默专家死亡与 LLAL 的有效性都追溯到注意力饥饿叠加 Pre-Norm 梯度稀释。</p>
+<p><strong>关键数字</strong> 规模化下额外训练 FLOPs 少于 0.4%；按拟合 scaling law 计算效率提升 1.20x；下游精度一致提升至 180B 参数；路由负载均衡显著改善且未直接约束路由。</p>
+<p><strong>为什么值得看</strong> 以极低成本根治隐蔽的 MoE 训练失败模式，机制剖析（子层梯度解剖+滑窗注意力探针）扎实。</p>
+<p><a href="https://arxiv.org/abs/2612.17604">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17604">阅读原文 ↗</a></p>
+</body>
+</html>

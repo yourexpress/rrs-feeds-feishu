@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monolithic Graph Optimization and Co-Design for FPGA Vision Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Monolithic Graph Optimization and Co-Design for FPGA Vision Inference</h1>
+<p class="meta-line">arXiv · 2026-12-10 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 固定指令集神经加速器只执行编译器支持的算子，部署后精度或速度损失可能源于网络图、数值格式或主机运行时三类来源，端到端测量把三者混在一起，损失容易被归因到错误源头。</p>
+<p><strong>方法</strong> 提出测量驱动方法论，按固定顺序隔离三类来源：先用硬件兼容激活（如替代 SiLU）替换不支持算子、把 C2f 的 chunk 动态通道拆分改写为保函数的静态分支；再验证导出网络确在计算训练函数，之后才评估量化误差；最后用分阶段运行时测量定位主机瓶颈。用例为 YOLOv8m。</p>
+<p><strong>关键数字</strong> 两个图改动把 149 个编译器分区合并为单个无主机回退的加速器子图；修正后固定 500 图 COCO 子集上 mAP@0.5 达 68.19%，仅低于 FP32 参考 0.72 点；板载视频流水线 37.40 FPS。</p>
+<p><strong>为什么值得看</strong> FPGA 部署问题归因的方法论范例——先证明图正确再谈量化，避免误判。</p>
+<p><a href="https://arxiv.org/abs/2612.17629">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17629">阅读原文 ↗</a></p>
+</body>
+</html>

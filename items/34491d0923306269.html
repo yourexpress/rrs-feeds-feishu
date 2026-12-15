@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QiMeng-KernelAgent: Closing the Feedback-Action Loop for High-Performance Kernel Generation</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>QiMeng-KernelAgent: Closing the Feedback-Action Loop for High-Performance Kernel Generation</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> LLM agent 生成高性能 GPU kernel 的瓶颈在反馈-行动环断裂：硬件 profile 只暴露执行症状，不提供到瓶颈或可执行改动的因果映射，agent 只能在高维 CUDA 优化空间黑盒试错，迭代冗余且 token 消耗高。</p>
+<p><strong>方法</strong> QiMeng-KernelAgent 双层闭环：上层 PlanDSL 语言在统一硬件执行空间中显式表示并行分解、数据流与流水线结构，Formal Performance Analyzer 确定性建模数据搬移、计算、资源利用与流水线重叠，让 agent 诊断结构瓶颈并迭代计划；下层冻结优化后的 PlanDSL 程序并可靠降级为高效 CUDA。</p>
+<p><strong>关键数字</strong> FlashInferBench 与 KernelBench 上 A800/H100，gmean 提速最高 5.24x（对照专家库）、较最强 kernel agent 最高 2.64x；DSA 优化任务 token 消耗降 87.9% 同时提速 1.62x。</p>
+<p><strong>为什么值得看</strong> 把 kernel 优化从黑盒试错转为结构化分析+行动闭环的范式方案。</p>
+<p><a href="https://arxiv.org/abs/2612.18369">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18369">阅读原文 ↗</a></p>
+</body>
+</html>

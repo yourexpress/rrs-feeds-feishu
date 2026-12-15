@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightSpec: Resilient Speculative Decoding for Scalable LLM Serving via Dynamic Scheduling</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>LightSpec: Resilient Speculative Decoding for Scalable LLM Serving via Dynamic Scheduling</h1>
+<p class="meta-line">arXiv · 2026-09-29 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 投机解码可减少顺序的目标模型前向次数，但固定投机负载在候选接受率与服务负载变化时会适得其反；现有动态方法仍受共享配置、固定验证容量或特定候选组织方式限制。</p>
+<p><strong>方法</strong> LightSpec 把动态投机解码建模为闭环在线调度问题：运行时价值模型结合实测草稿/验证成本与批级承诺进度的指数滑动平均估计每 token 执行时间；budget-then-fill 调度器按不对称成本分别选定验证预算与草稿配置，再用 token 级前缀存活分数把验证容量分给有前途的候选。</p>
+<p><strong>关键数字</strong> 在多样模型、负载与提议机制下，请求吞吐较固定静态基线最高提升 69%，较逐设置最优静态基线提升 10.3%，较动态基线 ECHO 提升 16.8%。</p>
+<p><strong>为什么值得看</strong> 免训练的投机解码动态化框架，覆盖 MTP 集成、自回归与并行块草稿器，落地于 LightLLM。</p>
+<p><a href="https://arxiv.org/abs/2612.17465">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17465">阅读原文 ↗</a></p>
+</body>
+</html>

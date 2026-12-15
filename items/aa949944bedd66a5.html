@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse Mixture of Experts for Accelerating Machine-Learned Interatomic Potentials</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Sparse Mixture of Experts for Accelerating Machine-Learned Interatomic Potentials</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 机器学习原子间势（MLIP）日益强大的模型带来更高计算需求，限制了原子模拟的规模与时长；稀疏 MoE 能否在不按比例增加推理成本的前提下扩展模型容量。</p>
+<p><strong>方法</strong> 把训练好的稠密模型前馈层转换为较小专家，每原子每层路由到单一专家，构建稀疏 MoE 无图 transformer MLIP；对比基于化学元素的固定路由与免辅助损失负载均衡的学习路由，在 OMol25 数据集上训练。</p>
+<p><strong>关键数字</strong> 元素路由模型恢复了稠密模型从 218M 扩到 1.28B 参数所获力精度提升的 81%，运行比大模型快 4.3x、仅比小模型慢 3%；分子动力学中稳定性与更大稠密模型相当，并复现气相多聚丙氨酸螺旋的热解折叠行为。</p>
+<p><strong>为什么值得看</strong> MoE 稀疏路由在科学计算 MLIP 上的系统验证，精度-效率权衡显著改善。</p>
+<p><a href="https://arxiv.org/abs/2612.18623">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18623">阅读原文 ↗</a></p>
+</body>
+</html>

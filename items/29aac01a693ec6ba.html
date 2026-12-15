@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co-DATA: Co-scheduling Data and Tasks for Locality-Aware Particle Tracing on GPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Co-DATA: Co-scheduling Data and Tasks for Locality-Aware Particle Tracing on GPUs</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF</p>
+
+<p>This paper presents Co-DATA, a GPU particle-tracing algorithm that dynamically g…</p>
+<blockquote><p>This paper presents Co-DATA, a GPU particle-tracing algorithm that dynamically groups and reschedules particle tasks according to the vector-field regions required during integration, allowing multiple particles to reuse field data stored in fast on-chip memory. Particle tracing repeatedly interpolates a vector field to advance particles from prescribed seed positions. The naive GPU parallelize-over-particles (POP) implementation assigns one particle to one GPU thread, causing nearby particles to fetch overlapping vector-field samples frequently from GPU global memory. As numerical integration progresses, initially nearby particles can separate into different spatial regions, causing neighboring GPU threads to request less overlapping vector-field data and reducing cross-particle data locality. Co-DATA associates particles requiring the same field region and assigns each particle group to an available persistent thread block. The persistent thread block accesses the required field data through either cooperative shared-memory staging or texture-unit access and then advances the associated particles in parallel. Experiments using Euler and RK4 integration on multiple scientific vect…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18765">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Axilicon: Lean 4 Framework for Multi-Level Hardware Verification</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Axilicon: Lean 4 Framework for Multi-Level Hardware Verification</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF</p>
+
+<p>A chip reaches tape-out on a checklist: simulation coverage, property checks, an…</p>
+<blockquote><p>A chip reaches tape-out on a checklist: simulation coverage, property checks, an RTL-to-gate equivalence check, a CDC review, timing and layout checks. Each item is a PASS from one tool about one form of the design, and no tool turns the list into one claim that the netlist meets its specification. Axilicon proves that claim in the Lean 4 proof assistant. It runs alongside the open-source LibreLane flow, and its compiler, the Lean Chip Engine, translates Yosys netlists into executable Lean models at the RTL and at the sky130 gate level, with one fixed rule per cell. Where Yosys leaves a value undefined, the model gets a free input, and a cell without an exact rule is refused. Refinement proofs link the levels, so a specification proved for the RTL also holds for every gate netlist that refines it. Each clock and asynchronous reset is a separate event, and a register that samples another clock domain may capture any mix of old and new bits, so a proof about a crossing holds for every way a metastable capture can resolve. Lean's kernel checks every proof, and the SAT steps also trust the Lean compiler. We apply Axilicon to three open-source designs. For a 2x2 systolic multiplier, the…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.18767">阅读原文 ↗</a></p>
+</body>
+</html>

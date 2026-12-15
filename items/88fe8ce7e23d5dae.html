@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Millrace: Efficient Pipelined Training for Speculative Decoding</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Millrace: Efficient Pipelined Training for Speculative Decoding</h1>
+<p class="meta-line">arXiv · 2026-10-26 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 投机解码用小草稿模型学习大模型中间特征，训练成本取决于特征如何准备与交付：为 250B token 保存 92B 模型的全部特征需 7.68 PB，而训练中准备特征又会让训练器空等完整输入。</p>
+<p><strong>方法</strong> Millrace 利用「记录选择与复用可在昂贵特征计算前预知」的观察：执行前重放配置好的采样器即可暴露即时需求与保留价值，从而提前准备特征、把高频复用特征留在快速内存，减少重复读取与重算；独立 HBM Relay worker 池解耦共享特征与生产者缓冲。</p>
+<p><strong>关键数字</strong> 对 Qwen3-8B，8K-32K 上下文下特征准备与草稿训练耗时较最快基线降低 40.5-57.6%；4,432 步、92B 特征生产者的生产运行验证了草稿训练的可持续性。</p>
+<p><strong>为什么值得看</strong> 把投机解码训练的数据管线从存储瓶颈变成可流式调度的资源问题。</p>
+<p><a href="https://arxiv.org/abs/2612.17468">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17468">阅读原文 ↗</a></p>
+</body>
+</html>

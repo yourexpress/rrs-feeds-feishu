@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4-35B-A3B on One H100: A Deployment-Centric Analysis of a Hybrid Linear/Sparse-Attention Mixture-of-Experts Model</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Qwen4-35B-A3B on One H100: A Deployment-Centric Analysis of a Hybrid Linear/Sparse-Attention Mixture-of-Experts Model</h1>
+<p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> Qwen4-35B-A3B 组合了 Gated DeltaNet 线性注意力、稀疏注意力、256 专家 MoE、20.5GB n-gram 嵌入表与内置 MTP 头，这种混合设计在单张 H100 NVL 上如何服务需要实测回答。</p>
+<p><strong>方法</strong> 对比 vLLM、SGLang、TokenSpeed 与 llama.cpp（各开/关 MTP），覆盖固定长度与会话负载、并发 1-64、每格三次重复；对 vLLM 配置逐项消融，prompt 长度扫到 256K，并记录内存、GPU 功耗与能耗；所有数字由脚本从日志重生成，harness 与原始日志开源。</p>
+<p><strong>关键数字</strong> vLLM+MTP 单用户最快 355 output tok/s，64 并发达 4,050 tok/s；MTP 单用户提速 15-88%；共享前缀负载 64 并发下前缀缓存使吞吐翻 2.5 倍；高并发 GPU 顶到 400W 上限，能耗 27 Wh/百万输出 token。</p>
+<p><strong>为什么值得看</strong> 混合线性/稀疏注意力 MoE 新架构的完整可复现部署测量。</p>
+<p><a href="https://arxiv.org/abs/2612.17856">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.17856">阅读原文 ↗</a></p>
+</body>
+</html>
