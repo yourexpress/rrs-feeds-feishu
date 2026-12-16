@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Adapters Can Forget Without Changing: Shared Drift and Private Repair in Multi-Task PEFT</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Private Adapters Can Forget Without Changing: Shared Drift and Private Repair in Multi-Task PEFT</h1>
+<p class="meta-line">arXiv · 2026-12-14 · 论文PDF</p>
+
+<blockquote><p>Freezing a task-specific adapter does not guarantee unchanged predictions when shared parameters remain trainable. In shared-private parameter-efficient fine-tuning, later tasks can change shared LoRA parameters and thereby alter an earlier task's predictive distribution. We call this change shared drift. We study maintenance in systems where all tasks continue to use the same updated shared state. Private Functional Maintenance (PFM) stores target inputs and logits after initial target training. At each scheduled repair, PFM holds the current shared state fixed and retunes only the earlier task's existing private adapter by knowledge distillation (PFM-KD). In a 36-run TweetEval grid, 30 runs meet the acquisition criterion; 28 of these exhibit persistent harm without maintenance. Estimated score gains with PFM are positive in all 28 cases. In a controlled mixed-task stream, periodic PFM reaches 92.51% QNLI accuracy versus 79.74% without maintenance. On held-out examples, PFM brings predictions closer on average to those made just after initial target training. Under hard routing, each private repair leaves non-target outputs unchanged.</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.22920">阅读原文 ↗</a></p>
+</body>
+</html>

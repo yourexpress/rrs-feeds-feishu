@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pass the Torch: Committee Handoff for Fast-HotStuff (Extended Version)</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Pass the Torch: Committee Handoff for Fast-HotStuff (Extended Version)</h1>
+<p class="meta-line">arXiv · 2026-12-14 · 论文PDF</p>
+
+<blockquote><p>Chained BFT consensus protocols certify blocks in a pipeline: a committee of validators votes once per block, and finality trails the certified head of the chain. Long-lived deployments periodically hand the protocol over to a new committee. Existing handoff mechanisms either finalise the block determining the next committee before the handoff, or require consecutive committees to share members or jointly certify the handoff. We present Torch, to the best of our knowledge the first handoff mechanism for chained BFT that requires neither. Torch overlays Fast-HotStuff with epoch boundaries placed by the protocol run itself: a handoff succeeds only through a certified transition attempt, a block descending from the snapshot that determines the incoming committee. Every committee's defining data is finalised before that committee certifies a block of its own. Torch adds $O(\log(\mathit{height}))$ bits of metadata to each block: it is safe under asynchrony across any number of epoch boundaries and live under partial synchrony with per-epoch view synchronisation and fair leader schedules. Votes for each transition attempt are sent to every incoming validator, so each honest recipient for…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.22123">阅读原文 ↗</a></p>
+</body>
+</html>

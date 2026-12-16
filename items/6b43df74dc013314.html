@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White-Box Model Serving at Scale</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>White-Box Model Serving at Scale</h1>
+<p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
+
+<p>大规模白盒模型服务</p>
+<blockquote><p>Language models are powerful yet opaque. White-box methods for interpretability, safety monitoring, and activation steering open this black box by inspecting and modifying internal activations during inference. These methods need to scale to frontier models with hundreds of billions of parameters. However, production serving engines such as vLLM and SGLang struggle to support such white-box methods because they assume that no client observes or alters the forward pass. White-box interventions instead break this assumption by requiring per-request control flow and accessible internal tensors, forcing existing tools either to freeze predefined operations at startup or to fall back to global eager execution. We present NNceptor, a white-box model serving system that runs dynamic, per-request Python interventions while preserving the scalability and performance of production serving. To achieve this, NNceptor combines two core techniques: execution virtualization runs each request's program as a coroutine over its own batch rows, coalescing calls across requests and hiding GPU sharding; and on-demand state materialization reconstructs only queried internal slices from compact boundary …</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.21589">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST-DAG: Verified State-Transition DAG for Efficient Agentic Reinforcement Learning Rollouts</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>ST-DAG: Verified State-Transition DAG for Efficient Agentic Reinforcement Learning Rollouts</h1>
+<p class="meta-line">arXiv · 2026-12-14 · 论文PDF</p>
+
+<blockquote><p>Execution of stateful tools across multiple rollouts for the same task is a major serving cost in agentic reinforcement learning (RL). Existing caching methods either restrict reuse to stateless calls or require identical tool-call histories, missing reuse opportunities when different histories reach equivalent tool-relevant states. We present ST-DAG, a tool-serving system that accelerates agentic RL rollouts by organizing sibling rollouts into a shared directed acyclic graph of verified state transitions. For each tool call, ST-DAG reuses a recorded transition only when the current environment satisfies its state conditions. ST-DAG combines directly indexed full-state records with local-state records derived through runtime read/write tracking and merges concurrent requests for the same transition, allowing one execution to serve multiple rollouts. It stores a transition for reuse only after a verification run on an isolated state copy reproduces the tool result and updated state produced by the real execution. Across six benchmarks, ST-DAG achieves tool-serving speedups of up to 3.958x over no cache and 1.697x over exact-history caching baseline, with no degradation in RL rewards…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.21412">阅读原文 ↗</a></p>
+</body>
+</html>

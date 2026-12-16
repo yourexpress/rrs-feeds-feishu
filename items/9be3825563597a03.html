@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CG-DIS: Confidence-Gated Dynamic Inference for Energy-Efficient Large Language Models on Consumer Laptops</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>CG-DIS: Confidence-Gated Dynamic Inference for Energy-Efficient Large Language Models on Consumer Laptops</h1>
+<p class="meta-line">arXiv · 2026-12-12 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 消费级笔记本可同时驻留大小两个模型，但每请求都用大模型能耗高 4.6 倍，而基于 prompt 的路由几乎不生效（五个基准上较随机路由增益不足 0.6 点）。</p>
+<p><strong>方法</strong> 置信门控动态推理 CG-DIS：小模型先答，仅当它对自身答案的概率低于校准门限才升级，无路由模型、无额外内存；配双测量能耗模型与带滞回的电池/热感知控制器，替代脆弱的温度阈值。</p>
+<p><strong>关键数字</strong> RTX 5060 上 Qwen2.5-1.5B/7B、4000 题前瞻测试：60.3% 请求留在小模型，能耗降 40.8%，回答快 45%，精度仅差 2.9 点；比 prompt 路由（含 RouteLLM-BERT）准 2.4-3.6 点，每个额外正确回答耗 43 J（对照 61-79 J）。</p>
+<p><strong>为什么值得看</strong> 免训练、免路由模型的端侧能效方案，前瞻实测数据完整，落地门槛低。</p>
+<p><a href="https://arxiv.org/abs/2612.19911">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.19911">阅读原文 ↗</a></p>
+</body>
+</html>

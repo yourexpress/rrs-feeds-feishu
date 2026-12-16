@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmuSpMM: Emulating FP64 Sparse Matrix-Matrix Multiplication on AI-Centric Accelerators</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>EmuSpMM: Emulating FP64 Sparse Matrix-Matrix Multiplication on AI-Centric Accelerators</h1>
+<p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
+
+<p>AI 加速器上仿真 FP64 稀疏矩阵乘</p>
+<blockquote><p>Modern AI-centric accelerators shrink or omit native FP64 pipelines in favor of low-precision matrix engines, creating a hardware gap for double-precision sparse matrix-matrix multiplication (FP64 SpMM). FP64 emulation works well for dense matrix multiplication, but irregular SpMM amplifies memory traffic and can erase matrix-engine compute gains. We present EmuSpMM, a cross-architecture system that emulates FP64 SpMM on INT8 matrix engines for iterative scientific workloads on GPUs and NPUs. Our dual-level Roofline model captures both L2 and DRAM bandwidth limits and yields an O(1) heuristic that routes compute-bound matrices to emulation and memory-bound ones to native FP64 when available. EmuSpMM repacks each FP64 scalar into eight INT8 slices under shared exponents without inflating operand volume, streams active rows of B through a cyclic L2-cache ring to avoid DRAM round-trips, and shares dense tiles across grouped sparse rows in registers to clear the L2 ceiling. Across 1,227 large SuiteSparse matrices on NVIDIA RTX 4090 and 5090, EmuSpMM surpasses hardware FP64 peaks on 517 compute-bound matrices with 1.70x-2.27x geometric-mean speedups over native FP64 baselines under fixe…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.22735">阅读原文 ↗</a></p>
+</body>
+</html>

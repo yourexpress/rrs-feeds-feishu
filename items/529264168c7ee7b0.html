@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marc: Preserving Adaptive Updates with Limited Optimizer State</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Marc: Preserving Adaptive Updates with Limited Optimizer State</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 有限内存预算下，优化器能保留多少自适应性？</p>
+<p><strong>方法</strong> 保留稠密动量、压缩梯度预测的平方误差；对任意线性压缩算子刻画可从压缩状态精确恢复的 innovation 能量，并在局部尺度变化下建立连续编码器/可测解码器的匹配极小极大上下界；其行×列实例 Marc 仅需 mn+m+n 个循环标量（m×n 参数矩阵）。</p>
+<p><strong>关键数字</strong> 72 个矩阵-检查点对上，残差压缩较直接尺度压缩平均降低相对全更新误差 15.3%；Pythia-1B 上峰值 GPU 内存分配降 22.0%（17.10→13.34 GiB），验证困惑度 16.447 vs AdamW 的 16.441。</p>
+<p><strong>为什么值得看</strong> 为压缩优化器状态给出理论界并落地为接近 AdamW 精度的省显存方案。</p>
+<p><a href="https://arxiv.org/abs/2612.20521">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20521">阅读原文 ↗</a></p>
+</body>
+</html>

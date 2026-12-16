@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformers Learn to Optimize In-Context Harnesses</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Transformers Learn to Optimize In-Context Harnesses</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF</p>
+
+<blockquote><p>Automated harness optimization improves frozen language models by revising the program around the model from execution feedback. Can a Transformer learn such a revision rule? We study in-context harnesses (ICHs): the harness is the set of demonstrations placed before each query of a frozen in-context learner, the executor. A Transformer proposer writes each new context from the previous contexts and their execution traces, and the context it proposes is executed next, so its trace feeds the following round. For a pretrained linear-attention executor for linear regression, we prove two results. First, a one-layer linear-attention proposer can be trained in this closed loop one round at a time: gradient flow on its query and key weights converges globally and exponentially in every round, using only recorded traces, and the trained loop attains the accelerated Chebyshev rate in the number of evaluations without being told the spectrum. Second, trained layers added to every round read how earlier revisions changed the executor's predictions and adapt each harness to its task without further evaluations. Under a spectral condition on these observed effects, enough depth brings the expe…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20328">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditable QoS Adaptation for IoT Publish/Subscribe</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Auditable QoS Adaptation for IoT Publish/Subscribe</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF</p>
+
+<blockquote><p>Internet of Things devices send samples less often, repeat them, or drop them as link quality changes. The Data Distribution Service (DDS) matches endpoints on declared quality-of-service (QoS) settings, which do not show whether endpoints share adaptation rules or whether a sender follows them. We present policy-auditable DDS (DDS-PA), in which endpoints share a finite table that maps a sample descriptor and a link tier to a treatment. Fingerprints of its eight criticality bands travel in DDS partition names, so stock matching refuses only bands whose rules differ. Each sample reports its treatment, and the receiver checks the report against its own table and the observable treatment against the report. In 330 trials on two embedded computers over an unimpaired link, a policy difference in one band left the others delivering all 29010 transmitted samples. A whole-policy identifier refused every band, and QoS matching alone delivered the changed band silently. The report check flagged all 8550 decisions made with outdated or corrupted tables that agreement had accepted, and the treatment check flagged all 55890 violations from four injected execution faults. Neither raised a false …</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.21114">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDCC: Deterministic Concurrency Control Without Prior Knowledge of Transaction Read-Write Sets</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>PDCC: Deterministic Concurrency Control Without Prior Knowledge of Transaction Read-Write Sets</h1>
+<p class="meta-line">arXiv · 2026-12-14 · 论文PDF</p>
+
+<blockquote><p>Achieving high throughput in modern transaction processing systems requires efficient parallel execution while maintaining strict state consistency. However, traditional non-deterministic concurrency control protocols introduce serial dependencies between the primary node and replica nodes, whereas existing deterministic protocols struggle with the inherent uncertainty of transaction read-write sets or suffer from excessive aborts under high contention. In this paper, we propose PDCC, a deterministic concurrency control protocol that does not require a priori knowledge of transaction read-write sets. By incorporating Read-After-Write (RAW)-based conflict detection, lightweight re-validation, Write-After-Write (WAW) conflict resolution, and dynamic batching, PDCC achieves efficient parallel processing while preserving serializability and determinism. PDCC belongs to the same category of concurrency control protocols as Aria, the state-of-the-art protocol, but achieves higher transaction throughput. We integrate PDCC into ChainMaker and evaluate its performance on YCSB and SmallBank benchmarks. Experimental results show that PDCC achieves up to 14.4x higher throughput than Aria and u…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.21384">阅读原文 ↗</a></p>
+</body>
+</html>

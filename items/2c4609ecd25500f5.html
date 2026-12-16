@@ -22,9 +22,11 @@
 <h1>Unison: Unifying Weight Synchronization and Weight Offloading for LLM RL Post-Training via CXL Memory Pool</h1>
 <p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
 
-<p>CXL 内存池统一 LLM RL 后训练权重同步与卸载</p>
-<blockquote><p>Reinforcement learning (RL) post-training of large language models runs a trainer and rollout workers on dedicated GPUs, so the rollout workers must obtain the updated weights after every update. We observe that the weight transfer in existing RL systems is highly inefficient: it moves bytes that the reader does not need, moves weights that do not change, and moves offloaded bytes unnecessarily. We argue that weight synchronization should be treated as a weight sharing problem, not a weight transfer problem. We present Unison, a unified weight pool: one copy of the weights in a CXL memory pool serving as both the trainer's offload tier and weight sharing tier. The trainer updates the copy in place, and each rollout worker reads only its own shard of each tensor, or only the changed elements, without the need of building a communication group or a predetermined transfer plan. We implement Unison and evaluate it on a multi-node GPU cluster with a real CXL memory pool. Compared to state-of-the-art weight transfer systems, Unison shortens the weight synchronization time by up to 4.0x with 400 Gbps RDMA and 5.2x with 200 Gbps RDMA on full weight synchronization, and by up to 7.8x and 10…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM 强化学习后训练中，rollout worker 每次更新后都要获取新权重，现有系统传输低效：搬运读者不需要的字节、移动未变化的权重、冗余卸载。</p>
+<p><strong>方法</strong> 把权重同步视为权重共享问题：CXL 内存池中保留一份权重，同时充当训练器的卸载层与共享层；训练器原地更新，各 rollout worker 只读自身张量分片或仅读变化元素，无需建通信组或预定传输计划。</p>
+<p><strong>关键数字</strong> 相比 SOTA 权重传输系统，全量权重同步时间缩短至 4.0x（400 Gbps RDMA）与 5.2x（200 Gbps RDMA），稀疏同步最高达 7.8x 与 109x。</p>
+<p><strong>为什么值得看</strong> 用 CXL 内存池统一权重同步与卸载，直接砍掉 RL 后训练的一大块通信开销，工程可落地。</p>
+<p><a href="https://arxiv.org/abs/2612.18092">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.18092">阅读原文 ↗</a></p>
 </body>
 </html>

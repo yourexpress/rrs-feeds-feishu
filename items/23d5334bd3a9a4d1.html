@@ -22,9 +22,11 @@
 <h1>Where Does 4-Bit Quantization Break the Safety of Vision-Language Models?</h1>
 <p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
 
-<p>4-bit 量化在何处破坏视觉语言模型安全性的实证研究</p>
-<blockquote><p>Vision-language models (VLMs) are widely deployed with 4-bit weights to satisfy memory constraints, but their safety is typically evaluated on unquantized 16-bit models. We investigate whether 4-bit quantization degrades visual representations or the language backbone's refusal mechanisms, and identify which multimodal inputs are most susceptible to failure. Across four VLMs and two safety benchmarks, post-training 4-bit methods (FP4, NF4, AWQ, and GPTQ) significantly increase unsafe response rates by up to 4.8 percentage points. Moreover, net safety changes obscure severe underlying verdict churn, flipping individual outcomes several times more often than stochastic baseline reruns. Component-level experiments show that safety loss is predominantly localized to the language backbone, while quantizing the vision encoder leaves safety largely unchanged in most models. Activation patching along the prompt agrees with this in Qwen and InternVL, where restoring 16-bit activations at text token positions repairs over 60\% of safe-to-unsafe flips, more than twice the recovery achieved at image positions. Degradation is also strongly input-dependent: typographic attacks where harmful inst…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> VLM 普遍以 4-bit 权重部署以满足内存约束，但安全性通常只在未量化的 16-bit 模型上评测——量化是否破坏安全、破坏在哪一层？</p>
+<p><strong>方法</strong> 在 4 个 VLM 与 2 个安全基准上对比 FP4/NF4/AWQ/GPTQ，做组件级实验定位安全损失来源，并用激活修补、残差流旋转与 LoRA 验证修复路径。</p>
+<p><strong>关键数字</strong> 4-bit 后训练方法使不安全响应率最多上升 4.8 个百分点；把有害指令作为图像内文字嵌入的文字型攻击，翻转不安全的频率是纯图像危害的 1.7-3.2 倍；在文本 token 位置恢复 16-bit 激活可修复超 60% 的安全翻转；仅保留 0.8B 参数模块为 16-bit 即可把 FP4 Qwen 不安全率拉回 16-bit 水平。</p>
+<p><strong>为什么值得看</strong> 系统定位了 4-bit 量化破坏 VLM 安全的机制（主要在语言骨干而非视觉编码器），并给出近乎零代价的修复方案。</p>
+<p><a href="https://arxiv.org/abs/2612.17862">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.17862">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MORE-MoE: Memory-Optimized Route Expansion for Collaborative MoE Inference at the Edge</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>MORE-MoE: Memory-Optimized Route Expansion for Collaborative MoE Inference at the Edge</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 边缘协作 MoE 推理的预测性专家卸载依赖影子模型准确且及时地预测专家激活，但影子模型的内存占用与预测精度之间存在取舍。</p>
+<p><strong>方法</strong> MORE-MoE 用两个互补机制化解：角色感知混合量化（对路由专家激进量化、对路由敏感组件保留高精度）与候选加宽（额外轻量 worker 预载更多候选专家）；异步与循环状态对齐、非阻塞失效降低影子模型关键路径的对齐开销，富余 worker 还可重分配缓解 straggler。</p>
+<p><strong>关键数字</strong> Qwen3.6-35B-A3B 上影子模型可在单张 24 GiB 消费级 GPU 运行，路由预测召回 99.24%、top-8 包含率 94.82%；解码吞吐约为 BF16 OD-MoE 的两倍、达全驻留 BF16 部署的约 80%。</p>
+<p><strong>为什么值得看</strong> 直接解决影子模型内存-精度两难，边缘协作 MoE 推理实测吞吐接近翻倍。</p>
+<p><a href="https://arxiv.org/abs/2612.20491">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20491">阅读原文 ↗</a></p>
+</body>
+</html>

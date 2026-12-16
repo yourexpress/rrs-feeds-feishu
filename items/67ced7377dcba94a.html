@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cost of Pruning Looped Language Models</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>The Cost of Pruning Looped Language Models</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
+
+<p>循环语言模型剪枝的代价研究</p>
+<blockquote><p>Looped language models apply a shared block of layers several times, keeping parameter count small but increasing inference cost. Weight sharing allows two pruning options: running fewer loops (loop removal) or skipping layers in only some loops (layer pruning). We compare both without recovery training at equal saved computation (the share of skipped layer runs, each a single pass through one layer). Loop removal costs far less than layer pruning. We study two families trained to loop (Ouro-1.4B/2.6B and Huginn-0125) and Qwen3-4B/8B, both standard and with a loop added without training. We select layers to prune using fixed schedules and three criteria: block influence, perplexity (PPL), and Taylor+. At 25% saved computation, loop removal lowers the mean score over seven benchmarks by 0.1 to 1.4 points, versus 14 to 42 points for layer pruning in almost all cases. The performance loss from layer pruning depends on which loops are pruned and whether the loop settles (each pass changing the state less than the last). In Ouro, whose loop does not settle, this loss accumulates across loops; in Huginn, whose loop settles, it comes mainly from pruning the final loops. The main exception…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20448">阅读原文 ↗</a></p>
+</body>
+</html>

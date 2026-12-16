@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interlace: Reclaiming Host KV Cache for LLM Agent Workflows</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Interlace: Reclaiming Host KV Cache for LLM Agent Workflows</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 工具调用 agent 在工具等待期间保有大型私有 KV 历史；主机缓存按近期性或复用数决定保留什么，但暂停的工作流与已结束的工作流看起来一模一样。</p>
+<p><strong>方法</strong> Interlace：工作流生命周期接口与系统——为每次生成发布不可变整页来源，仅当不存在已观察的 owner 或在途副本时才回收，并按设备范围精确恢复；回收规则尊重共主与未决副本，可与现有缓存策略组合。</p>
+<p><strong>关键数字</strong> C550 服务（12.58 GiB 设备 KV、16 GiB 主机 KV）上 Interlace 让全部 48 个工作流按时完成、均值 19.3 秒，而 vLLM APC 与 LMCache 各只服务 4 个、耗时 112.2/125.1 秒；仅加入完成规则即可让 LMCache 主机查找的全初始历史可用性从 11/96 升到 96/96。</p>
+<p><strong>为什么值得看</strong> 用"事件而非预测"解决 agent 工作流的 KV 缓存回收，跨 C550/H20/Ascend NPU/AMD GPU 验证。</p>
+<p><a href="https://arxiv.org/abs/2612.20381">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20381">阅读原文 ↗</a></p>
+</body>
+</html>

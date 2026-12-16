@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your KV Cache Quantizer Forgot to Subtract the Mean: Pre-RoPE Offset Removal with PRO-KV</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Your KV Cache Quantizer Forgot to Subtract the Mean: Pre-RoPE Offset Removal with PRO-KV</h1>
+<p class="meta-line">arXiv · 2026-12-12 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> KV 缓存量化可能整个打断模型：全层量化下 vLLM 的 TurboQuant（k3v4）、int4 与 llama.cpp 的 q4_0 都把 Qwen2.5-7B 的 GSM8K 从 80% 打到 0%。</p>
+<p><strong>方法</strong> 追踪到单一原因：每个 key 携带一个全体共享的大偏移，量化器把可表示范围耗在它上面。PRO-KV 从每个请求的 prompt 估计一个均值，在旋转位置编码（RoPE）之前减去、之后精确加回，无需训练、校准或改动缓存格式。</p>
+<p><strong>关键数字</strong> 六个模型家族、最高 256K 上下文恢复精度；Qwen3-4B 在 TurboQuant 下 AIME 正确数从 1/60 提升到 38/60；多键检索上匹配或超越 vLLM 保留四层 16-bit 的变通方案；prompt 均值优于离线 131K token 校准的均值。</p>
+<p><strong>为什么值得看</strong> 一个极简修复解决多种 KV 量化崩溃，工程价值极高、即插即用。</p>
+<p><a href="https://arxiv.org/abs/2612.19709">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.19709">阅读原文 ↗</a></p>
+</body>
+</html>

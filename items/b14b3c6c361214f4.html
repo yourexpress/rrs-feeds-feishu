@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>ScaleShift: Shifting Block Scales to Accelerate Decode Attention on NVFP4 KV Caches</h1>
+<p class="meta-line">arXiv · 2026-12-12 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 数据中心 Blackwell 上用 4-bit NVFP4 KV 缓存降低 HBM 占用后，解码注意力不再内存受限，却暴露两个流处理器瓶颈：反量化与 softmax。</p>
+<p><strong>方法</strong> ScaleShift 重构注意力计算：原始 FP4 键值直接送入混合精度 MMA，块尺度作用于每块部分结果与注意力概率而非逐个键值元素；用固定最大值配合 2 的幂尺度调整可表示范围，消除 running-max 更新与反复重缩放。</p>
+<p><strong>关键数字</strong> B200 上同一 NVFP4 格式较 trtllm-gen 解码注意力加速至 1.50x、达峰值内存带宽 93%；集成进 vLLM 后解码步最快加速 1.23x、解码密集型负载端到端吞吐提升 1.15x，精度与 trtllm-gen 相当。</p>
+<p><strong>为什么值得看</strong> 精确定位 NVFP4 KV 解码的两个新瓶颈并给出引擎内可落地的修复，代码已开源。</p>
+<p><a href="https://arxiv.org/abs/2612.20134">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20134">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinBeat: Optimizing AI Kernel Performance with Power-Centric Execution Planning</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>PinBeat: Optimizing AI Kernel Performance with Power-Centric Execution Planning</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 现代 AI 负载常先撞 GPU 功耗上限导致降频，此时周期更少的内核不一定更快——性能取决于周期数与运行频率两者，而现有编译器/内核库只按周期数优化。</p>
+<p><strong>方法</strong> PinBeat 功耗中心的内核优化与执行系统：cycle-power 成本模型同时计入周期数与平均/瞬时功耗，解析规划器直接优化实际执行时间而无需片上自动调优；规划后由动态内核内调度器按各 GPU 实例物理 SM 布局运行时适配。</p>
+<p><strong>关键数字</strong> NVIDIA GB200 与 Rubin GPU 上较 SOTA 库/编译器算子性能平均提升 1.28x（最高 5.55x），端到端 prefill 延迟平均降 1.17x（最高 1.42x）。</p>
+<p><strong>为什么值得看</strong> 显式把功耗纳入内核选择建模，指出 cycle-centric 视角的盲区，且跨算子和 GPU 代际可泛化。</p>
+<p><a href="https://arxiv.org/abs/2612.20682">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20682">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dédale: Exploring Spatiotemporal DVFS for Concurrent Workloads on Power-Limited GPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Dédale: Exploring Spatiotemporal DVFS for Concurrent Workloads on Power-Limited GPUs</h1>
+<p class="meta-line">arXiv · 2026-12-12 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 功耗受限 GPU 上，时域 DVFS 只调节全体共享的电压/时钟，节流影响所有并发内核；空时 DVFS（内核组独立调频）能否省能或提升性能？</p>
+<p><strong>方法</strong> 事件驱动模拟器 Dédale-Sim：用微基准加每负载一个内核画像预测并发内核的功耗与延迟，模拟功耗控制器响应板级功率时各域的电压/频率变化，计入稳压器损耗、温变泄漏、时钟转换延迟与共享内存争用，并在 Ampere/Hopper/Blackwell 上实测验证。</p>
+<p><strong>关键数字</strong> 单内核时间/能量平均绝对误差 7.6-11.1%、并发内核 1.6-3.5%、多 GPU 训练步 2.7-3.0%；A100 上独立域在分布式训练、分块 prefill 与多租户服务三场景平均省能 11.6%/9.8%/17.6%；每 GPC 一个域是最优粒度，七个域仅占 A100 die 不到 0.7%。</p>
+<p><strong>为什么值得看</strong> 开源的 DVFS 探索模拟器，为功耗受限 GPU 的频率策略研究提供可验证工具。</p>
+<p><a href="https://arxiv.org/abs/2612.19598">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.19598">阅读原文 ↗</a></p>
+</body>
+</html>

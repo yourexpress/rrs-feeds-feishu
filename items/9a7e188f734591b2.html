@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to Measure When Allocating Precision in MoE Models</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>What to Measure When Allocating Precision in MoE Models</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
+
+<p>MoE 模型精度分配应度量什么</p>
+<blockquote><p>Mixed-precision quantization reduces memory in mixture-of-experts (MoE) models, but directly evaluating every precision assignment is intractable. Existing methods therefore sum single-module output distortions to score an allocation. While this additive scoring accurately ranks allocations in dense models, it can fail in MoE models---even when each expert's distortion is measured exactly under standard routing. Surprisingly, freezing the original routing during single-expert measurement predicts joint distortion far better. To understand why and determine what signal should guide allocation, we introduce an analytical framework for MoE quantization distortion. Specifically, we decompose joint distortion exactly into fixed-route distortion along the original routing path and a signed routing residual from changes in expert selection. This decomposition reveals two findings. First, routing residuals of individual experts exhibit strong negative interactions and largely cancel among experts, so including them in an additive score can degrade allocation rankings. Second, at low precision, the fixed-route component dominates joint distortion and closely preserves its ranking across all…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20436">阅读原文 ↗</a></p>
+</body>
+</html>

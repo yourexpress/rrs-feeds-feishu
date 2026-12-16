@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegoMPS: Transparent Multi-Tenant GPU Sharing with CUDA-Error Isolation and Elastic Resource Reallocation</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>LegoMPS: Transparent Multi-Tenant GPU Sharing with CUDA-Error Isolation and Elastic Resource Reallocation</h1>
+<p class="meta-line">arXiv · 2026-12-12 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 延迟敏感推理与尽力型批处理共置一张 GPU 可降基础设施成本，前提是 SM 容量秒级响应需求尖峰、且单租户 CUDA 故障不波及邻居；现有 NVIDIA 原语只能二选一。</p>
+<p><strong>方法</strong> 基于分裂上下文执行的透明 GPU 共享 LegoMPS：应用保留私有非 MPS 主机上下文，内核在覆盖预热 SP-MPS 层的可替换执行器上下文内运行；SM 重分配变为零拷贝用户态路由，配合 SASS 密封、DMA 队列分离与裸系统调用守护封堵故障逃逸。</p>
+<p><strong>关键数字</strong> A100 上贴近原生 CUDA Graphs（1% 内），eager PyTorch 0.91-1.01x 原生速度（对照转发方案 1.28-3.57x）；未调优动态路由维持 95.7-98.5% 突发 SLO 达成率；A100/RTX 4500 Ada/RTX 3090 上 18/18 故障存活且零输出损坏。</p>
+<p><strong>为什么值得看</strong> 同时实现弹性 SM 重分配与 CUDA 错误隔离的多租户方案，实测故障存活数据硬核。</p>
+<p><a href="https://arxiv.org/abs/2612.19616">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.19616">阅读原文 ↗</a></p>
+</body>
+</html>

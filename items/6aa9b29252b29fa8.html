@@ -22,9 +22,11 @@
 <h1>Treecode Attention: Multipole Far-Field Approximations for Sub-Linear Long-Context LLM Decoding on GPUs</h1>
 <p class="meta-line">arXiv · 2026-12-11 · 论文PDF / 每日精选</p>
 
-<p>GPU 上亚线性长上下文 LLM 解码的多极远场近似</p>
-<blockquote><p>Long-context LLM decoding is memory-bandwidth bound: each token streams the full KV cache from GPU memory at arithmetic intensity bounded by the GQA ratio G in {4, 7}, far below compute ridge points. Sparse KV methods discard unselected tokens, degrading perplexity and fidelity on diffuse or long-range contexts below 15-20% budgets. Inspired by Barnes-Hut treecodes and N-body multipole expansions, we introduce BIRCH-TC, a training-free, 100% GPU-resident treecode for KV attention replacing hard eviction with continuous, query-adaptive four-tier evaluation: exact sinks/recent tokens, exact critical-leaf particle-to-particle (P2P), rank-r spectral quadrupole (p = 2) far-field corrections (M2P) via Stein's identity, and monopole (p = 0) approximations on negligible clusters. Evaluating N KV sources against G &lt;&lt; N queries (d = 128) favors metric-clustered treecodes (P2M + M2P + P2P over BIRCH balls) over spatial octrees or Fast Multipole (M2L) methods. We co-design (i) a zero-padding CSR-packed SoA layout with five CUDA-Graph-safe fused Triton kernels (64-wide Tensor Core tiles, zero host sync) and (ii) a 100% GPU multiblock BIRCH builder/flusher (2.53 us/tok) via matrix-free Cholesky-…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 长上下文 LLM 解码受 KV 缓存内存带宽约束，稀疏 KV 方法在漫射或长程上下文上损害困惑度与保真度，15-20% 预算以下尤其明显。</p>
+<p><strong>方法</strong> 借鉴 Barnes-Hut 树码与 N 体多极展开，提出训练无关、全 GPU 驻留的树码 BIRCH-TC：以连续、查询自适应的四层评估替代硬驱逐——精确源/近端 token、精确临界叶 P2P、谱四极（p=2）远场 M2P 修正与单极（p=0）近似，配套零填充 CSR 布局与五个融合 Triton 内核。</p>
+<p><strong>关键数字</strong> RTX 5090 上达 1760 GB/s（GDDR7 峰值 98.2%），256K 上下文较 cuDNN SDPA 快 7.37 倍；Qwen2.5-7B 128K 端到端 1.45x 加速，8.4%-8.6% KV 字节下 needle 检索 3/3（压缩 11.6-11.9 倍）；RULER 上 KL 较硬剪枝低 14.0-25.6 倍。</p>
+<p><strong>为什么值得看</strong> 把数值多极展开引入 KV 注意力实现亚线性解码，思路新颖、实测收益大。</p>
+<p><a href="https://arxiv.org/abs/2612.18616">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.18616">阅读原文 ↗</a></p>
 </body>
 </html>

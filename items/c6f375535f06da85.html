@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Dissecting NVIDIA Blackwell: Tensor Memory And The Limits Of Isolated Kernel Benchmarks</h1>
+<p class="meta-line">arXiv · 2026-12-09 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> Blackwell 新 Tensor Memory（TMEM）路径何时成为完整 ML 内核的瓶颈？隔离运行的内核基准能否预测推理中的真实性能？</p>
+<p><strong>方法</strong> 在 B200/GB200/B300/GB300 上用指令级探针、受控内核实验和服务引擎 GEMM 重放测量，统一按 TMEM 传输率 256 B/cycle/SM 子分区建模。</p>
+<p><strong>关键数字</strong> B200 上重放 Llama-3.1-8B 解码投影 GEMM，NVFP4 相对 BF16 加速比从隔离的 3.19x 降到 2.30x，引擎内实测 2.21x；经共享内存暂存输出可把受控 1-SM tile 的 prefill 时间降低 8-12%；降低锁定 SM 时钟会按比例削减 B200 的 L2 带宽。</p>
+<p><strong>为什么值得看</strong> 实证表明低精度基准必须复现部署时的工作集与时钟，对 GPU 内核评测方法有纠偏意义。</p>
+<p><a href="https://arxiv.org/abs/2612.19167">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.19167">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 长上下文推理既要持久事实可访问、又要丢弃被覆写的状态与关闭的草稿；但 append-only 注意力线性增长内存、固定尺寸递归有秩天花板、衰减注意力削弱持久事实。</p>
+<p><strong>方法</strong> Delta-Softmax Attention：给全注意力配键选择性擦除（阈值化余弦核），擦除容量随维度指数增长而持久事实零衰减；页面对齐内核与 Survival-Time RoPE 把训练期软衰减转为推理期物理删页；冻结模型用 Zero-LoRA 自蒸馏与选择性擦除强化学习（RLSE）适配。</p>
+<p><strong>关键数字</strong> Qwen3.5-9B 仅加 0.38% 参数，LongBench v2 得分 54.87% vs 全记忆 53.28%（2048MB）；262K token 状态压缩 12.0 倍至 689MB、0.0 B/tok；原生预训练中零困惑度差距移除过期页。</p>
+<p><strong>为什么值得看</strong> 常数内存下的无界召回且持久事实零衰减，理论加实测都亮眼。</p>
+<p><a href="https://arxiv.org/abs/2612.20844">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20844">阅读原文 ↗</a></p>
+</body>
+</html>

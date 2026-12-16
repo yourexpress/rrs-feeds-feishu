@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KVStripe: Load-Balanced Execution of Decode Attention in LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>KVStripe: Load-Balanced Execution of Decode Attention in LLM Serving</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 解码注意力每步读取的历史长度相差一个数量级以上；分片平衡工作，但物化部分结果、归约与按引擎期望布局交付的开销随片数增长，可能反而拖慢服务。</p>
+<p><strong>方法</strong> KVStripe：worker 级执行接口，每步发布一个范围映射、经引擎图运行时逐层对 KV 地址映射解析；证明在固定合并并行度下，公共页上限对任何随最大片、任务数与合并扇入非降的代理代价最优，规划退化为二分查找且与后端无关。</p>
+<p><strong>关键数字</strong> C550 上直接写入调用者输出布局使 40ms goodput 提高 10.08%/10.19%，复用物理页索引再加 3.88%/3.37%；跨 SGLang/FlashInfer（H20）、vLLM-Ascend（910C）、vLLM（C550）匹配重放 goodput 提升 2.97-4.24%/3.92-4.19%/11.94-12.11%；90% 达成率到达率区间从 [0.325,0.35) 移到 [0.475,0.50)，TPOT 截止从约 42ms 降到 20ms。</p>
+<p><strong>为什么值得看</strong> 把分片平衡与物化开销联合优化，多后端引擎实测提升显著。</p>
+<p><a href="https://arxiv.org/abs/2612.20395">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.20395">阅读原文 ↗</a></p>
+</body>
+</html>
