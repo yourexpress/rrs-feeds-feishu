@@ -22,9 +22,11 @@
 <h1>BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>本地 MoE 服务的动态右尺寸批处理</p>
-<blockquote><p>Self-hosted mixture-of-experts (MoE) models on consumer GPUs increasingly serve concurrent users and parallel agents. Because their weights exceed GPU memory, local engines keep only an expert cache on the GPU, where it competes with request state for memory. Decode throughput therefore peaks at an interior batch size that shrinks as contexts grow, and existing engines miss it: serial execution forfeits up to 6.35x decode throughput, and datacenter-style continuous batching loses up to 1.86x. We present BigRabbit, an offloaded MoE serving engine that keeps the batch right-sized throughout serving. BigRabbit rests on three ideas: (1) a performance model that predicts expert misses from only two workload parameters and provably has a unique optimal batch size; (2) an online learner that tracks this optimum, which we prove approximates an offline clairvoyant schedule without knowing future arrivals or output lengths; and (3) a CUDA virtual-memory pool that moves GPU memory between request state and the expert cache without copying, with surplus requests paused to host memory instead of recomputed. Across three consumer GPUs and MoE models from 35B to 320B parameters, BigRabbit average…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 消费级 GPU 自托管 MoE 服务并发用户/Agent 时，权重超显存、专家缓存与请求状态争内存，解码吞吐在内侧批大小达峰且随上下文增长而收缩，现有引擎常错过该峰值。</p>
+<p><strong>方法</strong> 提出 BigRabbit：性能模型仅用两个工作负载参数预测专家缺失并证明存在唯一最优批大小；在线学习器跟踪该最优（证明可近似离线先见调度）；CUDA 虚拟内存池不拷贝地移动请求状态与专家缓存内存，超额请求暂停到主机内存而非重算。</p>
+<p><strong>关键数字</strong> 串行执行损失最高 6.35x 解码吞吐、数据中心式连续批处理损失最高 1.86x；3 块消费级 GPU、35B–320B MoE 模型上验证。</p>
+<p><strong>为什么值得看</strong> 面向本地 MoE 服务的批处理与显存协同优化，直接提升个人/小规模部署的并发吞吐。</p>
+<p><a href="https://arxiv.org/abs/2612.22935">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.22935">阅读原文 ↗</a></p>
 </body>
 </html>

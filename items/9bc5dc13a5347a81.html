@@ -22,9 +22,11 @@
 <h1>ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>块扩散 LLM 的高吞吐服务</p>
-<blockquote><p>Block-diffusion large language models (dLLMs) generate text in fixed-size blocks whose denoising steps vary dynamically with token predictability. Because requests cross block boundaries far more often than they arrive or complete, serving engines that couple block transitions to an autoregressive per-step host scheduler face a dilemma. Isolating prompt rounds or locking batches to the slowest block wastes GPU compute. Rescheduling after every step instead stalls the GPU behind unhideable CPU scheduling round-trips. We present ChronoServe, a serving system that moves block transitions out of batch scheduling so the host scheduler intervenes only when requests arrive or complete. Between scheduling passes, the GPU executes multi-step intervals using three mechanisms. It co-batches prompt and denoising blocks in a uniform CUDA graph, runs in-place GPU block transitions over pre-leased KV pages, and keeps unfinished intra-block state in a GPU state table. Evaluated across six open block-diffusion models, ChronoServe achieves 2.23$\times$ higher multi-GPU peak throughput on average than LMDeploy and vLLM. Under online traffic, it expands serving capacity by up to 3.6$\times$ with sharp…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 块扩散 LLM 以固定大小块生成文本，去噪步数随 token 可预测性动态变化；请求跨块边界远多于到达/完成，把块转换耦合到自回归式逐步宿主调度会浪费算力或让 GPU 等 CPU 调度。</p>
+<p><strong>方法</strong> 提出 ChronoServe：把块转换移出批调度，宿主调度器只在请求到达或完成时介入；GPU 在多步间隔内用统一 CUDA graph 共批 prompt 与去噪块、在预租 KV 页上原地执行块转换、用 GPU 状态表保存未完成块内状态。</p>
+<p><strong>关键数字</strong> 6 个开源块扩散模型上，多 GPU 峰值吞吐平均比 LMDeploy 与 vLLM 高 2.23x；在线流量下服务容量最高扩 3.6x。</p>
+<p><strong>为什么值得看</strong> 首个把块转换与批调度解耦的块扩散服务系统，吞吐提升显著。</p>
+<p><a href="https://arxiv.org/abs/2612.21600">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.21600">阅读原文 ↗</a></p>
 </body>
 </html>

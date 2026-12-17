@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Every Willow Area Contiguous: Observations on Storage and Range Reconciliation</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Making Every Willow Area Contiguous: Observations on Storage and Range Reconciliation</h1>
+<p class="meta-line">arXiv · 2026-10-02 · 论文PDF</p>
+
+<blockquote><p>Willow is a data model for synchronisable hierarchical peer-to-peer data, while Earthstar is a distributed storage protocol and implementation project whose current v11 development uses Willow. Within a Willow namespace, Entries are described by three coordinates: subspace, hierarchical path, and timestamp. The specifications define both generic \texttt{3dRange}s and the more restricted notion of an \emph{Area}. Areas are not arbitrary three-dimensional boxes: the subspace is either one exact value or unrestricted, the path denotes a prefix cone, and only the timestamp is an ordinary interval. Two concrete implementations are analyzed as reference points: a TypeScript implementation maintaining three lexicographic coordinate orders over the Entry set, and a Rust implementation maintaining one subspace--path--timestamp order and filtering larger bounding scans when queries do not align with it. Both store one representative per logical Entry in each maintained coordinate index. In this design family, no lexicographic permutation of subspace, path, and timestamp makes every Willow Area contiguous, and even maintaining all six permutations leaves some Area shapes non-contiguous. This …</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.22983">阅读原文 ↗</a></p>
+</body>
+</html>

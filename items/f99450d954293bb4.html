@@ -22,9 +22,11 @@
 <h1>BOLT-KV: Rethinking KV Movement in Confidential LLM Serving</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>机密 LLM 服务中重新思考 KV 移动</p>
-<blockquote><p>Large language model (LLM) serving moves key-value (KV) caches between GPU and CPU memory to support long contexts and concurrent requests. While one request's cache moves in the background, other requests rely on small CPU--GPU transfers to continue decoding. Confidential computing (CC) protects data during execution and CPU--GPU communication, but can reduce transfer concurrency. On an H100 GPU with CC enabled, background KV movement reduces vLLM decoding throughput by roughly 30% relative to no movement, while the same background transfer workload leaves a non-CC comparison system near baseline. We identify two CC-associated interference modes: CUDA's legacy default stream can delay otherwise unrelated foreground operations, and bulk transfers can delay small transfers in the same direction even on separate streams. Foreground delay closely follows the time remaining until the active transfer completes, and stream isolation can shift the bottleneck to output readback. We present BOLT-KV, which removes avoidable legacy-stream coupling and divides selected KV movement into separately submitted, byte-bounded chunks. The resulting boundaries create opportunities for foreground work …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 机密计算（CC）开启时，GPU 上 KV 缓存移动会显著降低服务吞吐：H100 上后台 KV 移动使 vLLM 解码吞吐相对无移动下降约 30%，而非 CC 对比系统几乎不受影响。</p>
+<p><strong>方法</strong> 识别两类 CC 关联干扰模式（CUDA 传统默认流延迟无关前台操作；同向大块传输延迟小传输），提出 BOLT-KV：去除可避免的传统流耦合，把选定 KV 移动拆成独立提交、字节有界的块。</p>
+<p><strong>关键数字</strong> CC 开启时后台 KV 移动使 vLLM 解码吞吐下降约 30%；非 CC 系统近基线。</p>
+<p><strong>为什么值得看</strong> 针对机密 LLM 服务中被忽视的 KV 移动干扰给出低侵入修复，量化了 CC 的吞吐代价。</p>
+<p><a href="https://arxiv.org/abs/2612.22447">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.22447">阅读原文 ↗</a></p>
 </body>
 </html>

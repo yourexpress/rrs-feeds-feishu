@@ -22,9 +22,11 @@
 <h1>Improving Global SIMD Packing for Static Kernels with Irregular Memory Accesses</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>静态内核不规则内存访问的全局 SIMD 打包改进</p>
-<blockquote><p>Compilers exploit SIMD hardware by combining independent scalar operations into vector instructions, a technique known as superword-level parallelism (SLP) vectorization. In static kernels, whose sizes and subscripts are fixed at compile time, every address is known, yet non-contiguous and permuted accesses still make good packings hard to find. Mainstream compilers build packs greedily, one seed at a time, so an early profitable choice can rule out a better combination elsewhere in the kernel. Earlier research has explored other pack-selection strategies, lane-ordering algorithms, pattern matching for complex instructions, and global approaches that build and compare complete vectorizations. In this work, we implement Autovesk in MLIR and extend its global packing approach. Autovesk fully unrolls static kernels, groups scalar operations and memory accesses, and explores alternative packings to construct and cost complete vector graphs. Our implementation supports integer-linear-programming-based pack selection, dynamic-programming lane ordering, and the LLVM SLP cost model. We further introduce Autovesk+idiom, which recognizes instruction patterns that can be implemented using non…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 静态内核（编译期尺寸与下标固定）中非连续与置换访存使 SLP 向量化打包难以找到好组合；主流编译器贪心逐种子打包，早期有利选择可能排除别处更优的组合。</p>
+<p><strong>方法</strong> 在 MLIR 中实现 Autovesk 并扩展其全局打包方法：完全展开静态内核、分组标量运算与访存、探索备选打包并构造与评估完整向量图；支持 ILP 打包选择、动态规划 lane 排序与 LLVM SLP 成本模型；新增 Autovesk+idiom 识别可用非规范指令实现的模式。</p>
+<p><strong>关键数字</strong> 摘要未给出具体量化指标。</p>
+<p><strong>为什么值得看</strong> 以全局打包视角替代贪心打包，为不规则访存静态内核的 SIMD 向量化提供系统性方案。</p>
+<p><a href="https://arxiv.org/abs/2612.21880">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.21880">阅读原文 ↗</a></p>
 </body>
 </html>

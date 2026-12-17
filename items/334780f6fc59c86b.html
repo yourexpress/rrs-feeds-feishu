@@ -22,9 +22,11 @@
 <h1>Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>无损 KV 缓存卸载实现高效长上下文 LLM 服务</p>
-<blockquote><p>Long-context LLM inference rapidly exhausts GPU memory capacity as the KV cache grows with sequence length. While KV cache offloading can expand GPU memory capacity using host memory (i.e., hierarchical KV caching), the host-GPU interconnect bandwidth is the bottleneck. To overcome this, existing offloading systems propose to reduce the KV cache loading traffic via lossy sparsity or quantization. However, this can significantly hurt token generation quality. In this paper, we present Coda, an inference engine that co-designs self-speculative decoding with hierarchical KV caching, with the observation that self-speculative decoding with sparse attention can enable efficient, lossless offloading by keeping a small KV subset in GPU memory during drafting, and only loading the full KV cache from host memory once per verification pass. To best utilize the host-GPU interconnect link bandwidth with large KV cache transfers while keeping KV pages small for drafting accuracy, we design a log-structured KV cache that organizes GPU memory into large, page-aligned segments for coalesced DMA transfers. To eliminate bursty KV fetch traffic during verification, Coda develops a bandwidth-aware req…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 长上下文 LLM 推理的 KV 缓存随序列增长迅速耗尽显存；KV 卸载受主机-设备互连带宽瓶颈制约，现有系统用有损稀疏或量化降载流量，却明显损害生成质量。</p>
+<p><strong>方法</strong> 提出 Coda：把自推测解码与分层 KV 缓存协同设计——草稿阶段仅把小 KV 子集留在 GPU，验证阶段才从主机加载全量 KV 一次，实现无损卸载；日志结构 KV 缓存把 GPU 内存组织成大页对齐段做合并 DMA 传输；带宽感知请求调度消除验证期的突发取 KV 流量。</p>
+<p><strong>关键数字</strong> 摘要未给出具体量化指标。</p>
+<p><strong>为什么值得看</strong> 以「自推测 + 无损卸载」同时保住生成质量与长上下文服务能力，思路精巧。</p>
+<p><a href="https://arxiv.org/abs/2612.22688">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.22688">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>EmuSpMM: Emulating FP64 Sparse Matrix-Matrix Multiplication on AI-Centric Accelerators</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>AI 加速器上仿真 FP64 稀疏矩阵乘</p>
-<blockquote><p>Modern AI-centric accelerators shrink or omit native FP64 pipelines in favor of low-precision matrix engines, creating a hardware gap for double-precision sparse matrix-matrix multiplication (FP64 SpMM). FP64 emulation works well for dense matrix multiplication, but irregular SpMM amplifies memory traffic and can erase matrix-engine compute gains. We present EmuSpMM, a cross-architecture system that emulates FP64 SpMM on INT8 matrix engines for iterative scientific workloads on GPUs and NPUs. Our dual-level Roofline model captures both L2 and DRAM bandwidth limits and yields an O(1) heuristic that routes compute-bound matrices to emulation and memory-bound ones to native FP64 when available. EmuSpMM repacks each FP64 scalar into eight INT8 slices under shared exponents without inflating operand volume, streams active rows of B through a cyclic L2-cache ring to avoid DRAM round-trips, and shares dense tiles across grouped sparse rows in registers to clear the L2 ceiling. Across 1,227 large SuiteSparse matrices on NVIDIA RTX 4090 and 5090, EmuSpMM surpasses hardware FP64 peaks on 517 compute-bound matrices with 1.70x-2.27x geometric-mean speedups over native FP64 baselines under fixe…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 现代 AI 加速器缩减或省略原生 FP64 流水线，造成双精度稀疏矩阵乘（FP64 SpMM）的硬件缺口；FP64 仿真对稠密矩阵乘有效，但不规则 SpMM 放大访存流量、抹掉矩阵引擎计算收益。</p>
+<p><strong>方法</strong> 提出 EmuSpMM：在 INT8 矩阵引擎上仿真 FP64 SpMM（GPU/NPU）；双层 Roofline 模型捕获 L2 与 DRAM 带宽限制，O(1) 启发式把计算受限矩阵路由到仿真、访存受限矩阵路由到原生 FP64；FP64 标量按共享指数重打包为 8 个 INT8 切片，循环 L2 缓存环流式搬运活跃行 B，寄存器共享稠密 tile。</p>
+<p><strong>关键数字</strong> 1227 个 SuiteSparse 大矩阵、RTX 4090/5090 上，517 个计算受限矩阵超过硬件 FP64 峰值，相对原生 FP64 基线几何平均加速 1.70x–2.27x。</p>
+<p><strong>为什么值得看</strong> 为无 FP64 硬件的设备提供高效 SpMM 仿真路径，计算与访存两侧都给出工程解法。</p>
+<p><a href="https://arxiv.org/abs/2612.22735">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.22735">阅读原文 ↗</a></p>
 </body>
 </html>

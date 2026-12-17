@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashFix: Live Failure Recovery for Distributed Training via Node Hot-Swapping</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>FlashFix: Live Failure Recovery for Distributed Training via Node Hot-Swapping</h1>
+<p class="meta-line">arXiv · 2026-12-15 · 论文PDF / 每日精选</p>
+
+<p>分布式训练节点热替换在线故障恢复</p>
+<blockquote><p>This paper presents FlashFix, a failure recovery system for large-scale training that fails over to hot standbys instead of restarting the job. Existing systems reduce the cost of either checkpointing training state or restarting the training job. Yet each failure still leaves tens of thousands of GPUs stalled for minutes. FlashFix avoids both costs by keeping up-to-date training replicas on the standby nodes that operators already provision, and by failing over to them. To keep the replicas up to date, FlashFix uses SmartNICs to mirror reduced gradients to the standbys off the GPUs' critical path, so that each standby applies the same optimizer updates as the training nodes. A failure that interrupts a step, however, can leave the standby and the surviving nodes with inconsistent training state. FlashFix exploits the reversibility of optimizers such as Adam to undo the interrupted step and return all nodes to a consistent state. It hot-swaps the standby into the running job, repairing only the peer connections affected by the failure. Training thus resumes at full capacity without restoring a checkpoint or restarting the job. Across six vision and language models, FlashFix recover…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.24905">阅读原文 ↗</a></p>
+</body>
+</html>

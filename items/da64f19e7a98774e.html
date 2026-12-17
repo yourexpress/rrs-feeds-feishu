@@ -22,9 +22,11 @@
 <h1>SSN++: Layerwise Subspace Networks for Low-Bandwidth Pipeline Training</h1>
 <p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
 
-<p>分层子空间网络 SSN++ 实现低带宽流水线训练</p>
-<blockquote><p>Subspace networks (SSNs) make pipeline-parallel training communication-efficient by constraining every layer to write into one shared low-dimensional subspace. This ensures lossless compression of activations and gradients at pipeline boundaries. This shared subspace, however, limits the expressivity of the model, and with it the loss an SSN can reach relative to an uncompressed transformer. We propose SSN++, which removes this constraint without additional communication. We let each layer, attention and the MLP within it, and each group of their hidden features write into a subspace of its own. Together, these exceed the rank of the shared subspace at equal parameters. We add learned gates that choose what each layer passes on, and we introduce a norm-preserving orthogonal transform that losslessly transports each compressed activation from one layer's subspace into the next. Because the compressed activations of preceding tokens have already crossed the boundary, we also decode each layer's input from them with a learned causal filter, raising its rank beyond one subspace. We also show that the random subspaces of SSNs and SSN++ spread activations like rotation-based quantisers, …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 子空间网络（SSN）让每层写入共享低维子空间以保证流水线边界无损压缩，但共享子空间限制模型表达力，抬高相对未压缩 transformer 可达到的 loss。</p>
+<p><strong>方法</strong> 提出 SSN++：每层（含 attention 与 MLP 及其隐藏特征组）写入各自子空间，合计秩超过等参数共享子空间；学习门控选择传递内容；范数保持正交变换把压缩激活无损搬运到下一层子空间；学习因果滤波器解码每层输入。</p>
+<p><strong>关键数字</strong> 摘要未给出具体量化指标。</p>
+<p><strong>为什么值得看</strong> 在不增加通信的前提下解除 SSN 表达力约束，为低带宽流水线训练提供新自由度。</p>
+<p><a href="https://arxiv.org/abs/2612.20447">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.20447">阅读原文 ↗</a></p>
 </body>
 </html>

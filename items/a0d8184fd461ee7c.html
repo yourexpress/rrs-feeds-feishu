@@ -22,9 +22,11 @@
 <h1>Eidolon: Accelerating OS Agent Serving with Speculative Action Execution</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>投机动作执行加速 OS Agent 服务</p>
-<blockquote><p>OS agents, also known as computer-use agents, drive desktop applications through a sequential loop that waits for desktop execution at each step. Existing optimizations accelerate model inference or interleave concurrent tasks, improving throughput without reducing desktop execution time. Our key insight is that although thinking tokens dominate policy generation, the next GUI action can often be determined by the current screenshot and history before thinking completes. Based on this insight, we present Eidolon, an OS agent serving system that hides desktop execution latency by overlapping speculative action execution with ongoing policy thinking. Eidolon co-designs two components. First, DraftCore piggybacks activated-LoRA drafters onto the policy's frozen weights and prefix KV cache to generate candidate actions early with minimal decoding overhead. Second, MirrorDesk introduces a new OS primitive, dfork (desktop fork), to isolate speculative execution until policy verification by directly reusing the shared guest kernel and duplicating only desktop processes and their associated state via copy-on-write. Evaluations on OSWorld show that Eidolon speeds up step execution by up to …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> OS Agent（computer-use）逐步等待桌面执行，现有优化只加速模型推理或并行任务，不减少桌面执行时间。</p>
+<p><strong>方法</strong> 关键洞察：思考 token 主导策略生成，但下一步 GUI 动作常可在思考完成前由当前截图+历史确定。提出 Eidolon：DraftCore 把激活 LoRA 草稿器挂到策略冻结权重与前缀 KV 缓存上，提前低开销生成候选动作；MirrorDesk 引入 dfork（desktop fork）OS 原语，复用共享客户内核、仅以 COW 复制桌面进程及其状态来隔离投机执行。</p>
+<p><strong>关键数字</strong> OSWorld 上逐步执行最高加速（摘要截断，具体数值未见）。</p>
+<p><strong>为什么值得看</strong> 把投机执行从模型层扩展到桌面执行层，为 OS Agent 服务延迟隐藏提供新思路。</p>
+<p><a href="https://arxiv.org/abs/2612.21689">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.21689">阅读原文 ↗</a></p>
 </body>
 </html>

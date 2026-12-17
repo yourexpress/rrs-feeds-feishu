@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNMSearch: Residency-Preserving Whole-Program Compilation for Compute-Near-Memory Systems</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>CNMSearch: Residency-Preserving Whole-Program Compilation for Compute-Near-Memory Systems</h1>
+<p class="meta-line">arXiv · 2026-12-15 · 论文PDF / 每日精选</p>
+
+<p>近内存计算保持驻留性的整程序编译</p>
+<blockquote><p>Compute-near-memory (CNM) systems place compute units next to DRAM banks, and memory vendors now build them, from UPMEM's PIM-enabled DIMMs to Samsung's AxDIMM and SK hynix's AiMX. Their advantage over the host CPU depends off how much of an operator's data is already resident on the compute units that execute it, because sending that data to the device is no faster than the CPU reading it from memory. Existing compilers decide offloading separately from core allocation, and most of them tune each operator in isolation, overlooking opportunities to retain data across operators. As a result, weights may be evicted and redistributed between consecutive operators, introducing data transfers that can outweigh the benefits of computation near memory. We present CNMSearch, an MLIR-based compiler that jointly allocates device cores across the entire program, enables operators to share core groups to keep their weights resident, and offloads operators only when doing so is beneficial under the resulting allocation. To make this practical, CNMSearch estimates the latency of each operator at every core count without running it off the device, by searching a schedule space derived from the op…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.24197">阅读原文 ↗</a></p>
+</body>
+</html>

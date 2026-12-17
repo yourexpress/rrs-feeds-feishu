@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client-Side Measurement of Free-Tier LLM Inference: Server-Side TTFT Tails and Reasoning Overhead across Three Providers</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Client-Side Measurement of Free-Tier LLM Inference: Server-Side TTFT Tails and Reasoning Overhead across Three Providers</h1>
+<p class="meta-line">arXiv · 2026-09-30 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 免费级 LLM 推理服务的稳定性难以从客户端量化，早期「白天比夜间差」的结论可能是配额假象。</p>
+<p><strong>方法</strong> 2026-09-25 至 09-29 客户端探针采样 6604 次（每 3 分钟一次；Groq gpt-oss-20b、Gemini flash-lite、Mistral ministral-3b），对三家服务的 429 拒绝做配额归因，区分客户端耗尽可能与服务端容量问题。</p>
+<p><strong>关键数字</strong> Groq 36.2% 拒绝源于探针自身 token 配额超限 1.52x；Gemini 23.6% 为免费档请求配额按日耗尽可能；Mistral 唯一 1 次 429 属真实服务端容量不足；09-28 Gemini 出现 107 个 5xx、11 次超时、71 个慢样本的 5xx 风暴（峰值 06:00–09:00 PDT）。</p>
+<p><strong>为什么值得看</strong> 作者显式撤回此前标题结论并公开归因方法：评测免费推理服务前必须先排除配额污染，方法论价值高。</p>
+<p><a href="https://arxiv.org/abs/2612.22965">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.22965">阅读原文 ↗</a></p>
+</body>
+</html>

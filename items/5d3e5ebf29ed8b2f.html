@@ -22,9 +22,11 @@
 <h1>SHORE: Parallel Decoding of Masked Diffusion LLMs under Spatial Uncertainty</h1>
 <p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
 
-<p>空间不确定下掩码扩散 LLM 的并行解码</p>
-<blockquote><p>Masked diffusion large language models (dLLMs) generate tokens in parallel by iteratively unmasking a response canvas within a fixed forward-pass budget. Abandoning left-to-right order introduces spatial uncertainty over where a response ends and which masked slots can be committed together. Ranking slots independently can cause premature truncation and same-pass repetition, whereas fixed blocks restrict lookahead and static positional schedules remain sensitive to canvas length. We propose SHORE, a training-free decoder that addresses both global boundary and local positional uncertainty without extra forward passes. Globally, change-point horizon pacing separates active content from tail padding, scales per-pass quotas by entropy, and reopens premature stops within budget. Locally, readout-aligned footprint repulsion spaces out uncertain near-duplicates without delaying confident adjacent tokens. At 64 passes, SHORE improves mean accuracy over the strongest baseline across four math and code benchmarks by 14.77 percentage points on LLaDA-8B and 17.54 on Dream-7B. It remains robust across the tested canvas lengths, transfers directly to Chinese math, and adapts to base models thro…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 掩码扩散 LLM 并行生成 token 时存在空间不确定性：响应终点在哪、哪些掩码槽可同时提交；独立排序槽位导致过早截断与同遍重复，固定块又限制前瞻。</p>
+<p><strong>方法</strong> 提出训练无关解码器 SHORE：全局上以变点地平线节奏区分活动内容与尾部填充、按熵缩放每遍配额、预算内重开过早停止；局部上用读出对齐足迹排斥分散近重复 token，全程不增加前向遍数。</p>
+<p><strong>关键数字</strong> 64 遍时在 4 个数学/代码基准上相对最强基线平均准确率提升：LLaDA-8B 14.77 个百分点、Dream-7B 17.54；对画布长度稳健、可直接迁移中文数学。</p>
+<p><strong>为什么值得看</strong> 不增加前向遍数即解决扩散 LLM 的边界与位置不确定性，直接提升并行解码质量。</p>
+<p><a href="https://arxiv.org/abs/2612.20394">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.20394">阅读原文 ↗</a></p>
 </body>
 </html>

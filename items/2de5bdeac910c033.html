@@ -22,9 +22,11 @@
 <h1>AgentTax: Understanding AI Coding Agents as an Emerged Systems Workload</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>AI 编码 Agent 作为新兴系统工作负载</p>
-<blockquote><p>AI coding agents turn a user's goal into commands, file edits, and job submissions. They have thus become users of shared computer systems, which were designed for humans working at a terminal. A human's pace kept repeated operations on these systems cheap, but agents work much faster. We define the agent tax as the extra load that an agent puts on a shared system beyond what its task requires. We measured the agent tax on a production high-performance computing cluster by joining 26 days of eBPF traces from all eight login nodes with Slurm accounting records. During this period, 33% of login-node users ran an agent, and jobs submitted by agents used 41% of the cluster's GPU-hours. We find that agents add load to every shared component, mostly through operations that were cheap at a human's pace. Agents leave idle sessions holding DRAM on shared hosts, poll the scheduler for job status, repeatedly scan shared storage, request more resources than their jobs use, and repeat mistakes that were already fixed. For example, per active user-day, agents query the scheduler 18 times as often as humans and scan shared storage 41 times as often. These behaviors follow from how agents work, so…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> AI 编码 Agent 把用户目标变成命令、文件编辑与作业提交，以远超人类的节奏使用为人类设计的共享系统，带来超出任务需求的额外负载（agent tax）。</p>
+<p><strong>方法</strong> 在生产 HPC 集群上，将 8 个登录节点 26 天的 eBPF 追踪与 Slurm 记账记录关联分析，量化 Agent 对共享系统的附加负载。</p>
+<p><strong>关键数字</strong> 期间 33% 登录节点用户运行 Agent；Agent 提交的作业占集群 GPU 时长的 41%；每活跃用户日，Agent 查询调度器频率为人类的 18 倍、扫描共享存储 41 倍。</p>
+<p><strong>为什么值得看</strong> 首个系统量化「Agent 税」的工作，揭示多智能体时代共享系统设计的缺口与成本。</p>
+<p><a href="https://arxiv.org/abs/2612.22614">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.22614">阅读原文 ↗</a></p>
 </body>
 </html>

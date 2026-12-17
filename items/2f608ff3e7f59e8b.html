@@ -22,9 +22,11 @@
 <h1>AdaptRA: Adaptive ILP-based Heterogeneous CGRA sizing</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>自适应 ILP 异构 CGRA 规模配置</p>
-<blockquote><p>Heterogeneous coarse-grained reconfigurable arrays (CGRAs) reduce power and area by keeping in each processing element only the functional units that the target kernels need. The challenge is deciding how many units of each class to keep, and REVAMP, an established method, answers it by giving each class a share of the array proportional to its share of the kernels' operations. However, this makes it orthogonal to the throughput. As a result, the rule can keep too many or too few units. Instead, we size units from what each kernel requires at its target throughput. Each kernel becomes a short list of unit counts, and a small integer linear program (ILP) selects the cheapest array that serves all of them. Kernel rewrites adapt the ILP by alternative unit counts, and a unit-cost model fitted to synthesized designs ranks the candidates with 3.7% average error. We measure every final design after place and route on three CGRA architectures and nine benchmark suites. We demonstrate that our adaptive ILP sizing method removes 2.7x as much cost as the REVAMP method (12.0 against 4.5 points) and is cheaper in all 9 suites.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 异构 CGRA 让每个处理单元只保留目标内核所需功能单元，难点是每类单元留多少；REVAMP 按操作占比分配，与吞吐正交，可能留多或留少。</p>
+<p><strong>方法</strong> 从每个内核在其目标吞吐下所需单元数出发：每个内核变成短单元计数列表，小整数线性规划（ILP）选出满足全部内核的最便宜阵列；内核重写提供备选计数，拟合合成设计的单位成本模型排序候选。</p>
+<p><strong>关键数字</strong> 成本模型平均误差 3.7%；3 个 CGRA 架构、9 个基准套件上，AdaptRA 移除成本为 REVAMP 的 2.7x（12.0 vs 4.5 分），且 9 套件全部更便宜。</p>
+<p><strong>为什么值得看</strong> 以吞吐为导向的 CGRA 规模配置显著优于按操作占比的既有方法，落地于布线后实测。</p>
+<p><a href="https://arxiv.org/abs/2612.21915">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.21915">阅读原文 ↗</a></p>
 </body>
 </html>

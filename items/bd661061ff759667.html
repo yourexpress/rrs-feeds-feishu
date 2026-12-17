@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a weight editor still identify its target after quantization?</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Can a weight editor still identify its target after quantization?</h1>
+<p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 语言模型压缩后可能保留全部被测答案，却丢失权重编辑器定位「该更新谁」所需的信息。</p>
+<p><strong>方法</strong> 研究「按前次指派识别员工」的修正场景：把站点计数编码进单一既有投影，证明跨距条件下秩一扰动可在固定转录保持所有 logit 的同时改变推断计数；提出整数唯一性检验与存储期计数浓缩的 worst-case 界，并用直接读出与存储反射两种读出方式在量化模型上验证。</p>
+<p><strong>关键数字</strong> 48 个新面板上，Qwen2.5-3B-Instruct 四比特舍入后直接读出恢复全部决策三元组；SmolLM2-135M-Instruct 上坐标探针 48/48 面板通过（稠密探针 0 面板），29 个面板两移动者答案均正确。</p>
+<p><strong>为什么值得看</strong> 揭示量化与模型编辑能力的隐秘冲突，对部署后持续维护模型权重的人重要。</p>
+<p><a href="https://arxiv.org/abs/2612.23086">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.23086">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bundle Within, Hand Off Across: Decision Ownership for LLM Kernel Optimization</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Bundle Within, Hand Off Across: Decision Ownership for LLM Kernel Optimization</h1>
+<p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> LLM Agent 写 GPU 内核时每步优化只被单一速度提升指标评判，决策无清晰归属：自由范围 Agent 一次混合多项改动难以归因，分阶段 Agent 无法跟踪随优化移动的瓶颈。</p>
+<p><strong>方法</strong> 提出决策归属原则并实现 MEAKO（内核优化专家混合）：调优决策按优化方向分属专属专家（各自 profile 过滤器、playbook、私有记忆），方向内相关改动合为一次编辑；搜索决策归 LLM 路由器，从动态池选内核并在方向间交接；规则化进度监视器控制探索模式。</p>
+<p><strong>关键数字</strong> KernelBench + NVIDIA A100 上评估（摘要截断，未给出具体数值）。</p>
+<p><strong>为什么值得看</strong> 为 Agent 内核优化引入清晰的决策归属与交接机制，缓解改动归因难与瓶颈漂移问题。</p>
+<p><a href="https://arxiv.org/abs/2612.23217">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.23217">阅读原文 ↗</a></p>
+</body>
+</html>

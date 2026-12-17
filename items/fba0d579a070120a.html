@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Far Must Gradients Travel in Fast-Weight Language Models?</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>How Far Must Gradients Travel in Fast-Weight Language Models?</h1>
+<p class="meta-line">arXiv · 2026-12-14 · 论文PDF</p>
+
+<blockquote><p>Linear-time fast-weight language models compress context into a fixed $O(1)$ inference state, yet standard training backpropagates across all $L$ tokens, incurring $O(L)$ activation memory or multi-pass checkpointing. We ask how far temporal gradients must travel when exact forward memory crosses $C$-token chunks while backward gradients stop at chunk boundaries via \texttt{stop\_gradient}. Under this decoupled regime (\textbf{DUCK}: \textbf{D}ecoupled \textbf{U}pdates for \textbf{C}hunkwise \textbf{K}ey-Value Memory), zero cross-chunk Jacobians enable single-pass streaming accumulation (\textbf{Stream $O(1)$}) with activation memory constant in $L$. On FineWeb-Edu ($10\text{M}$--$125\text{M}$ parameters, up to $500\text{M}$ tokens, $L=2048$) and 3-seed MQAR, we find: (1) truncation cost falls with $C \in \{64,128,256\}$ at $45\text{M}$ ($+8.8\% \to +3.6\% \to +1.0\%$) and $125\text{M}$ ($+9.1\% \to +3.9\% \to +1.1\%$); (2) post-boundary evaluation ($\text{pos} \ge 1024$) confirms confound-free decay ($+14.9\% \to +1.2\%$, $C=64$--$512$); (3) 3-seed $500\text{M}$-token runs separate $C=64$ ($+11.9\%$) from $C=128$ ($+2.5\%$); (4) decoupling transfers to RetNet, GLA, Additive DUCK, …</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.23341">阅读原文 ↗</a></p>
+</body>
+</html>

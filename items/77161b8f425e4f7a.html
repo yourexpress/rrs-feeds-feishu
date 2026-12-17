@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixture-of-Quants: Hosting High-Precision LLMs at Low-Precision Memory Bandwidth</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Mixture-of-Quants: Hosting High-Precision LLMs at Low-Precision Memory Bandwidth</h1>
+<p class="meta-line">arXiv · 2026-10-08 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 单用户 LLM 服务受内存带宽约束：每生成一个 token 都要读全量权重；4-bit 量化带宽减半但可测地损害推理质量。</p>
+<p><strong>方法</strong> 提出 Mixture-of-Quants（MoQ）：默认按 4-bit 解码，仅当 top-2 softmax 差值低于阈值时用 8-bit 权重重算该 token；8-bit 存为 4-bit 平面 + 4-bit 残差，存储与 8-bit 同大，但多数 token 只读 4-bit。</p>
+<p><strong>关键数字</strong> 3 个 27B–31B 架构、约 30 万打分位置上，margin 预测 4/8-bit 分歧 AUROC 0.93–0.95，捕获 80% 分歧、升级 12%–16% 位置；SuperGPQA 上升级 31% token 使准确率从 57.2% 升至 58.9%。</p>
+<p><strong>为什么值得看</strong> 用软信号按需升级精度，直接缓解带宽瓶颈与推理质量的矛盾，思路新颖且结果扎实。</p>
+<p><a href="https://arxiv.org/abs/2612.23031">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.23031">阅读原文 ↗</a></p>
+</body>
+</html>

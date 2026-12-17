@@ -22,9 +22,11 @@
 <h1>The Cost of Pruning Looped Language Models</h1>
 <p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
 
-<p>循环语言模型剪枝的代价研究</p>
-<blockquote><p>Looped language models apply a shared block of layers several times, keeping parameter count small but increasing inference cost. Weight sharing allows two pruning options: running fewer loops (loop removal) or skipping layers in only some loops (layer pruning). We compare both without recovery training at equal saved computation (the share of skipped layer runs, each a single pass through one layer). Loop removal costs far less than layer pruning. We study two families trained to loop (Ouro-1.4B/2.6B and Huginn-0125) and Qwen3-4B/8B, both standard and with a loop added without training. We select layers to prune using fixed schedules and three criteria: block influence, perplexity (PPL), and Taylor+. At 25% saved computation, loop removal lowers the mean score over seven benchmarks by 0.1 to 1.4 points, versus 14 to 42 points for layer pruning in almost all cases. The performance loss from layer pruning depends on which loops are pruned and whether the loop settles (each pass changing the state less than the last). In Ouro, whose loop does not settle, this loss accumulates across loops; in Huginn, whose loop settles, it comes mainly from pruning the final loops. The main exception…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 循环语言模型共享层块、参数少但推理开销随循环增加；剪枝存在两种选项：减少循环次数（loop removal）或只在部分循环跳层（layer pruning）。</p>
+<p><strong>方法</strong> 在等节省计算（跳过层运行的占比）下比较两种方式且不做恢复训练；用固定调度 + 块影响力/PPL/Taylor+ 三个准则选层；研究对象含 Ouro-1.4B/2.6B、Huginn-0125 及 Qwen3-4B/8B（含无训练加循环变体）。</p>
+<p><strong>关键数字</strong> 节省 25% 计算时，loop removal 使 7 个基准平均分下降 0.1–1.4 分，而 layer pruning 在几乎所有情形下降 14–42 分。</p>
+<p><strong>为什么值得看</strong> 结论明确：循环模型剪枝应优先砍循环而非跳层，直接指导部署期压缩决策。</p>
+<p><a href="https://arxiv.org/abs/2612.20448">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.20448">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIA: Runtime-Reconfigurable Access to Model Internals in LLM Inference Engines</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>MIA: Runtime-Reconfigurable Access to Model Internals in LLM Inference Engines</h1>
+<p class="meta-line">arXiv · 2026-09-30 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> LLM/Agent 大规模部署需要推理引擎在单批次内支持对不同层、token、向量的异构内部访问请求，现有引擎难以同时满足吞吐、写访问、模型支持与内部类型。</p>
+<p><strong>方法</strong> 提出 MIA，vLLM 原生插件：Scheduler 每步按批次决定每个请求读/写什么并生成路由条目；GPU 重放 CUDA graph 按条目读写；Courier 后台把产物搬离 GPU，随模型自身输出一起返回。</p>
+<p><strong>关键数字</strong> 开放到达流量下以近原生效率捕获并操控模型内部（摘要未给出具体数值）。</p>
+<p><strong>为什么值得看</strong> 面向推理时监控与干预（可解释性、安全控制）的基础设施方案，补足主流引擎对异构内部请求支持的空缺。</p>
+<p><a href="https://arxiv.org/abs/2612.22967">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.22967">阅读原文 ↗</a></p>
+</body>
+</html>

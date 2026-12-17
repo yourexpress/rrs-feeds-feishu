@@ -22,9 +22,11 @@
 <h1>What to Measure When Allocating Precision in MoE Models</h1>
 <p class="meta-line">arXiv · 2026-12-13 · 论文PDF / 每日精选</p>
 
-<p>MoE 模型精度分配应度量什么</p>
-<blockquote><p>Mixed-precision quantization reduces memory in mixture-of-experts (MoE) models, but directly evaluating every precision assignment is intractable. Existing methods therefore sum single-module output distortions to score an allocation. While this additive scoring accurately ranks allocations in dense models, it can fail in MoE models---even when each expert's distortion is measured exactly under standard routing. Surprisingly, freezing the original routing during single-expert measurement predicts joint distortion far better. To understand why and determine what signal should guide allocation, we introduce an analytical framework for MoE quantization distortion. Specifically, we decompose joint distortion exactly into fixed-route distortion along the original routing path and a signed routing residual from changes in expert selection. This decomposition reveals two findings. First, routing residuals of individual experts exhibit strong negative interactions and largely cancel among experts, so including them in an additive score can degrade allocation rankings. Second, at low precision, the fixed-route component dominates joint distortion and closely preserves its ranking across all…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 混合精度量化 MoE 时逐一评估每个精度分配不可行，现有方法累加单模块输出失真打分；该做法在稠密模型上有效，在 MoE 中却可能失效（即使单专家失真测得精确）。</p>
+<p><strong>方法</strong> 建立 MoE 量化失真分析框架：把联合失真精确分解为原路由路径上的固定路由失真 + 专家选择变化带来的带符号路由残差；分析路由残差相互作用与固定路由分量在不同精度下的主导性。</p>
+<p><strong>关键数字</strong> 关键发现：路由残差在专家间强负相关、大体相互抵消，纳入累加分会劣化分配排序；低精度下固定路由分量主导联合失真并保持排序（摘要未给出具体数值）。</p>
+<p><strong>为什么值得看</strong> 给出 MoE 精度分配「该度量什么」的第一性解释，纠正从稠密模型直接迁移的常见做法。</p>
+<p><a href="https://arxiv.org/abs/2612.20436">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.20436">阅读原文 ↗</a></p>
 </body>
 </html>
