@@ -22,9 +22,11 @@
 <h1>CNMSearch: Residency-Preserving Whole-Program Compilation for Compute-Near-Memory Systems</h1>
 <p class="meta-line">arXiv · 2026-12-15 · 论文PDF / 每日精选</p>
 
-<p>近内存计算保持驻留性的整程序编译</p>
-<blockquote><p>Compute-near-memory (CNM) systems place compute units next to DRAM banks, and memory vendors now build them, from UPMEM's PIM-enabled DIMMs to Samsung's AxDIMM and SK hynix's AiMX. Their advantage over the host CPU depends off how much of an operator's data is already resident on the compute units that execute it, because sending that data to the device is no faster than the CPU reading it from memory. Existing compilers decide offloading separately from core allocation, and most of them tune each operator in isolation, overlooking opportunities to retain data across operators. As a result, weights may be evicted and redistributed between consecutive operators, introducing data transfers that can outweigh the benefits of computation near memory. We present CNMSearch, an MLIR-based compiler that jointly allocates device cores across the entire program, enables operators to share core groups to keep their weights resident, and offloads operators only when doing so is beneficial under the resulting allocation. To make this practical, CNMSearch estimates the latency of each operator at every core count without running it off the device, by searching a schedule space derived from the op…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 近内存计算的优势取决于数据在计算单元上的驻留；现有编译器把卸载决策与核分配分开、逐算子独立调优，权重被逐出重分布。</p>
+<p><strong>方法</strong> CNMSearch——MLIR 编译器：跨整个程序联合分配设备核、允许算子共享核组保持驻留、仅在有收益时卸载；用成本模型估算各核数延迟。</p>
+<p><strong>关键数字</strong> UPMEM 真实系统上单算子内核比逐候选实测的 ATiM 自动调优平均快 11%；端到端 transformer 上最高比主机快 1.30×（平均 1.1×），而 OptiPIM 仅 0.11× 主机速度。</p>
+<p><strong>为什么值得看</strong> 整程序视角解决 CNM 数据驻留问题，同时优于逐算子调优与整层方案。</p>
+<p><a href="https://arxiv.org/abs/2612.24197">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.24197">阅读原文 ↗</a></p>
 </body>
 </html>

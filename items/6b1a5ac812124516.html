@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving</h1>
+<p class="meta-line">arXiv · 2026-12-16 · 论文PDF / 每日精选</p>
+
+<p>EvoDP：解耦 LLM 服务的容量与前缀感知解码 rank 调度</p>
+<blockquote><p>In prefill/decode (P/D) disaggregated LLM serving, data-parallel attention (DPA) partitions a decode instance into multiple ranks, each managing an independent, finite key-value (KV) cache. Greedy prefix affinity can exhaust memory on popular ranks and trap requests in local allocation queues, while load-only balancing sacrifices cached prefixes and re-transfers KV state. We present EvoDP, an intra-instance decode rank scheduler that delivers capacity-safe admission, high prefix reuse, and balanced multi-rank execution. EvoDP gates admission at the controller against asynchronous worker capacity, scores bounded preferred ranks by locality and multi-resource workload, and coordinates cross-rank spill with targeted queue-head protection. We evaluate EvoDP on GLM-5.3 across three prefill nodes and two decode nodes (40 H200 GPUs). On production trace replay, EvoDP cuts logical KV traffic by 45.6% and raises 4 s TTFT goodput by 3.9% over token-count balancing, while lowering TTFT p99 by 44.6% against cache-aware routing. Under decode memory pressure, EvoDP raises 4 s TTFT attainment to 92.0% (vs. 84.3% on token-count balancing and 61.5% on cache-aware routing) while reducing TTFT p99 by…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.26085">阅读原文 ↗</a></p>
+</body>
+</html>

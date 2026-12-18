@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploring Hardware Support for Ternary LLMs in CPUs</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Exploring Hardware Support for Ternary LLMs in CPUs</h1>
+<p class="meta-line">arXiv · 2026-12-15 · 论文PDF</p>
+
+<p>CPU 三值 LLM 硬件支持探索</p>
+<blockquote><p>Large Language Models (LLMs) are becoming increasingly ubiquitous. However, their continuously growing number of parameters imposes severe demands on memory capacity and bandwidth. One of the most effective techniques to reduce this footprint is weight quantization, with ternary models representing one of the most aggressive approaches. Ternary models use weights in the set {-1, 0, 1} (equivalent to about 1.58 bits per weight). While most hardware proposals target standalone FPGA or ASIC accelerators, current general-purpose processors natively support instructions that can accelerate these kinds of workloads. However, most accelerator proposals work with values down to only 8 bits, forcing software inference engines to unpack quantized weights before computation. In this work, we evaluate the implementation of a lightweight, dedicated functional unit (FU) in an open-source, in-order RISC-V processor (Rocket) that can natively execute single-cycle SIMD dot products on packed ternary weights via a custom instruction. Our implementation spans the full stack from Chisel RTL to the bitnet.cpp/llama.cpp inference framework. At the kernel level (ggml vec dot i2 i8 s), FPGA prototyping vi…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.25365">阅读原文 ↗</a></p>
+</body>
+</html>

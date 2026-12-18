@@ -22,9 +22,11 @@
 <h1>CAPE-MoE: Context-Adaptive Pooling of Experts for On-Device Language Models</h1>
 <p class="meta-line">arXiv · 2026-12-15 · 论文PDF / 每日精选</p>
 
-<p>端侧语言模型上下文自适应专家池化</p>
-<blockquote><p>On-device models still lag behind frontier large language models, particularly on smartphones constrained by DRAM capacity, bandwidth, computation, and power. Coarse-grained subnetwork selection and dynamic expert loading enable larger models under tight memory budgets, but fixed subnetworks can compromise quality by limiting token-level routing, while dynamic loading incurs weight-transfer overhead during prefill and decoding. We propose CAPE-MoE (Context-Adaptive Pooling of Experts), which constructs a shared expert pool for each segment. The router retains the anchor token's top-ranked experts and selects the remaining candidates by combining the anchor's scores with the preceding segment's mean routing probabilities. Each token then selects its own subset of experts from the pool. At the SwiftKV boundary, a second routing stage uses representations updated by preceding MoE layers to select experts for subsequent layers. SwiftKV constructs their KV caches from the same boundary representations, reducing prefill computation while retaining full-depth decoding. At matched expert-weight traffic per generated token, CAPE-MoE outperforms Static S-MoE (S=16) on six of seven benchmarks…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 端侧模型受手机 DRAM 容量、带宽、算力与功耗限制；粗粒度子网络牺牲路由质量，动态专家加载又带来权重传输开销。</p>
+<p><strong>方法</strong> CAPE-MoE：每段构建共享专家池，路由保留锚点 token 的 top 专家并结合上一段平均路由概率选其余候选，每个 token 自选子集；SwiftKV 边界处第二级路由选专家。</p>
+<p><strong>关键数字</strong> 匹配专家权重流量下，300B token 预训练后 7 个基准中 6 个超过 Static S-MoE（S=16），指令微调后 6 个全超，理论解码吞吐相当。</p>
+<p><strong>为什么值得看</strong> 端侧 MoE 在固定内存预算内兼顾路由质量与开销，直接面向手机等受限设备部署。</p>
+<p><a href="https://arxiv.org/abs/2612.24005">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.24005">阅读原文 ↗</a></p>
 </body>
 </html>

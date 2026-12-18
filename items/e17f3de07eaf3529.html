@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid Inference: Serving LLMs on Local GPUs with SLO-Aware Remote Offloading</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Hybrid Inference: Serving LLMs on Local GPUs with SLO-Aware Remote Offloading</h1>
+<p class="meta-line">arXiv · 2026-12-16 · 论文PDF / 每日精选</p>
+
+<p>Nimbus：本地 GPU 推理与 SLO 感知远程卸载的混合推理路由器</p>
+<blockquote><p>Demand for large language model (LLM) inference has grown rapidly due to agents, while open-weight models and local hardware have become increasingly capable. Serving LLMs on local hardware is more economical than relying solely on remote providers, but fixed resources become a bottleneck during traffic spikes, leading to long queueing delays and high tail latencies. We formulate this problem as the hybrid inference problem: when and what to offload to minimize cost while not violating latency service-level objectives (SLOs). We show that this problem is NP-hard, and introduce two strawman policies, Eager and Lazy, to address it. We present Nimbus, an SLO-aware router that uses a calibrated timing model to keep local hardware saturated by offloading requests only when they cannot be served locally in time. We evaluate Nimbus on a diverse set of configurations and production traces as well as on live production traffic. Nimbus reduces SLO violations from 50.3% of requests to 0.23% compared to serving all requests locally, and reduces remote cost by 87.3% compared to always offloading. Against Eager, the best strawman policy, Nimbus reduces remote cost by 55.3% and has 5.4x fewer SLO…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.26123">阅读原文 ↗</a></p>
+</body>
+</html>

@@ -22,9 +22,11 @@
 <h1>CoKV: Accelerating Multi-Agent Serving with KV Page Ownership</h1>
 <p class="meta-line">arXiv · 2026-12-15 · 论文PDF / 每日精选</p>
 
-<p>编码 Agent 场景 KV 页所有权加速多智能体服务</p>
-<blockquote><p>Coding agents are a fast-growing LLM serving workload. Each agent repeatedly invokes model calls over an accumulating context reusing much of the KVCache state. Serving instances typically scale throughput through data-parallel attention. However, each data-parallel rank manages private KVCache, making KVCache access expensive and non-uniform: prefix loading from host memory or storage to GPU memory is limited to a single PCIe link, and cross-rank loading often leads to cache misses and goes through a slower memory tier. With all ranks executing in lockstep, KVCache loading delays stall the whole instance and force the scheduler to trade cache affinity against computation load balance. We present CoKV, cooperative KVCache, in which all data-parallel ranks of a serving instance jointly manage the KVCache. It decouples prefix directory lookup from page storage: every rank maintains the consistent prefix directory, while each KV page is assigned one owner that stores it across memory tiers and loads it to the GPU scale-up domain (e.g., NVLink) for fast redistribution. This pools the PCIe bandwidth of all GPUs, stores each shared prefix once, thus enabling flexible request load balanci…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 编码智能体负载快速增长，反复调用并复用 KV cache；各 rank 私有 KV，前缀加载受单条 PCIe 限制、未命中只能走慢速层。</p>
+<p><strong>方法</strong> CoKV：所有数据并行 rank 联合管理 KV，前缀目录与页存储解耦——每 rank 维护一致目录，每页有唯一 owner 跨层存储并经 NVLink 重分发。</p>
+<p><strong>关键数字</strong> 8 块 NVIDIA B200 服务 GLM-5.3 编码智能体轨迹，prefill 吞吐最高提升 37%，95 分位 TTFT 比 SGLang HiCache 与 LMCache 低 5×。</p>
+<p><strong>为什么值得看</strong> 面向编码智能体的 KV 协作思路，化解亲和与负载均衡的矛盾。</p>
+<p><a href="https://arxiv.org/abs/2612.23532">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.23532">阅读原文 ↗</a></p>
 </body>
 </html>

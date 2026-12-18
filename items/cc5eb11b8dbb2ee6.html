@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailor: Compiling Triton and PyTorch for a Configurable Open GPU</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Tailor: Compiling Triton and PyTorch for a Configurable Open GPU</h1>
+<p class="meta-line">arXiv · 2026-12-15 · 论文PDF / 每日精选</p>
+
+<p>Tailor：为可配置开放 GPU 编译 Triton 与 PyTorch</p>
+<blockquote><p>Supporting machine learning (ML) frameworks on configurable open GPUs entails substantial compiler development and maintenance costs because hardware-specific implementation decisions span multiple levels of abstraction. Reusing existing ML compiler pipelines can reduce these costs, but their decisions for commercial GPUs may be invalid or suboptimal for a given open GPU configuration. We present Tailor, a compilation framework that extends VOLT to support unmodified Triton and PyTorch on Vortex. The key question is where and how to revise existing lowering decisions for a given hardware configuration. Our insight is that many hardware-specific decisions can be revised by rewriting the generated code while preserving the existing lowering stages and their optimizations. Guided by this insight, Tailor selectively adapts the lowering at four layers and determines when to apply configuration-dependent optimizations. Tailor runs KernelBench and five LLMs without CPU fallback and, on a cycle-level simulator, achieves a geometric-mean speedup of 3.7x over legalization alone on Triton kernels and speeds up LLM decoding by 1.19-1.34x. Where Tailor computes whether to apply an optimization,…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.25381">阅读原文 ↗</a></p>
+</body>
+</html>

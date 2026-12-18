@@ -22,9 +22,11 @@
 <h1>Asymmetric Optical Broadcast Memory: Slow Fiber for Fast Prefill</h1>
 <p class="meta-line">arXiv · 2026-12-15 · 论文PDF / 每日精选</p>
 
-<p>非对称光广播内存架构加速预填充</p>
-<blockquote><p>An Optical Broadcast Memory (OBM) removes model weights from accelerator HBM by broadcasting them over fiber to activation-stationary accelerators, and it serves LLM decode at the throughput of an HBM baseline or better. Prefill is the harder half. A prompt brings thousands of tokens, but a pass can apply a streamed weight to only as many tokens as the accelerator keeps up with at the fiber rate: 262 at 3.2 TB/s. Long prompts must be chunked over many passes or spread over many accelerators with context parallelism (CP). We show that prefill on OBM wants a slower fiber. At the compute knee, prefill throughput does not depend on the fiber rate, so lighting k times fewer wavelengths per prefill accelerator raises the tokens per pass k-fold for free. We call an OBM whose prefill lines run slower than its decode line asymmetric. The larger batch hides CP's key-value exchange behind attention, gives the routed experts of mixture-of-experts models enough tokens to use much more of their compute, and frees wavelengths for independent lockstep sublines. Its price is on-chip capacity: the stationary activations grow with k, from 8 MB at full rate to 130 MB at k = 16. On 80,000 accelerators …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 光广播内存（OBM）把权重从 HBM 挪到光纤广播，解码可达 HBM 基线，预填充却更难：一次遍历只处理 262 个 token，受 3.2 TB/s 光纤速率所限。</p>
+<p><strong>方法</strong> 非对称：预填充线比解码线更慢——膝点处吞吐不依赖光纤速率，少开 k 倍波长即把每遍 token 数提高 k 倍。</p>
+<p><strong>关键数字</strong> 8 万加速器上 prefill 吞吐达基线 0.71~0.94×，3.2 万 token 提示仅需 0.06~0.34 秒，移除 4.00~8.44 PB HBM；前缀缓存下中位 TTFT 最多降 11×。</p>
+<p><strong>为什么值得看</strong> 反直觉的"慢光纤换快预填充"，把光互连内存推向大模型全流程可用。</p>
+<p><a href="https://arxiv.org/abs/2612.24686">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.24686">阅读原文 ↗</a></p>
 </body>
 </html>

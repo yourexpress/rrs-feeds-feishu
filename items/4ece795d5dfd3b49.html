@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which vLLM? Baseline Identity and Version Sensitivity in Multi-LoRA Serving Evaluations</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Which vLLM? Baseline Identity and Version Sensitivity in Multi-LoRA Serving Evaluations</h1>
+<p class="meta-line">arXiv · 2026-12-16 · 论文PDF</p>
+
+<p>多 LoRA 服务评测对 vLLM 基线身份与版本敏感性的研究</p>
+<blockquote><p>Papers on serving many LoRA adapters over one base model usually report gains against "vLLM". A companion study of 62 such papers (arXiv:2611.35270) found that the label covers several unlike configurations. Here we go from reading to running: we execute the vLLM baselines shipped in the artifacts of two widely cited systems, read the code of a third, and measure how much the baseline configuration and the vLLM release under it move the result. We do not re-run any proposed system and make no claim about its reported advantage. First, the three artifacts, built on vLLM releases that could not serve adapters natively, use three different stand-ins for a vLLM multi-adapter baseline, and each runs base-model computation only. Second, one artifact's baseline launcher depends on how one vLLM function accounts for GPU memory: it starts every published configuration up to vLLM 0.2.4, and on 0.2.5, released after the paper, it fails or starts a worker that returns empty responses which the client counts as served. The same client times the first response chunk on a streaming endpoint for the proposed system and a non-streaming one for the baseline; the paper's throughput comparison is unaf…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.25800">阅读原文 ↗</a></p>
+</body>
+</html>

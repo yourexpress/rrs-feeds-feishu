@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtered Gumbel Sampling: Accelerating Reproducible Token Selection in Large Language Models</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Filtered Gumbel Sampling: Accelerating Reproducible Token Selection in Large Language Models</h1>
+<p class="meta-line">arXiv · 2026-12-16 · 论文PDF / 每日精选</p>
+
+<p>Filtered Gumbel Sampling：GPU 上加速可复现 token 采样</p>
+<blockquote><p>Replaying a language model can require the exact token it chose on each random draw. Standard Gumbel-Max sampling evaluates two nested logarithms for every token to select just one. We introduce Filtered Gumbel Sampling (FGS). One fast logarithm gives an upper bound on each candidate's score. Once a candidate's full score exceeds all remaining bounds, the winner is known. A graphics processing unit (GPU) searches small groups of tokens in parallel. If a short search cannot identify a winner, the GPU evaluates the entire group. We analyze the unrestricted search in real arithmetic with independent continuous uniform draws. For arbitrary model scores, we prove that each group with at least one eligible token requires fewer than 1.297 full evaluations in expectation. We separately check the bounds in floating-point arithmetic. On an NVIDIA H100 at batch size 128, FGS speeds up the Gumbel Substitution sampler by $1.51\times$ and the vLLM sampling routine by $1.17\times$. It reproduces the token and every bit of the winning score in all 16,384 Gumbel Substitution decisions per device and matches all 5,120 vLLM tokens tested. At batch size one, the original vLLM routine is slightly faste…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.26706">阅读原文 ↗</a></p>
+</body>
+</html>

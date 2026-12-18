@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foundations of State Replication Without a Change Log</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Foundations of State Replication Without a Change Log</h1>
+<p class="meta-line">arXiv · 2026-12-16 · 论文PDF</p>
+
+<p>无变更日志状态复制的理论基础</p>
+<blockquote><p>Applications routinely keep search indexes, caches and analytical replicas synchronized with a live primary data source. Even when a database log exists, a team may prefer classic dual writes without utilizing log-based change data capture (CDC), or the source may not expose a change log at all. Without a change log, initializing new replicas, repairing failed dual writes and continuously syncing from a read-only source all rely on ordinary read queries while concurrent updates continue. Because intermediate updates between two reads go unseen, querying current state cannot recover a full event history. Instead of replaying every mutation, we formalize state replication by requiring each replica to catch up once the view or attributes it serves stabilize, either eventually or within a bounded time window. Given a source query budget, we analyze paginated scans that avoid long-lived snapshots during concurrent updates and determine the local memory needed to feed sinks with different write limits without re-querying the source. We also show when choosing which key to read next based on observed values can keep more keys fresh than reading keys in a fixed order. Finally, these result…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.25885">阅读原文 ↗</a></p>
+</body>
+</html>

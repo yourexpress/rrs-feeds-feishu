@@ -22,9 +22,11 @@
 <h1>SoloSpec: Turning Any LLM into Its Own Diffusion Drafter</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>冻结自回归模型经 LoRA 训练成为自身投机解码草稿模型</p>
-<blockquote><p>We show that a frozen autoregressive (AR) model can serve as its own speculative drafter. SoloSpec trains only a LoRA on the attention layers: with it on, the model drafts a block bidirectionally in one forward pass; with it off, the same weights verify the block causally, preserving the output distribution. It needs no separate draft model, no extra KV cache (reuses from verifier), and adds up to 19x fewer parameters than released external drafters. SoloSpec introduces (1) a prediction carry that seeds each draft with the verifier's distributions on rejected tokens, (2) a new training objective that maximizes the expected accepted length, (3) LiteTree, a learned head that re-scores draft candidates for tree verification, (4) lossy drafting (lower precision, fewer experts, sparse attention) under exact verification, and (5) a one-pass variant that verifies one block while drafting the next in a single forward pass. Across seven dense, MoE, hybrid, looped, and diffusion-trained targets and three GPUs, it accepts 1.3-2.3x as many tokens per verification as the fastest released drafter and, at batch size one, is up to 3.7x as fast as AR and 1.5x as fast as DFlash.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 投机解码通常需要额外草稿模型，训练与部署成本高。</p>
+<p><strong>方法</strong> SoloSpec 让冻结的自回归模型充当自己的投机草稿器：仅在注意力层训一个 LoRA，开启时一次前向双向起草一块，关闭时同一权重因果验证块、保持输出分布；无需独立草稿模型与额外 KV cache。</p>
+<p><strong>关键数字</strong> 参数比已发布外部草稿器最多少 19×；7 个模型目标与 3 种 GPU 上每个验证 token 接受数比最快已发布草稿器高 1.3~2.3×，批大小 1 时比 AR 快最多 3.7×、比 DFlash 快 1.5×。</p>
+<p><strong>为什么值得看</strong> 把任意 LLM 变成自己的草稿器，省参数省 KV，是投机解码低成本化的简洁路线。</p>
+<p><a href="https://arxiv.org/abs/2612.23239">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.23239">阅读原文 ↗</a></p>
 </body>
 </html>

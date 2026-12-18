@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic LLM Routing: When to Admit a New Model?</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Dynamic LLM Routing: When to Admit a New Model?</h1>
+<p class="meta-line">arXiv · 2026-10-21 · 论文PDF / 每日精选</p>
+
+<p><strong>研究问题</strong> 动态 LLM 路由用正确性观测吸纳新模型，但观测可能误导路由把原本答对的请求转给答错的新模型，拉低整体准确率；现有方法只更新路由、不决策是否准入。</p>
+<p><strong>方法</strong> 双证据准入过滤器（E²-Filter）：池历史证据用伪上岗试验残差量化预测路由增益的可靠性，自模拟证据用候选模型自身观测判断重定向是否真提升准确率，双通道证据联合决定是否准入。</p>
+<p><strong>关键数字</strong> 摘要未给出具体数值（跨多基准与路由方法实验表明减少有害准入、保留有益路由更新）。</p>
+<p><strong>为什么值得看</strong> 补上动态路由缺失的准入决策环节，防止新模型上线反而损害准确率，可直接叠加在现有路由方法之上。</p>
+<p><a href="https://arxiv.org/abs/2612.25237">阅读原文</a></p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.25237">阅读原文 ↗</a></p>
+</body>
+</html>

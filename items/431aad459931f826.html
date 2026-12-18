@@ -22,9 +22,11 @@
 <h1>Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>无损 LLM 推理的内存存储与流量削减</p>
-<blockquote><p>Large language model (LLM) inference places high demands on memory capacity and bandwidth through model weights and the key-value (KV) cache. We present Page Parcels, a memory-system organization that stores these data in a compact, bit-exact form and reconstructs native FP8 or BF16 values before computation. A fixed-width exponent code, an outlier stream, and unchanged sign and mantissa fields provide the evaluated lossless codec. The architectural contribution is the organization around that codec: independently decodable, variable-size chunks; chunk-vector indexing; packing of parcels across physical-frame boundaries; and shared metadata for offline-recoded weights and dynamically generated KV entries. Where Linearly Compressed Pages uses fixed-size compressed cache-line slots, Page Parcels uses independently decodable chunks of variable physical length and packs their parcels across frame boundaries. The design targets read-only weights and write-once KV chunks and requires operating-system and allocation support while retaining native inference arithmetic and kernels. Across four LLMs, checkpoint and captured-KV analysis yields net footprints of 70.9-71.2% of native size for B…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> LLM 推理对内存容量与带宽要求极高（权重 + KV cache），需要更紧凑的无损存储。</p>
+<p><strong>方法</strong> Page Parcels：以紧凑位精确形式存储、计算前重建原生 FP8/BF16；指数码+离群值流构成无损编解码；独立可解码变长块、跨物理帧打包与共享元数据。</p>
+<p><strong>关键数字</strong> 四模型 BF16 净占用为原生 70.9~71.2%、混合精度 84.4~88.2%；DRAM 回放流量降 24.7~28.7%；roofline 预测三模型解码加速 1.26~1.40×（条件性预测非实测）。</p>
+<p><strong>为什么值得看</strong> 无损压缩权重与 KV 的系统级方案，存储与流量双收益，解码加速预测有潜力。</p>
+<p><a href="https://arxiv.org/abs/2612.21497">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.21497">阅读原文 ↗</a></p>
 </body>
 </html>

@@ -22,9 +22,11 @@
 <h1>White-Box Model Serving at Scale</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>大规模白盒模型服务</p>
-<blockquote><p>Language models are powerful yet opaque. White-box methods for interpretability, safety monitoring, and activation steering open this black box by inspecting and modifying internal activations during inference. These methods need to scale to frontier models with hundreds of billions of parameters. However, production serving engines such as vLLM and SGLang struggle to support such white-box methods because they assume that no client observes or alters the forward pass. White-box interventions instead break this assumption by requiring per-request control flow and accessible internal tensors, forcing existing tools either to freeze predefined operations at startup or to fall back to global eager execution. We present NNceptor, a white-box model serving system that runs dynamic, per-request Python interventions while preserving the scalability and performance of production serving. To achieve this, NNceptor combines two core techniques: execution virtualization runs each request's program as a coroutine over its own batch rows, coalescing calls across requests and hiding GPU sharding; and on-demand state materialization reconstructs only queried internal slices from compact boundary …</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 白盒方法（可解释性、安全监控、激活操控）需在推理中修改内部激活，但生产引擎假设客户端不观察不修改前向过程，难以支持按请求动态干预。</p>
+<p><strong>方法</strong> NNceptor：执行虚拟化把每请求程序作为协程跑在自己的批次行上；按需物化只重建被查询的内部切片，CUDA 图仅在声明的钩子点切分。</p>
+<p><strong>关键数字</strong> 插入未改 vLLM、最大 405B，编译钩子点实时干预保留原生吞吐 87~98%，未声明点 eager 34~78%；离线吞吐最高 9.2×、可持续在线负载高 9×。</p>
+<p><strong>为什么值得看</strong> 让白盒干预在生产级 serving 引擎上规模化，是可解释性与安全监控落地的前沿系统。</p>
+<p><a href="https://arxiv.org/abs/2612.21589">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.21589">阅读原文 ↗</a></p>
 </body>
 </html>

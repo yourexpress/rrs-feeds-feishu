@@ -22,9 +22,11 @@
 <h1>StreamPart: Fine-Grained and Dynamic Pipeline Partitioning for Multi-GPU Streaming Video Diffusion</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>多 GPU 流式视频扩散的细粒度动态流水线划分</p>
-<blockquote><p>Autoregressive video diffusion models can transform live video chunk by chunk. A live stream sets two requirements: the output rate must be at least the playback rate, and playback should start as early as possible and never stall. Existing systems such as StreamDiffusionV2 use pipeline parallelism for multi-GPU inference, but they partition the model only between diffusion-transformer blocks, so the VAE's large share of each step limits their scalability. They also do not address the large pipeline bubbles that a static partition causes during startup, when the workload changes from step to step. We present StreamPart, a planner and runtime for streaming video diffusion. It achieves scalable throughput through fine-grained partitioning, and a fast start through dynamic pipeline partitioning that adapts to the changing startup workload. We also identify a trade-off between throughput and the earliest stall-free stable start. StreamPart's planner derives the Pareto frontier of the two metrics to provide different startup speeds for different playback rates. We evaluate StreamPart on the 1.3B and 14B StreamDiffusionV2 models with two to eight A100 or H100 GPUs. Against StreamDiffusio…</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 自回归视频扩散模型可逐块实时转换视频流，但现有系统只在 Transformer 块间切分，VAE 占比大限制扩展；静态切分启动阶段产生大流水线气泡。</p>
+<p><strong>方法</strong> StreamPart 规划器+运行时：细粒度切分提升吞吐，动态切分适配启动工作负载；推导吞吐与最早无卡顿启动的 Pareto 前沿。</p>
+<p><strong>关键数字</strong> 1.3B/14B 模型、2~8 块 A100/H100 上吞吐最高提升 2.9×，最早无卡顿稳定启动降低 72~95%；仅动态切分相对静态降最多 30%。</p>
+<p><strong>为什么值得看</strong> 直播场景视频扩散的吞吐与冷启动双优化，动态切分思路对在线生成系统有普适参考价值。</p>
+<p><a href="https://arxiv.org/abs/2612.22465">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.22465">阅读原文 ↗</a></p>
 </body>
 </html>

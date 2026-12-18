@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving</h1>
+<p class="meta-line">arXiv · 2026-12-16 · 论文PDF / 每日精选</p>
+
+<p>PD Next：预填充/解码解耦下稀疏注意力 MoE 服务的高好put调度</p>
+<blockquote><p>Under long-context multi-turn agentic workloads, static Mixture-of-Experts (MoE) weights compete with persistent Key-Value (KV) caches for high-bandwidth memory (HBM), making effective KV capacity, rather than FLOPs, the primary throughput bottleneck. Prefill-Decode (P/D) disaggregation duplicates expert weights and splits KV pools, while colocation stalls Decode during Prefill. Non-pooled Attention-FFN Disaggregation (AFD) hits HBM capacity inversion on high-HBM, low-precision accelerators, where stranded FFN memory exceeds the saved weights and custom persistent kernels lock in execution. Our hardware- and model-agnostic analysis yields a dimensionless capacity-inversion law ($N_F M_{\mathrm{gpu}}/W_F &gt; 2 + M_{\mathrm{res},F}/W_F$), a closed-form Gamma-Poisson routed-expert Roofline, and a coupled P/D/F steady-state model evaluated without refitting across six workload and SLA settings, including two slot-limited cases. Guided by this analysis, PD Next combines (i) a Global Unified KV Pool with Sparse Access across all Attention and FFN GPUs, with an optional exclusive host-DRAM tier, and (ii) protocol-level preemptive expert sharing at the CUDA Graph boundary via tile-yielding P…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.26609">阅读原文 ↗</a></p>
+</body>
+</html>

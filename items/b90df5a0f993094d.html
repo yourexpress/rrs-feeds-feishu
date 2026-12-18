@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Roofline Analysis of Communication in Distributed LLM Inference</title>
+<style>
+  body { max-width: 720px; margin: 0 auto; padding: 24px 18px 64px;
+         font-family: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+         line-height: 1.75; color: #1f2328; background: #fff; }
+  h1 { font-size: 1.45em; line-height: 1.4; margin-bottom: 6px; }
+  .meta-line { color: #6b7280; font-size: 0.85em; margin: 4px 0 18px; }
+  img.hero { max-width: 100%; border-radius: 10px; margin: 4px 0 18px; }
+  a { color: #0969da; text-decoration: none; }
+  blockquote { margin: 0; padding: 0 1em; color: #57606a; border-left: 3px solid #d0d7de; }
+  .note { color: #6b7280; font-size: 0.9em; }
+  a.origin { display: inline-block; margin-top: 28px; padding: 10px 22px;
+              background: #0969da; color: #fff !important; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>A Roofline Analysis of Communication in Distributed LLM Inference</h1>
+<p class="meta-line">arXiv · 2026-12-16 · 论文PDF / 每日精选</p>
+
+<p>分布式 LLM 推理通信的 Roofline 分析：通信收紧性能上限 5.1-10.4 倍</p>
+<blockquote><p>Roofline analysis guides performance optimization by identifying resource bottlenecks and quantifying optimization headroom. In distributed large language model (LLM) inference, communication constraints and dependencies can alter both attainable performance and the value of local optimizations. We extend the classical Roofline to model computation, memory access, and network communication jointly. Our model derives resource demands from tensor partitioning, communication patterns, and data dependencies to characterize performance ceilings and bottleneck transitions. Conventional compute-memory Rooflines can substantially overestimate optimization headroom. For Llama-8B projections, incorporating collective communication tightens performance ceilings by factors of 5.1-10.4, raising the measured fraction of the ceiling from 7-15% to approximately 74%. For Kimi-K3, the model shows that combining expert outputs before transmission doubles the receive-port ceiling. The measured throughput exceeds the theoretical limit for separate expert returns. For mixture-of-experts dispatch with explicit packing and layout, we prove that stage barriers at least triple the bandwidth required to satu…</p></blockquote>
+<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><a class="origin" href="https://arxiv.org/abs/2612.26201">阅读原文 ↗</a></p>
+</body>
+</html>

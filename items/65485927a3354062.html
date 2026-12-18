@@ -22,9 +22,11 @@
 <h1>KernelFuser: Automating Kernel Fusion with LLM Agents</h1>
 <p class="meta-line">arXiv · 2026-12-14 · 论文PDF / 每日精选</p>
 
-<p>LLM Agent 自动化内核融合</p>
-<blockquote><p>Kernel fusion merges memory-bound operators into neighboring GEMM and attention kernels so that intermediate tensors stay on chip. These fused kernels are still written by hand for each model and GPU. LLM agents can now write GPU kernels, but handing fusion to them raises two risks. A kernel with correct outputs can still change the parameter updates in training, and a correct kernel can lose to the fastest unfused implementation. We present KernelFuser, which plans fusions on the forward and backward graphs of a PyTorch module and lets LLM agents write the fused kernels. Fixed gates admit a kernel only where it preserves every parameter update and beats the fastest unfused implementation. Before any kernel is written, a cost model predicts whether a fusion pays off by comparing the time of the kernels that it removes with the time that it adds to the GEMM or attention kernel on other models. Several generated kernels raise the training throughput of an industrial ranking model on B200 GPUs by more than 10%. On open-weight LLMs, the gates admit the fused attention kernel in 142 of 216 H200 configurations and agent-written decode steps in 57 of 78 valid A800 configurations.</p></blockquote>
-<p class="note">以上为 arXiv 摘要节选，中文省流版整理中。</p>
+<p><strong>研究问题</strong> 内核融合把内存受限算子并入 GEMM/注意力内核，但融合内核仍手写；LLM Agent 写内核可能改变训练参数更新或输给最快未融合实现。</p>
+<p><strong>方法</strong> KernelFuser 在 PyTorch 图上规划融合，LLM Agent 写融合内核；门禁只准入"保留参数更新且超最快未融合实现"的内核，写前用成本模型预测。</p>
+<p><strong>关键数字</strong> B200 上生成内核使工业排序模型训练吞吐提升超 10%；开源 LLM 216 个 H200 配置中 142 个准入注意力融合、78 个有效 A800 配置中 57 个准入解码步。</p>
+<p><strong>为什么值得看</strong> 给 LLM 写内核加上正确性与性能双重护栏，训练与推理两侧均有收益。</p>
+<p><a href="https://arxiv.org/abs/2612.21258">阅读原文</a></p>
 <p><a class="origin" href="https://arxiv.org/abs/2612.21258">阅读原文 ↗</a></p>
 </body>
 </html>
